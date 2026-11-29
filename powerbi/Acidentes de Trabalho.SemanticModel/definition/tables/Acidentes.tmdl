@@ -1,0 +1,193 @@
+table Acidentes
+
+	measure 'Com CAT registrada' = SUM(Acidentes[Quantidade])
+		formatString: #,0
+
+	measure 'Na figura' = CALCULATE([Com CAT registrada], Acidentes[Na silhueta] = TRUE())
+		formatString: #,0
+
+	measure 'Fora da figura' = CALCULATE([Com CAT registrada], Acidentes[Na silhueta] = FALSE())
+		formatString: #,0
+
+	measure '% do recorte' = DIVIDE([Com CAT registrada], CALCULATE([Com CAT registrada], REMOVEFILTERS(Acidentes[RegiaoId], Acidentes[Região], Acidentes[Parte do corpo], Acidentes[Na silhueta])))
+		formatString: 0.0%
+
+	column 'Ano'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column 'RegiaoId'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RegiaoId
+
+	column 'Região'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Região
+
+	column 'Parte do corpo'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Parte do corpo
+
+	column 'Motivo'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Motivo
+
+	column 'Quantidade'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Quantidade
+
+	column 'Na silhueta'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Na silhueta
+
+	partition Acidentes = m
+		mode: import
+		source =
+				#table(
+					type table [Ano = Int64.Type, RegiaoId = text, #"Região" = text, #"Parte do corpo" = text,
+						Motivo = text, Quantidade = Int64.Type, #"Na silhueta" = logical],
+					{
+						{2025, "Cabeca", "Cabeça e face", "Crânio (Inclusive Encéfalo)", "Típico", 2430, true},
+						{2025, "Cabeca", "Cabeça e face", "Crânio (Inclusive Encéfalo)", "Trajeto", 1354, true},
+						{2025, "Cabeca", "Cabeça e face", "Crânio (Inclusive Encéfalo)", "Doença do trabalho", 246, true},
+						{2025, "Cabeca", "Cabeça e face", "Ouvido (Externo, Médio, Interno, Audição e Equilíbrio)", "Típico", 704, true},
+						{2025, "Cabeca", "Cabeça e face", "Ouvido (Externo, Médio, Interno, Audição e Equilíbrio)", "Trajeto", 38, true},
+						{2025, "Cabeca", "Cabeça e face", "Ouvido (Externo, Médio, Interno, Audição e Equilíbrio)", "Doença do trabalho", 426, true},
+						{2025, "Cabeca", "Cabeça e face", "Olho (Inclusive Nervo Ótico e Visão)", "Típico", 23213, true},
+						{2025, "Cabeca", "Cabeça e face", "Olho (Inclusive Nervo Ótico e Visão)", "Trajeto", 452, true},
+						{2025, "Cabeca", "Cabeça e face", "Olho (Inclusive Nervo Ótico e Visão)", "Doença do trabalho", 111, true},
+						{2025, "Cabeca", "Cabeça e face", "Nariz (Inclusive Fossas Nasais, Seios da Face e Olfato)", "Típico", 2912, true},
+						{2025, "Cabeca", "Cabeça e face", "Nariz (Inclusive Fossas Nasais, Seios da Face e Olfato)", "Trajeto", 556, true},
+						{2025, "Cabeca", "Cabeça e face", "Nariz (Inclusive Fossas Nasais, Seios da Face e Olfato)", "Doença do trabalho", 24, true},
+						{2025, "Cabeca", "Cabeça e face", "Boca (Inclusive Lábios, Dentes, Língua, Garganta e Paladar)", "Típico", 3493, true},
+						{2025, "Cabeca", "Cabeça e face", "Boca (Inclusive Lábios, Dentes, Língua, Garganta e Paladar)", "Trajeto", 576, true},
+						{2025, "Cabeca", "Cabeça e face", "Boca (Inclusive Lábios, Dentes, Língua, Garganta e Paladar)", "Doença do trabalho", 33, true},
+						{2025, "Cabeca", "Cabeça e face", "Mandíbula (Inclusive Queixo)", "Típico", 1124, true},
+						{2025, "Cabeca", "Cabeça e face", "Mandíbula (Inclusive Queixo)", "Trajeto", 486, true},
+						{2025, "Cabeca", "Cabeça e face", "Mandíbula (Inclusive Queixo)", "Doença do trabalho", 5, true},
+						{2025, "Cabeca", "Cabeça e face", "Face, Partes Múltiplas", "Típico", 11893, true},
+						{2025, "Cabeca", "Cabeça e face", "Face, Partes Múltiplas", "Trajeto", 2433, true},
+						{2025, "Cabeca", "Cabeça e face", "Face, Partes Múltiplas", "Doença do trabalho", 62, true},
+						{2025, "Cabeca", "Cabeça e face", "Cabeça, Partes Múltiplas", "Típico", 9362, true},
+						{2025, "Cabeca", "Cabeça e face", "Cabeça, Partes Múltiplas", "Trajeto", 3385, true},
+						{2025, "Cabeca", "Cabeça e face", "Cabeça, Partes Múltiplas", "Doença do trabalho", 324, true},
+						{2025, "Cabeca", "Cabeça e face", "Cabeça, Não informado", "Típico", 16420, true},
+						{2025, "Cabeca", "Cabeça e face", "Cabeça, Não informado", "Trajeto", 3425, true},
+						{2025, "Cabeca", "Cabeça e face", "Cabeça, Não informado", "Doença do trabalho", 1629, true},
+						{2025, "Bracos", "Braços e punhos", "Braço (Entre o Punho e o Ombro)", "Típico", 23374, true},
+						{2025, "Bracos", "Braços e punhos", "Braço (Entre o Punho e o Ombro)", "Trajeto", 11839, true},
+						{2025, "Bracos", "Braços e punhos", "Braço (Entre o Punho e o Ombro)", "Doença do trabalho", 489, true},
+						{2025, "Bracos", "Braços e punhos", "Braço (Acima do Cotovelo)", "Típico", 4943, true},
+						{2025, "Bracos", "Braços e punhos", "Braço (Acima do Cotovelo)", "Trajeto", 2557, true},
+						{2025, "Bracos", "Braços e punhos", "Braço (Acima do Cotovelo)", "Doença do trabalho", 73, true},
+						{2025, "Pescoco", "Pescoço", "Pescoço", "Típico", 2129, true},
+						{2025, "Pescoco", "Pescoço", "Pescoço", "Trajeto", 1081, true},
+						{2025, "Pescoco", "Pescoço", "Pescoço", "Doença do trabalho", 64, true},
+						{2025, "Bracos", "Braços e punhos", "Cotovelo", "Típico", 4430, true},
+						{2025, "Bracos", "Braços e punhos", "Cotovelo", "Trajeto", 3043, true},
+						{2025, "Bracos", "Braços e punhos", "Cotovelo", "Doença do trabalho", 208, true},
+						{2025, "Bracos", "Braços e punhos", "Antebraço (Entre o Punho e o Cotovelo)", "Típico", 12910, true},
+						{2025, "Bracos", "Braços e punhos", "Antebraço (Entre o Punho e o Cotovelo)", "Trajeto", 3806, true},
+						{2025, "Bracos", "Braços e punhos", "Antebraço (Entre o Punho e o Cotovelo)", "Doença do trabalho", 101, true},
+						{2025, "Bracos", "Braços e punhos", "Punho", "Típico", 13932, true},
+						{2025, "Bracos", "Braços e punhos", "Punho", "Trajeto", 5628, true},
+						{2025, "Bracos", "Braços e punhos", "Punho", "Doença do trabalho", 805, true},
+						{2025, "Maos", "Mãos e dedos", "Mão (Exceto Punho ou Dedos)", "Típico", 53868, true},
+						{2025, "Maos", "Mãos e dedos", "Mão (Exceto Punho ou Dedos)", "Trajeto", 7167, true},
+						{2025, "Maos", "Mãos e dedos", "Mão (Exceto Punho ou Dedos)", "Doença do trabalho", 330, true},
+						{2025, "Maos", "Mãos e dedos", "Dedo", "Típico", 166743, true},
+						{2025, "Maos", "Mãos e dedos", "Dedo", "Trajeto", 7530, true},
+						{2025, "Maos", "Mãos e dedos", "Dedo", "Doença do trabalho", 530, true},
+						{2025, "Superiores", "Membros superiores sem parte específica", "Membros Superiores, Partes Múltiplas", "Típico", 8153, false},
+						{2025, "Superiores", "Membros superiores sem parte específica", "Membros Superiores, Partes Múltiplas", "Trajeto", 7412, false},
+						{2025, "Superiores", "Membros superiores sem parte específica", "Membros Superiores, Partes Múltiplas", "Doença do trabalho", 740, false},
+						{2025, "Superiores", "Membros superiores sem parte específica", "Membros Superiores, Não Informado", "Típico", 4939, false},
+						{2025, "Superiores", "Membros superiores sem parte específica", "Membros Superiores, Não Informado", "Trajeto", 3364, false},
+						{2025, "Superiores", "Membros superiores sem parte específica", "Membros Superiores, Não Informado", "Doença do trabalho", 965, false},
+						{2025, "Ombros", "Ombros", "Ombro", "Típico", 13214, true},
+						{2025, "Ombros", "Ombros", "Ombro", "Trajeto", 10518, true},
+						{2025, "Ombros", "Ombros", "Ombro", "Doença do trabalho", 1767, true},
+						{2025, "Tronco", "Tórax e abdome", "Tórax (Inclusive Órgãos Internos)", "Típico", 5342, true},
+						{2025, "Tronco", "Tórax e abdome", "Tórax (Inclusive Órgãos Internos)", "Trajeto", 3362, true},
+						{2025, "Tronco", "Tórax e abdome", "Tórax (Inclusive Órgãos Internos)", "Doença do trabalho", 157, true},
+						{2025, "Dorso", "Dorso e coluna", "Dorso (Inclusive Músculos Dorsais, Coluna e Medula Espinhal)", "Típico", 14201, true},
+						{2025, "Dorso", "Dorso e coluna", "Dorso (Inclusive Músculos Dorsais, Coluna e Medula Espinhal)", "Trajeto", 3512, true},
+						{2025, "Dorso", "Dorso e coluna", "Dorso (Inclusive Músculos Dorsais, Coluna e Medula Espinhal)", "Doença do trabalho", 1812, true},
+						{2025, "Tronco", "Tórax e abdome", "Abdome (Inclusive Órgãos Internos)", "Típico", 2229, true},
+						{2025, "Tronco", "Tórax e abdome", "Abdome (Inclusive Órgãos Internos)", "Trajeto", 833, true},
+						{2025, "Tronco", "Tórax e abdome", "Abdome (Inclusive Órgãos Internos)", "Doença do trabalho", 167, true},
+						{2025, "Quadris", "Quadris", "Quadris (Inclusive Pélvis, Órgãos Pélvicos e Nádegas", "Típico", 5798, true},
+						{2025, "Quadris", "Quadris", "Quadris (Inclusive Pélvis, Órgãos Pélvicos e Nádegas", "Trajeto", 3137, true},
+						{2025, "Quadris", "Quadris", "Quadris (Inclusive Pélvis, Órgãos Pélvicos e Nádegas", "Doença do trabalho", 136, true},
+						{2025, "TroncoGeral", "Tronco sem parte específica", "Tronco, Parte Múltiplas", "Típico", 4119, false},
+						{2025, "TroncoGeral", "Tronco sem parte específica", "Tronco, Parte Múltiplas", "Trajeto", 2624, false},
+						{2025, "TroncoGeral", "Tronco sem parte específica", "Tronco, Parte Múltiplas", "Doença do trabalho", 154, false},
+						{2025, "TroncoGeral", "Tronco sem parte específica", "Trono, Não Informado", "Típico", 4088, false},
+						{2025, "TroncoGeral", "Tronco sem parte específica", "Trono, Não Informado", "Trajeto", 1472, false},
+						{2025, "TroncoGeral", "Tronco sem parte específica", "Trono, Não Informado", "Doença do trabalho", 88, false},
+						{2025, "Pernas", "Pernas", "Perna (Entre o Tornozelo e a Pélvis)", "Típico", 21891, true},
+						{2025, "Pernas", "Pernas", "Perna (Entre o Tornozelo e a Pélvis)", "Trajeto", 16045, true},
+						{2025, "Pernas", "Pernas", "Perna (Entre o Tornozelo e a Pélvis)", "Doença do trabalho", 110, true},
+						{2025, "Pernas", "Pernas", "Coxa", "Típico", 3880, true},
+						{2025, "Pernas", "Pernas", "Coxa", "Trajeto", 1241, true},
+						{2025, "Pernas", "Pernas", "Coxa", "Doença do trabalho", 23, true},
+						{2025, "Joelhos", "Joelhos", "Joelho", "Típico", 27525, true},
+						{2025, "Joelhos", "Joelhos", "Joelho", "Trajeto", 18063, true},
+						{2025, "Joelhos", "Joelhos", "Joelho", "Doença do trabalho", 366, true},
+						{2025, "Pernas", "Pernas", "Perna (do Tornozelo, Exclusive, ao Joelho, Exclusive)", "Típico", 16357, true},
+						{2025, "Pernas", "Pernas", "Perna (do Tornozelo, Exclusive, ao Joelho, Exclusive)", "Trajeto", 11547, true},
+						{2025, "Pernas", "Pernas", "Perna (do Tornozelo, Exclusive, ao Joelho, Exclusive)", "Doença do trabalho", 78, true},
+						{2025, "Pes", "Pés e tornozelos", "Articulação do Tornozelo", "Típico", 20635, true},
+						{2025, "Pes", "Pés e tornozelos", "Articulação do Tornozelo", "Trajeto", 9731, true},
+						{2025, "Pes", "Pés e tornozelos", "Articulação do Tornozelo", "Doença do trabalho", 78, true},
+						{2025, "Pes", "Pés e tornozelos", "Pé (Exceto Artelhos)", "Típico", 53583, true},
+						{2025, "Pes", "Pés e tornozelos", "Pé (Exceto Artelhos)", "Trajeto", 17364, true},
+						{2025, "Pes", "Pés e tornozelos", "Pé (Exceto Artelhos)", "Doença do trabalho", 235, true},
+						{2025, "Pes", "Pés e tornozelos", "Artelho", "Típico", 3208, true},
+						{2025, "Pes", "Pés e tornozelos", "Artelho", "Trajeto", 885, true},
+						{2025, "Pes", "Pés e tornozelos", "Artelho", "Doença do trabalho", 8, true},
+						{2025, "Inferiores", "Membros inferiores sem parte específica", "Membros Inferiores, Partes Múltiplas", "Típico", 3766, false},
+						{2025, "Inferiores", "Membros inferiores sem parte específica", "Membros Inferiores, Partes Múltiplas", "Trajeto", 4910, false},
+						{2025, "Inferiores", "Membros inferiores sem parte específica", "Membros Inferiores, Partes Múltiplas", "Doença do trabalho", 95, false},
+						{2025, "Inferiores", "Membros inferiores sem parte específica", "Membros Inferiores, Não Informado", "Típico", 5047, false},
+						{2025, "Inferiores", "Membros inferiores sem parte específica", "Membros Inferiores, Não Informado", "Trajeto", 3909, false},
+						{2025, "Inferiores", "Membros inferiores sem parte específica", "Membros Inferiores, Não Informado", "Doença do trabalho", 63, false},
+						{2025, "Multiplas", "Partes múltiplas", "Partes Múltiplas", "Típico", 16476, false},
+						{2025, "Multiplas", "Partes múltiplas", "Partes Múltiplas", "Trajeto", 30165, false},
+						{2025, "Multiplas", "Partes múltiplas", "Partes Múltiplas", "Doença do trabalho", 350, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Sistemas e Aparelhos", "Típico", 482, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Sistemas e Aparelhos", "Trajeto", 88, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Sistemas e Aparelhos", "Doença do trabalho", 273, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Aparelho Circulatório", "Típico", 57, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Aparelho Circulatório", "Trajeto", 12, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Aparelho Circulatório", "Doença do trabalho", 47, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Aparelho Respiratório", "Típico", 2119, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Aparelho Respiratório", "Trajeto", 31, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Aparelho Respiratório", "Doença do trabalho", 419, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Sistema Nervoso", "Típico", 1843, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Sistema Nervoso", "Trajeto", 338, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Sistema Nervoso", "Doença do trabalho", 6773, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Aparelho Digestivo", "Típico", 368, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Aparelho Digestivo", "Trajeto", 9, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Aparelho Digestivo", "Doença do trabalho", 131, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Aparelho Gênito-Urinário", "Típico", 229, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Aparelho Gênito-Urinário", "Trajeto", 74, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Aparelho Gênito-Urinário", "Doença do trabalho", 17, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Sistema Músculo-Esquelético", "Típico", 407, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Sistema Músculo-Esquelético", "Trajeto", 216, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Sistema Músculo-Esquelético", "Doença do trabalho", 176, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Sistemas e Aparelhos, Não Informado", "Típico", 371, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Sistemas e Aparelhos, Não Informado", "Trajeto", 106, false},
+						{2025, "Sistemas", "Sistemas e aparelhos", "Sistemas e Aparelhos, Não Informado", "Doença do trabalho", 658, false},
+						{2025, "SemLocal", "Localização da lesão não informada", "Localização da lesão, Não Informado", "Típico", 3473, false},
+						{2025, "SemLocal", "Localização da lesão não informada", "Localização da lesão, Não Informado", "Trajeto", 2834, false},
+						{2025, "SemLocal", "Localização da lesão não informada", "Localização da lesão, Não Informado", "Doença do trabalho", 1113, false}
+					}
+				)

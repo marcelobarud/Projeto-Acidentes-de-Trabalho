@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "b4983bd5703bd6dd0011",
+  "displayName": "Mapa corporal",
+  "displayOption": "FitToPage",
+  "width": 1280,
+  "height": 800,
+  "visualInteractions": [
+    {
+      "source": "0000000000000000000a",
+      "target": "00000000000000000004",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0000000000000000000a",
+      "target": "00000000000000000005",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0000000000000000000a",
+      "target": "00000000000000000006",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0000000000000000000a",
+      "target": "0000000000000000000b",
+      "type": "DataFilter"
+    }
+  ]
+}

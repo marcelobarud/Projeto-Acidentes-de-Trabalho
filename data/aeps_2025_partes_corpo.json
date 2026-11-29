@@ -1,0 +1,1088 @@
+{
+  "fonte_url": "https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/arquivos/copy_of_aeps-2025/secao-iv-2013-acidentes-do-trabalho/capitulo-31-acidentes-do-trabalho/31-11-quantidade-de-acidentes-do-trabalho-por-situacao-do-registro-e-motivo-segundo-a-parte-do-corpo-atingida-2013-2019",
+  "preliminar": true,
+  "total_com_cat": 829297,
+  "total_sem_cat": 108691,
+  "registros": [
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Crânio (Inclusive Encéfalo)",
+      "motivo": "Típico",
+      "quantidade": 2430
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Crânio (Inclusive Encéfalo)",
+      "motivo": "Trajeto",
+      "quantidade": 1354
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Crânio (Inclusive Encéfalo)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 246
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Ouvido (Externo, Médio, Interno, Audição e Equilíbrio)",
+      "motivo": "Típico",
+      "quantidade": 704
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Ouvido (Externo, Médio, Interno, Audição e Equilíbrio)",
+      "motivo": "Trajeto",
+      "quantidade": 38
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Ouvido (Externo, Médio, Interno, Audição e Equilíbrio)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 426
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Olho (Inclusive Nervo Ótico e Visão)",
+      "motivo": "Típico",
+      "quantidade": 23213
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Olho (Inclusive Nervo Ótico e Visão)",
+      "motivo": "Trajeto",
+      "quantidade": 452
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Olho (Inclusive Nervo Ótico e Visão)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 111
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Nariz (Inclusive Fossas Nasais, Seios da Face e Olfato)",
+      "motivo": "Típico",
+      "quantidade": 2912
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Nariz (Inclusive Fossas Nasais, Seios da Face e Olfato)",
+      "motivo": "Trajeto",
+      "quantidade": 556
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Nariz (Inclusive Fossas Nasais, Seios da Face e Olfato)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 24
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Boca (Inclusive Lábios, Dentes, Língua, Garganta e Paladar)",
+      "motivo": "Típico",
+      "quantidade": 3493
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Boca (Inclusive Lábios, Dentes, Língua, Garganta e Paladar)",
+      "motivo": "Trajeto",
+      "quantidade": 576
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Boca (Inclusive Lábios, Dentes, Língua, Garganta e Paladar)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 33
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Mandíbula (Inclusive Queixo)",
+      "motivo": "Típico",
+      "quantidade": 1124
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Mandíbula (Inclusive Queixo)",
+      "motivo": "Trajeto",
+      "quantidade": 486
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Mandíbula (Inclusive Queixo)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 5
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Face, Partes Múltiplas",
+      "motivo": "Típico",
+      "quantidade": 11893
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Face, Partes Múltiplas",
+      "motivo": "Trajeto",
+      "quantidade": 2433
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Face, Partes Múltiplas",
+      "motivo": "Doença do trabalho",
+      "quantidade": 62
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Cabeça, Partes Múltiplas",
+      "motivo": "Típico",
+      "quantidade": 9362
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Cabeça, Partes Múltiplas",
+      "motivo": "Trajeto",
+      "quantidade": 3385
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Cabeça, Partes Múltiplas",
+      "motivo": "Doença do trabalho",
+      "quantidade": 324
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Cabeça, Não informado",
+      "motivo": "Típico",
+      "quantidade": 16420
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Cabeça, Não informado",
+      "motivo": "Trajeto",
+      "quantidade": 3425
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Cabeca",
+      "regiao": "Cabeça e face",
+      "parte_corpo": "Cabeça, Não informado",
+      "motivo": "Doença do trabalho",
+      "quantidade": 1629
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Bracos",
+      "regiao": "Braços e punhos",
+      "parte_corpo": "Braço (Entre o Punho e o Ombro)",
+      "motivo": "Típico",
+      "quantidade": 23374
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Bracos",
+      "regiao": "Braços e punhos",
+      "parte_corpo": "Braço (Entre o Punho e o Ombro)",
+      "motivo": "Trajeto",
+      "quantidade": 11839
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Bracos",
+      "regiao": "Braços e punhos",
+      "parte_corpo": "Braço (Entre o Punho e o Ombro)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 489
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Bracos",
+      "regiao": "Braços e punhos",
+      "parte_corpo": "Braço (Acima do Cotovelo)",
+      "motivo": "Típico",
+      "quantidade": 4943
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Bracos",
+      "regiao": "Braços e punhos",
+      "parte_corpo": "Braço (Acima do Cotovelo)",
+      "motivo": "Trajeto",
+      "quantidade": 2557
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Bracos",
+      "regiao": "Braços e punhos",
+      "parte_corpo": "Braço (Acima do Cotovelo)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 73
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pescoco",
+      "regiao": "Pescoço",
+      "parte_corpo": "Pescoço",
+      "motivo": "Típico",
+      "quantidade": 2129
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pescoco",
+      "regiao": "Pescoço",
+      "parte_corpo": "Pescoço",
+      "motivo": "Trajeto",
+      "quantidade": 1081
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pescoco",
+      "regiao": "Pescoço",
+      "parte_corpo": "Pescoço",
+      "motivo": "Doença do trabalho",
+      "quantidade": 64
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Bracos",
+      "regiao": "Braços e punhos",
+      "parte_corpo": "Cotovelo",
+      "motivo": "Típico",
+      "quantidade": 4430
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Bracos",
+      "regiao": "Braços e punhos",
+      "parte_corpo": "Cotovelo",
+      "motivo": "Trajeto",
+      "quantidade": 3043
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Bracos",
+      "regiao": "Braços e punhos",
+      "parte_corpo": "Cotovelo",
+      "motivo": "Doença do trabalho",
+      "quantidade": 208
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Bracos",
+      "regiao": "Braços e punhos",
+      "parte_corpo": "Antebraço (Entre o Punho e o Cotovelo)",
+      "motivo": "Típico",
+      "quantidade": 12910
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Bracos",
+      "regiao": "Braços e punhos",
+      "parte_corpo": "Antebraço (Entre o Punho e o Cotovelo)",
+      "motivo": "Trajeto",
+      "quantidade": 3806
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Bracos",
+      "regiao": "Braços e punhos",
+      "parte_corpo": "Antebraço (Entre o Punho e o Cotovelo)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 101
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Bracos",
+      "regiao": "Braços e punhos",
+      "parte_corpo": "Punho",
+      "motivo": "Típico",
+      "quantidade": 13932
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Bracos",
+      "regiao": "Braços e punhos",
+      "parte_corpo": "Punho",
+      "motivo": "Trajeto",
+      "quantidade": 5628
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Bracos",
+      "regiao": "Braços e punhos",
+      "parte_corpo": "Punho",
+      "motivo": "Doença do trabalho",
+      "quantidade": 805
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Maos",
+      "regiao": "Mãos e dedos",
+      "parte_corpo": "Mão (Exceto Punho ou Dedos)",
+      "motivo": "Típico",
+      "quantidade": 53868
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Maos",
+      "regiao": "Mãos e dedos",
+      "parte_corpo": "Mão (Exceto Punho ou Dedos)",
+      "motivo": "Trajeto",
+      "quantidade": 7167
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Maos",
+      "regiao": "Mãos e dedos",
+      "parte_corpo": "Mão (Exceto Punho ou Dedos)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 330
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Maos",
+      "regiao": "Mãos e dedos",
+      "parte_corpo": "Dedo",
+      "motivo": "Típico",
+      "quantidade": 166743
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Maos",
+      "regiao": "Mãos e dedos",
+      "parte_corpo": "Dedo",
+      "motivo": "Trajeto",
+      "quantidade": 7530
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Maos",
+      "regiao": "Mãos e dedos",
+      "parte_corpo": "Dedo",
+      "motivo": "Doença do trabalho",
+      "quantidade": 530
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Superiores",
+      "regiao": "Membros superiores sem parte específica",
+      "parte_corpo": "Membros Superiores, Partes Múltiplas",
+      "motivo": "Típico",
+      "quantidade": 8153
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Superiores",
+      "regiao": "Membros superiores sem parte específica",
+      "parte_corpo": "Membros Superiores, Partes Múltiplas",
+      "motivo": "Trajeto",
+      "quantidade": 7412
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Superiores",
+      "regiao": "Membros superiores sem parte específica",
+      "parte_corpo": "Membros Superiores, Partes Múltiplas",
+      "motivo": "Doença do trabalho",
+      "quantidade": 740
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Superiores",
+      "regiao": "Membros superiores sem parte específica",
+      "parte_corpo": "Membros Superiores, Não Informado",
+      "motivo": "Típico",
+      "quantidade": 4939
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Superiores",
+      "regiao": "Membros superiores sem parte específica",
+      "parte_corpo": "Membros Superiores, Não Informado",
+      "motivo": "Trajeto",
+      "quantidade": 3364
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Superiores",
+      "regiao": "Membros superiores sem parte específica",
+      "parte_corpo": "Membros Superiores, Não Informado",
+      "motivo": "Doença do trabalho",
+      "quantidade": 965
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Ombros",
+      "regiao": "Ombros",
+      "parte_corpo": "Ombro",
+      "motivo": "Típico",
+      "quantidade": 13214
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Ombros",
+      "regiao": "Ombros",
+      "parte_corpo": "Ombro",
+      "motivo": "Trajeto",
+      "quantidade": 10518
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Ombros",
+      "regiao": "Ombros",
+      "parte_corpo": "Ombro",
+      "motivo": "Doença do trabalho",
+      "quantidade": 1767
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Tronco",
+      "regiao": "Tórax e abdome",
+      "parte_corpo": "Tórax (Inclusive Órgãos Internos)",
+      "motivo": "Típico",
+      "quantidade": 5342
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Tronco",
+      "regiao": "Tórax e abdome",
+      "parte_corpo": "Tórax (Inclusive Órgãos Internos)",
+      "motivo": "Trajeto",
+      "quantidade": 3362
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Tronco",
+      "regiao": "Tórax e abdome",
+      "parte_corpo": "Tórax (Inclusive Órgãos Internos)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 157
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Dorso",
+      "regiao": "Dorso e coluna",
+      "parte_corpo": "Dorso (Inclusive Músculos Dorsais, Coluna e Medula Espinhal)",
+      "motivo": "Típico",
+      "quantidade": 14201
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Dorso",
+      "regiao": "Dorso e coluna",
+      "parte_corpo": "Dorso (Inclusive Músculos Dorsais, Coluna e Medula Espinhal)",
+      "motivo": "Trajeto",
+      "quantidade": 3512
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Dorso",
+      "regiao": "Dorso e coluna",
+      "parte_corpo": "Dorso (Inclusive Músculos Dorsais, Coluna e Medula Espinhal)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 1812
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Tronco",
+      "regiao": "Tórax e abdome",
+      "parte_corpo": "Abdome (Inclusive Órgãos Internos)",
+      "motivo": "Típico",
+      "quantidade": 2229
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Tronco",
+      "regiao": "Tórax e abdome",
+      "parte_corpo": "Abdome (Inclusive Órgãos Internos)",
+      "motivo": "Trajeto",
+      "quantidade": 833
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Tronco",
+      "regiao": "Tórax e abdome",
+      "parte_corpo": "Abdome (Inclusive Órgãos Internos)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 167
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Quadris",
+      "regiao": "Quadris",
+      "parte_corpo": "Quadris (Inclusive Pélvis, Órgãos Pélvicos e Nádegas",
+      "motivo": "Típico",
+      "quantidade": 5798
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Quadris",
+      "regiao": "Quadris",
+      "parte_corpo": "Quadris (Inclusive Pélvis, Órgãos Pélvicos e Nádegas",
+      "motivo": "Trajeto",
+      "quantidade": 3137
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Quadris",
+      "regiao": "Quadris",
+      "parte_corpo": "Quadris (Inclusive Pélvis, Órgãos Pélvicos e Nádegas",
+      "motivo": "Doença do trabalho",
+      "quantidade": 136
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "TroncoGeral",
+      "regiao": "Tronco sem parte específica",
+      "parte_corpo": "Tronco, Parte Múltiplas",
+      "motivo": "Típico",
+      "quantidade": 4119
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "TroncoGeral",
+      "regiao": "Tronco sem parte específica",
+      "parte_corpo": "Tronco, Parte Múltiplas",
+      "motivo": "Trajeto",
+      "quantidade": 2624
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "TroncoGeral",
+      "regiao": "Tronco sem parte específica",
+      "parte_corpo": "Tronco, Parte Múltiplas",
+      "motivo": "Doença do trabalho",
+      "quantidade": 154
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "TroncoGeral",
+      "regiao": "Tronco sem parte específica",
+      "parte_corpo": "Trono, Não Informado",
+      "motivo": "Típico",
+      "quantidade": 4088
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "TroncoGeral",
+      "regiao": "Tronco sem parte específica",
+      "parte_corpo": "Trono, Não Informado",
+      "motivo": "Trajeto",
+      "quantidade": 1472
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "TroncoGeral",
+      "regiao": "Tronco sem parte específica",
+      "parte_corpo": "Trono, Não Informado",
+      "motivo": "Doença do trabalho",
+      "quantidade": 88
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pernas",
+      "regiao": "Pernas",
+      "parte_corpo": "Perna (Entre o Tornozelo e a Pélvis)",
+      "motivo": "Típico",
+      "quantidade": 21891
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pernas",
+      "regiao": "Pernas",
+      "parte_corpo": "Perna (Entre o Tornozelo e a Pélvis)",
+      "motivo": "Trajeto",
+      "quantidade": 16045
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pernas",
+      "regiao": "Pernas",
+      "parte_corpo": "Perna (Entre o Tornozelo e a Pélvis)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 110
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pernas",
+      "regiao": "Pernas",
+      "parte_corpo": "Coxa",
+      "motivo": "Típico",
+      "quantidade": 3880
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pernas",
+      "regiao": "Pernas",
+      "parte_corpo": "Coxa",
+      "motivo": "Trajeto",
+      "quantidade": 1241
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pernas",
+      "regiao": "Pernas",
+      "parte_corpo": "Coxa",
+      "motivo": "Doença do trabalho",
+      "quantidade": 23
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Joelhos",
+      "regiao": "Joelhos",
+      "parte_corpo": "Joelho",
+      "motivo": "Típico",
+      "quantidade": 27525
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Joelhos",
+      "regiao": "Joelhos",
+      "parte_corpo": "Joelho",
+      "motivo": "Trajeto",
+      "quantidade": 18063
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Joelhos",
+      "regiao": "Joelhos",
+      "parte_corpo": "Joelho",
+      "motivo": "Doença do trabalho",
+      "quantidade": 366
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pernas",
+      "regiao": "Pernas",
+      "parte_corpo": "Perna (do Tornozelo, Exclusive, ao Joelho, Exclusive)",
+      "motivo": "Típico",
+      "quantidade": 16357
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pernas",
+      "regiao": "Pernas",
+      "parte_corpo": "Perna (do Tornozelo, Exclusive, ao Joelho, Exclusive)",
+      "motivo": "Trajeto",
+      "quantidade": 11547
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pernas",
+      "regiao": "Pernas",
+      "parte_corpo": "Perna (do Tornozelo, Exclusive, ao Joelho, Exclusive)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 78
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pes",
+      "regiao": "Pés e tornozelos",
+      "parte_corpo": "Articulação do Tornozelo",
+      "motivo": "Típico",
+      "quantidade": 20635
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pes",
+      "regiao": "Pés e tornozelos",
+      "parte_corpo": "Articulação do Tornozelo",
+      "motivo": "Trajeto",
+      "quantidade": 9731
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pes",
+      "regiao": "Pés e tornozelos",
+      "parte_corpo": "Articulação do Tornozelo",
+      "motivo": "Doença do trabalho",
+      "quantidade": 78
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pes",
+      "regiao": "Pés e tornozelos",
+      "parte_corpo": "Pé (Exceto Artelhos)",
+      "motivo": "Típico",
+      "quantidade": 53583
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pes",
+      "regiao": "Pés e tornozelos",
+      "parte_corpo": "Pé (Exceto Artelhos)",
+      "motivo": "Trajeto",
+      "quantidade": 17364
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pes",
+      "regiao": "Pés e tornozelos",
+      "parte_corpo": "Pé (Exceto Artelhos)",
+      "motivo": "Doença do trabalho",
+      "quantidade": 235
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pes",
+      "regiao": "Pés e tornozelos",
+      "parte_corpo": "Artelho",
+      "motivo": "Típico",
+      "quantidade": 3208
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pes",
+      "regiao": "Pés e tornozelos",
+      "parte_corpo": "Artelho",
+      "motivo": "Trajeto",
+      "quantidade": 885
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Pes",
+      "regiao": "Pés e tornozelos",
+      "parte_corpo": "Artelho",
+      "motivo": "Doença do trabalho",
+      "quantidade": 8
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Inferiores",
+      "regiao": "Membros inferiores sem parte específica",
+      "parte_corpo": "Membros Inferiores, Partes Múltiplas",
+      "motivo": "Típico",
+      "quantidade": 3766
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Inferiores",
+      "regiao": "Membros inferiores sem parte específica",
+      "parte_corpo": "Membros Inferiores, Partes Múltiplas",
+      "motivo": "Trajeto",
+      "quantidade": 4910
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Inferiores",
+      "regiao": "Membros inferiores sem parte específica",
+      "parte_corpo": "Membros Inferiores, Partes Múltiplas",
+      "motivo": "Doença do trabalho",
+      "quantidade": 95
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Inferiores",
+      "regiao": "Membros inferiores sem parte específica",
+      "parte_corpo": "Membros Inferiores, Não Informado",
+      "motivo": "Típico",
+      "quantidade": 5047
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Inferiores",
+      "regiao": "Membros inferiores sem parte específica",
+      "parte_corpo": "Membros Inferiores, Não Informado",
+      "motivo": "Trajeto",
+      "quantidade": 3909
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Inferiores",
+      "regiao": "Membros inferiores sem parte específica",
+      "parte_corpo": "Membros Inferiores, Não Informado",
+      "motivo": "Doença do trabalho",
+      "quantidade": 63
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Multiplas",
+      "regiao": "Partes múltiplas",
+      "parte_corpo": "Partes Múltiplas",
+      "motivo": "Típico",
+      "quantidade": 16476
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Multiplas",
+      "regiao": "Partes múltiplas",
+      "parte_corpo": "Partes Múltiplas",
+      "motivo": "Trajeto",
+      "quantidade": 30165
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Multiplas",
+      "regiao": "Partes múltiplas",
+      "parte_corpo": "Partes Múltiplas",
+      "motivo": "Doença do trabalho",
+      "quantidade": 350
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Sistemas e Aparelhos",
+      "motivo": "Típico",
+      "quantidade": 482
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Sistemas e Aparelhos",
+      "motivo": "Trajeto",
+      "quantidade": 88
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Sistemas e Aparelhos",
+      "motivo": "Doença do trabalho",
+      "quantidade": 273
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Aparelho Circulatório",
+      "motivo": "Típico",
+      "quantidade": 57
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Aparelho Circulatório",
+      "motivo": "Trajeto",
+      "quantidade": 12
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Aparelho Circulatório",
+      "motivo": "Doença do trabalho",
+      "quantidade": 47
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Aparelho Respiratório",
+      "motivo": "Típico",
+      "quantidade": 2119
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Aparelho Respiratório",
+      "motivo": "Trajeto",
+      "quantidade": 31
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Aparelho Respiratório",
+      "motivo": "Doença do trabalho",
+      "quantidade": 419
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Sistema Nervoso",
+      "motivo": "Típico",
+      "quantidade": 1843
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Sistema Nervoso",
+      "motivo": "Trajeto",
+      "quantidade": 338
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Sistema Nervoso",
+      "motivo": "Doença do trabalho",
+      "quantidade": 6773
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Aparelho Digestivo",
+      "motivo": "Típico",
+      "quantidade": 368
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Aparelho Digestivo",
+      "motivo": "Trajeto",
+      "quantidade": 9
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Aparelho Digestivo",
+      "motivo": "Doença do trabalho",
+      "quantidade": 131
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Aparelho Gênito-Urinário",
+      "motivo": "Típico",
+      "quantidade": 229
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Aparelho Gênito-Urinário",
+      "motivo": "Trajeto",
+      "quantidade": 74
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Aparelho Gênito-Urinário",
+      "motivo": "Doença do trabalho",
+      "quantidade": 17
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Sistema Músculo-Esquelético",
+      "motivo": "Típico",
+      "quantidade": 407
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Sistema Músculo-Esquelético",
+      "motivo": "Trajeto",
+      "quantidade": 216
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Sistema Músculo-Esquelético",
+      "motivo": "Doença do trabalho",
+      "quantidade": 176
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Sistemas e Aparelhos, Não Informado",
+      "motivo": "Típico",
+      "quantidade": 371
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Sistemas e Aparelhos, Não Informado",
+      "motivo": "Trajeto",
+      "quantidade": 106
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "Sistemas",
+      "regiao": "Sistemas e aparelhos",
+      "parte_corpo": "Sistemas e Aparelhos, Não Informado",
+      "motivo": "Doença do trabalho",
+      "quantidade": 658
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "SemLocal",
+      "regiao": "Localização da lesão não informada",
+      "parte_corpo": "Localização da lesão, Não Informado",
+      "motivo": "Típico",
+      "quantidade": 3473
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "SemLocal",
+      "regiao": "Localização da lesão não informada",
+      "parte_corpo": "Localização da lesão, Não Informado",
+      "motivo": "Trajeto",
+      "quantidade": 2834
+    },
+    {
+      "ano": 2025,
+      "regiao_id": "SemLocal",
+      "regiao": "Localização da lesão não informada",
+      "parte_corpo": "Localização da lesão, Não Informado",
+      "motivo": "Doença do trabalho",
+      "quantidade": 1113
+    }
+  ]
+}
