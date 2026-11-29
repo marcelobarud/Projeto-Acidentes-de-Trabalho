@@ -1,2 +1,6 @@
 **/.pbi/
 **/__pycache__/
+/data/brutos/
+/data/temporarios/
+/.env
+/.env.*
