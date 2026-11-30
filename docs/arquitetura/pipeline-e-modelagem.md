@@ -2,6 +2,8 @@
 
 A ingestão, o tratamento e a reconciliação do layout piloto foram implementados na Fase 2.2. Este documento preserva a proposta de modelagem. [Pipeline local](pipeline-cat-piloto.md) · [Contrato de dados](../dados/contrato-cat-piloto.md)
 
+A Fase 2.3.2 delimita a primeira versão do dashboard a ocorrências de 2026. A [proposta de contrato de consumo](contrato-consumo-cat-2026.md) registra os campos previstos, os denominadores anatômicos e os controles da futura publicação analítica.
+
 **Data:** 29/11/2026. **Estado:** recomendada para revisão. A proposta usa o [perfil CAT](../dados/perfil-cat.md) e a [auditoria do protótipo](../relatorios/fases/auditoria-tecnica.md).
 
 ## Arquitetura

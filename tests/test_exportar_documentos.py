@@ -177,7 +177,7 @@ class ExportarDocumentosTests(unittest.TestCase):
 
     def test_documentos_estruturados_exigem_caminho_literal_permitido(self) -> None:
         allowed = {f"docs/dados/{name}.json" for name in ("amostras-cat", "inventario-cat", "qualidade-cat-piloto",
-                                                         "qualidade-cat-2026")}
+                                                         "qualidade-cat-2026", "cenarios-cat-2026")}
         for name in allowed | {"docs/dados/interno.json", "docs/dados/dicionario.csv",
                                "docs/qualidade-cat-piloto.json", "data/inventario-cat.json"}:
             self.put(name, "{}\n")

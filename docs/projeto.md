@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Analisar a distribuição dos registros de acidente de trabalho por parte do corpo atingida. O painel terá uma silhueta selecionável e detalhamento por período, tipo de acidente, atividade econômica (CNAE), ocupação (CBO), natureza da lesão e agente causador, conforme a qualidade da CAT pública. A UF de ocorrência fica bloqueada até validação. Município e UF do empregador são candidatos a recortes cadastrais próprios.
+Analisar a distribuição dos registros de acidente de trabalho por parte do corpo atingida. A primeira versão do dashboard será dedicada a **ocorrências de 2026**, com as competências nominais de janeiro a setembro já homologadas. O painel terá uma silhueta selecionável e detalhamento por período, tipo de acidente, atividade econômica (CNAE), ocupação (CBO), natureza da lesão e agente causador, conforme a qualidade da CAT pública. A UF de ocorrência fica bloqueada até validação. Município e UF do empregador são candidatos a recortes cadastrais próprios.
 
 ## Fase 1
 
@@ -29,6 +29,16 @@ O usuário aprovou ago–set/2026 para homologação técnica. O pipeline produz
 ## Fase 2.3.1
 
 O usuário aprovou a expansão de janeiro a setembro de 2026. Os nove recursos passaram pelo contrato de 27 colunas. A auditoria encontrou sobreposição expressiva entre maio, junho e julho. As linhas permanecem na publicação técnica e qualquer indicador temporal para o dashboard precisa explicitar a cobertura e a sobreposição. [Relatório da Fase 2.3.1](relatorios/fases/fase-2-3-1.md)
+
+## Fase 2.3.2
+
+O usuário aprovou a homologação da Fase 2.3.1 e definiu 2026 como foco da primeira versão do dashboard. Python e CSV permanecem na infraestrutura local. A composição B, a política de retenção e os denominadores da silhueta seguem como propostas. [Relatório da Fase 2.3.2](relatorios/fases/fase-2-3-2.md) · [Composição analítica](governanca/composicao-analitica-cat.md) · [Contrato de consumo](arquitetura/contrato-consumo-cat-2026.md)
+
+## Roadmap
+
+1. Aprovar a composição analítica, a política de cobertura e os denominadores. A decisão de limpeza é independente da escolha de composição. O usuário pode encaminhar a consulta metodológica ao INSS.
+2. Na Fase 3, criar a publicação analítica aprovada, implementar o contrato de consumo e validar o Power BI com recorte de 2026. Manter visível que janeiro a setembro são as competências homologadas. Acrescentar outros recursos de 2026 somente após validação e autorização.
+3. Tratar 2011–2025 como evolução futura. O inventário e os estudos históricos permanecem disponíveis e a arquitetura conserva os vínculos por layout, versão e competência. [Inventário da CAT](dados/inventario-cat.json) · [Estudo de cobertura histórica](pesquisas/cobertura-historica-cat.md)
 
 ## Fontes
 
@@ -73,6 +83,8 @@ O usuário aprovou a expansão de janeiro a setembro de 2026. Os nove recursos p
 | 2026-11-29 | Aprovar os lotes de agosto e setembro/2026 para homologar a ingestão e o tratamento da CAT. | Aprovada pelo usuário na Fase 2.2 |
 | 2026-11-29 | Atualizar o objetivo do painel para bloquear a UF de ocorrência e explicitar o caráter cadastral dos recortes do empregador. | Registrada na Fase 2.2 |
 | 2026-11-30 | Expandir a publicação técnica da CAT para jan–set/2026 e manter as regras de contagem da Fase 2.2. | Aprovada pelo usuário na Fase 2.3.1 |
+| 2026-11-30 | Dedicar a primeira versão do dashboard a ocorrências de 2026, preservar os estudos de 2011–2025 e operar com Python/CSV na infraestrutura existente. | Aprovada pelo usuário na Fase 2.3.2 |
+| 2026-11-30 | Adotar composição B para a camada analítica, dois denominadores para a silhueta e retenção local com uma publicação anterior validada. | Propostas técnicas pendentes de aprovação |
 
 Registre novas decisões na tabela com data, impacto e estado. Atualize as regras e os links nas seções correspondentes quando houver mudanças.
 

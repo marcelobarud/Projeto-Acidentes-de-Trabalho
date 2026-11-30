@@ -10,6 +10,8 @@ O escopo automático inclui Markdown, reStructuredText e AsciiDoc na raiz, arqui
 
 Os caminhos estruturados autorizados são `docs/dados/inventario-cat.json`, `docs/dados/amostras-cat.json`, `docs/dados/qualidade-cat-piloto.json` e `docs/dados/qualidade-cat-2026.json`. São metadados públicos e estatísticas agregadas, revisados para compartilhamento. O resumo de 2026 usa a opção `--resumo-publicavel` da auditoria, com supressão de cruzamentos raros. Os arquivos autorizados entram quando adicionados, modificados ou renomeados no último commit. Relatórios operacionais em `data/qualidade/`, outros JSONs, CSVs, dados tratados e microdados ficam fora do escopo.
 
+`docs/dados/cenarios-cat-2026.json` também está na lista de permissão. Contém os totais simulados, as distribuições agregadas e a evidência de rastreabilidade por arquivo, sem chaves de linha ou fingerprints individuais.
+
 ## Executar e conferir
 
 Com Git e Python disponíveis no Windows, execute na raiz após cada commit:
