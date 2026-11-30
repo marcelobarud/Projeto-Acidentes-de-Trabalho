@@ -49,15 +49,15 @@
                     }
                   ],
                   "Values": [
-                    [{"Literal": {"Value": "2026-01"}}],
-                    [{"Literal": {"Value": "2026-02"}}],
-                    [{"Literal": {"Value": "2026-03"}}],
-                    [{"Literal": {"Value": "2026-04"}}],
-                    [{"Literal": {"Value": "2026-05"}}],
-                    [{"Literal": {"Value": "2026-06"}}],
-                    [{"Literal": {"Value": "2026-07"}}],
-                    [{"Literal": {"Value": "2026-08"}}],
-                    [{"Literal": {"Value": "2026-09"}}]
+                    [{"Literal": {"Value": "'2026-01'"}}],
+                    [{"Literal": {"Value": "'2026-02'"}}],
+                    [{"Literal": {"Value": "'2026-03'"}}],
+                    [{"Literal": {"Value": "'2026-04'"}}],
+                    [{"Literal": {"Value": "'2026-05'"}}],
+                    [{"Literal": {"Value": "'2026-06'"}}],
+                    [{"Literal": {"Value": "'2026-07'"}}],
+                    [{"Literal": {"Value": "'2026-08'"}}],
+                    [{"Literal": {"Value": "'2026-09'"}}]
                   ]
                 }
               }

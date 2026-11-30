@@ -54,6 +54,8 @@ Na Fase 3.1, o usuário autorizou a adoção provisória do cenário B, o recort
 
 ## Pipeline e modelo
 
+- **Diretriz de desempenho integrada.** A engenharia Python entrega fato, dimensões, chaves e validações. O Power Query importa o snapshot e aplica esquema e tipos, com o calendário como exceção gerada no Power BI. O modelo semântico administra estrutura e propagação. DAX calcula medidas dependentes do contexto. Compare tempo, memória e armazenamento de ponta a ponta a cada otimização. [Contrato dimensional](arquitetura/contrato-dimensional-cat-2026.md) · [Fase 3.1.1](relatorios/fases/fase-3-1-1.md)
+
 - **Protótipo atual.** O extrator Python lê a tabela anual do AEPS, valida as somas e gera CSV e JSON. Cada linha descreve uma parte atingida e um motivo, com uma contagem agregada. O CSV carrega somente casos com CAT registrada. O AEPS 2025 contabiliza 829.297 nessa condição e 108.691 sem CAT, com parte do corpo ignorada. O gerador do PBIP incorpora o CSV ao modelo local e o visual Deneb usa a geometria de `powerbi/silhueta.json`.
 - **Extração mensal.** O piloto aprovado para ago–set/2026 preserva originais e tratados fora do Git, com manifesto por janela e versão por SHA-256. O CSV UTF-8 mantém um esquema estável no layout piloto. [Execução local](arquitetura/pipeline-cat-piloto.md) · [Contrato](dados/contrato-cat-piloto.md)
 - **Modelo de microdados planejado.** Usar uma tabela de registros da CAT e dimensões de data, parte do corpo, atividade econômica e ocupação. Usar a data do acidente como referência temporal inicial. O conector Pasta pode combinar os CSVs mensais.
@@ -86,7 +88,8 @@ Na Fase 3.1, o usuário autorizou a adoção provisória do cenário B, o recort
 | 2026-11-29 | Atualizar o objetivo do painel para bloquear a UF de ocorrência e explicitar o caráter cadastral dos recortes do empregador. | Registrada na Fase 2.2 |
 | 2026-11-30 | Expandir a publicação técnica da CAT para jan–set/2026 e manter as regras de contagem da Fase 2.2. | Aprovada pelo usuário na Fase 2.3.1 |
 | 2026-11-30 | Dedicar a primeira versão do dashboard a ocorrências de 2026, preservar os estudos de 2011–2025 e operar com Python/CSV na infraestrutura existente. | Aprovada pelo usuário na Fase 2.3.2 |
-| 2026-11-30 | Adotar composição B para a camada analítica, dois denominadores para a silhueta e retenção local com uma publicação anterior validada. | Propostas técnicas pendentes de aprovação |
+| 2026-11-30 | Adotar composição B para a camada analítica e dois denominadores para a silhueta. | Aprovada em caráter provisório na Fase 3.1. A política de exclusão local segue pendente |
+| 2026-11-30 | Materializar a estrela no Python e fixar o snapshot dimensional no Power BI. Usar chave inteira estável apenas na dimensão anatômica, onde a redução do CSV foi medida. | Diretriz aprovada e implementada na Fase 3.1.1 |
 
 Registre novas decisões na tabela com data, impacto e estado. Atualize as regras e os links nas seções correspondentes quando houver mudanças.
 

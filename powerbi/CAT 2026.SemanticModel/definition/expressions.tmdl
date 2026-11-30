@@ -2,175 +2,78 @@ expression CaminhoPublicacaoCAT = "" meta [IsParameterQuery=true, Type="Text", I
 
 expression FonteCAT =
 		let
-			Raiz = Text.Trim(CaminhoPublicacaoCAT),
-			RaizValidada = if Raiz = "" then error Error.Record("Parâmetro obrigatório", "Defina CaminhoPublicacaoCAT como o caminho local para data/analitica/cat.", [Parametro="CaminhoPublicacaoCAT"]) else Raiz,
-			ArquivosCatalogo = Folder.Files(RaizValidada),
-			RaizNormalizada = Text.TrimEnd(RaizValidada, {"/", Character.FromNumber(92)}),
-			PastaRaiz = RaizNormalizada & Character.FromNumber(92),
-			LinhaManifesto = Table.SelectRows(ArquivosCatalogo, each [Name] = "manifesto.json" and [Folder Path] = PastaRaiz),
-			ManifestoBinario = if Table.RowCount(LinhaManifesto) <> 1 then error Error.Record("Manifesto ausente ou duplicado", "Esperado exatamente um manifesto.json na raiz da publicação.", []) else LinhaManifesto{0}[Content],
-			Manifesto = Json.Document(ManifestoBinario),
-			ManifestoValidado = if Manifesto[politica] <> "B-2026-v1" then error Error.Record("Política inesperada", "A publicação não usa a política aprovada B-2026-v1.", [Encontrada=Manifesto[politica]]) else Manifesto,
-			Diretorio = ManifestoValidado[diretorio_csv],
-			DiretorioId = if Text.StartsWith(Diretorio, "snapshot-") then Text.AfterDelimiter(Diretorio, "snapshot-") else "",
-			DiretorioValidado = if not Text.StartsWith(Diretorio, "snapshot-") or Text.Length(DiretorioId) <> 24 or Text.Select(Text.Lower(DiretorioId), Text.ToList("0123456789abcdef")) <> Text.Lower(DiretorioId) then error Error.Record("Diretório inválido", "diretorio_csv deve ser snapshot- seguido de 24 caracteres hexadecimais, relativo a data/analitica/cat.", [Diretorio=Diretorio]) else Diretorio,
-			Arquivos = ManifestoValidado[arquivos],
-			Nomes = List.Transform(Arquivos, each _[nome]),
-			Hex = Text.ToList("0123456789abcdef"),
-			HexValido = (Valor as text, Comprimento as number) as logical => Text.Length(Valor) = Comprimento and Text.Select(Text.Lower(Valor), Hex) = Text.Lower(Valor),
-			CompetenciasPermitidas = {"2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-08", "2026-09"},
-			NomesPermitidos = List.Transform(CompetenciasPermitidas, each "CAT-" & _ & ".csv"),
-			ArquivosValidos = if List.Count(Arquivos) <> 7 or List.Sort(Nomes) <> List.Sort(NomesPermitidos) or List.Count(List.Distinct(Nomes)) <> List.Count(Nomes) or not List.AllTrue(List.Transform(Arquivos, each HexValido(_[sha256], 64) and _[registros] >= 0)) then error Error.Record("Lista de arquivos inválida", "A publicação B-2026-v1 deve enumerar exatamente os sete CSVs aprovados, com SHA-256 e contagens válidos.", []) else Arquivos,
-			PastaCSV = PastaRaiz & DiretorioValidado & Character.FromNumber(92),
-			ArquivosFisicosPublicacao = Table.SelectRows(ArquivosCatalogo, each [Folder Path] = PastaCSV),
-			NomesFisicos = Table.Column(ArquivosFisicosPublicacao, "Name"),
-			ConteudoValidado = List.Sort(NomesFisicos) = List.Sort(NomesPermitidos),
-			TotalEsperado = ManifestoValidado[registros],
-			TotalValidado = if List.Sum(List.Transform(ArquivosValidos, each _[registros])) <> TotalEsperado then error Error.Record("Contagem do manifesto inválida", "A soma das contagens dos arquivos diverge de manifesto.registros.", [Esperada=TotalEsperado]) else TotalEsperado,
-			ColunasEsperadas = {"recurso_id", "posicao_linha_origem", "competencia_nominal", "data_acidente", "data_emissao_cat", "tipo_acidente_original", "grupo_anatomico", "subregiao_anatomica", "status_mapeamento_anatomico", "regiao_visualizavel", "sexo_original", "faixa_etaria_na_ocorrencia", "cnae_codigo", "cbo_codigo", "natureza_lesao_original", "agente_causador_original", "indicador_obito_acidente", "parte_corpo_original"},
-			Importar = (Arquivo as record) as table =>
-				let
-					Nome = Arquivo[nome],
-					NomeValidado = if Text.Contains(Nome, "..") or Text.Contains(Nome, "/") or Text.Contains(Nome, "\\") then error Error.Record("Nome inválido", "O campo nome deve conter apenas o nome de um arquivo CSV.", [Nome=Nome]) else Nome,
-					ArquivoFisico = Table.SelectRows(ArquivosFisicosPublicacao, each [Name] = NomeValidado),
-					BinarioCSV = if Table.RowCount(ArquivoFisico) <> 1 then error Error.Record("CSV ausente ou duplicado", "O arquivo enumerado no manifesto precisa existir uma única vez no snapshot ativo.", [Arquivo=Nome]) else ArquivoFisico{0}[Content],
-					CSV = Csv.Document(BinarioCSV, [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-					Cabecalho = Table.PromoteHeaders(CSV, [PromoteAllScalars=true]),
-					Colunas = Table.ColumnNames(Cabecalho),
-					SchemaValidado = if Colunas <> ColunasEsperadas then error Error.Record("Schema CSV inválido", "As 18 colunas devem corresponder ao contrato, incluindo parte_corpo_original.", [Arquivo=Nome, Encontradas=Colunas]) else Cabecalho,
-					Contagem = Table.RowCount(SchemaValidado),
-					ContagemValidada = if Contagem <> Arquivo[registros] then error Error.Record("Contagem divergente", "A quantidade de registros no CSV diverge do manifesto.", [Arquivo=Nome, Esperada=Arquivo[registros], Encontrada=Contagem]) else SchemaValidado,
-					IDs = List.Distinct(ContagemValidada[recurso_id]),
-					Nominais = List.Distinct(ContagemValidada[competencia_nominal]),
-					IdentidadeValidada = if List.Count(IDs) <> 1 then error Error.Record("Identificação de recurso inválida", "Cada CSV deve conter apenas um recurso_id.", [Arquivo=Nome]) else if Text.Length(IDs{0}) <> 36 or Text.Middle(IDs{0}, 8, 1) <> "-" or Text.Middle(IDs{0}, 13, 1) <> "-" or Text.Middle(IDs{0}, 18, 1) <> "-" or Text.Middle(IDs{0}, 23, 1) <> "-" or not HexValido(Text.Remove(IDs{0}, {"-"}), 32) then error Error.Record("Identificação de recurso inválida", "O recurso_id deve ser um UUID no formato hexadecimal padrão.", [Arquivo=Nome]) else if List.Count(Nominais) <> 1 then error Error.Record("Competência inválida", "Cada CSV deve conter apenas uma competência nominal.", [Arquivo=Nome]) else if not List.Contains(CompetenciasPermitidas, Nominais{0}) or Nominais{0} <> Text.Middle(Nome, 4, 7) then error Error.Record("Competência inválida", "A competência do CSV deve corresponder ao nome do arquivo e à lista aprovada.", [Arquivo=Nome]) else let Recurso = List.Select(ManifestoValidado[recursos], each _[competencia_nominal] = Nominais{0}) in if List.Count(Recurso) <> 1 then error Error.Record("Recurso incompatível", "Não há uma única entrada do recurso no campo recursos do manifesto.", [Arquivo=Nome, Competencia=Nominais{0}]) else if Recurso{0}[recurso_id] <> IDs{0} or Recurso{0}[registros] <> Arquivo[registros] then error Error.Record("Recurso incompatível", "recurso_id e contagem do CSV devem corresponder a manifesto.recursos.", [Arquivo=Nome, Competencia=Nominais{0}]) else ContagemValidada,
-					ComArquivo = Table.AddColumn(IdentidadeValidada, "arquivo_origem", each NomeValidado, type text),
-					ComHash = Table.AddColumn(ComArquivo, "sha256_arquivo", each Arquivo[sha256], type text),
-					ComRegistrosManifesto = Table.AddColumn(ComHash, "registros_manifesto", each Arquivo[registros], Int64.Type)
-				in
-					ComRegistrosManifesto,
-			Brutos = if not ConteudoValidado then error Error.Record("Conteúdo inesperado", "O diretório snapshot ativo deve conter somente os sete CSVs enumerados.", [Arquivos=NomesFisicos]) else if TotalValidado <> TotalEsperado then error Error.Record("Contagem do manifesto inválida", "Falha ao validar o total de registros.", []) else Table.Combine(List.Transform(ArquivosValidos, each Importar(_))),
-			Textos = {"recurso_id", "competencia_nominal", "tipo_acidente_original", "grupo_anatomico", "subregiao_anatomica", "status_mapeamento_anatomico", "sexo_original", "faixa_etaria_na_ocorrencia", "cnae_codigo", "cbo_codigo", "natureza_lesao_original", "agente_causador_original", "indicador_obito_acidente", "parte_corpo_original", "arquivo_origem", "sha256_arquivo"},
-			TipadosTexto = Table.TransformColumnTypes(Brutos, List.Transform(Textos, each {_, type text}), "pt-BR"),
-			Inteiros = Table.TransformColumnTypes(TipadosTexto, {{"posicao_linha_origem", Int64.Type}, {"registros_manifesto", Int64.Type}}, "pt-BR"),
-			Datas = Table.TransformColumns(Inteiros, {{"data_acidente", each if _ = null or Text.Trim(_) = "" then null else Date.FromText(_, [Format="yyyy-MM-dd", Culture="en-US"]), type date}, {"data_emissao_cat", each if _ = null or Text.Trim(_) = "" then null else Date.FromText(_, [Format="yyyy-MM-dd", Culture="en-US"]), type date}}),
-			Booleana = Table.TransformColumns(Datas, {{"regiao_visualizavel", each if Text.Lower(Text.Trim(_)) = "sim" then true else if Text.Lower(Text.Trim(_)) = "nao" then false else error Error.Record("Domínio inválido", "regiao_visualizavel deve ser sim ou nao.", [Valor=_]), type logical}}),
-			Chaves = Table.AddColumn(Booleana, "chave_anatomica", each Text.Combine(List.Transform({[parte_corpo_original], [grupo_anatomico], [subregiao_anatomica], [status_mapeamento_anatomico], Text.From([regiao_visualizavel])}, each if _ = null then "§AUSENTE§" else Text.From(_)), Character.FromNumber(31)), type text),
-			ComTipo = Table.AddColumn(Chaves, "tipo_acidente_key", each if [tipo_acidente_original] = null or Text.Trim([tipo_acidente_original]) = "" then "§AUSENTE§" else [tipo_acidente_original], type text),
-			ComCNAE = Table.AddColumn(ComTipo, "cnae_key", each if [cnae_codigo] = null or Text.Trim([cnae_codigo]) = "" then "§AUSENTE§" else [cnae_codigo], type text),
-			ComCBO = Table.AddColumn(ComCNAE, "cbo_key", each if [cbo_codigo] = null or Text.Trim([cbo_codigo]) = "" then "§AUSENTE§" else [cbo_codigo], type text),
-			ComSexo = Table.AddColumn(ComCBO, "sexo_key", each if [sexo_original] = null or Text.Trim([sexo_original]) = "" then "§AUSENTE§" else [sexo_original], type text),
-			ComFaixa = Table.AddColumn(ComSexo, "faixa_etaria_key", each if [faixa_etaria_na_ocorrencia] = null or Text.Trim([faixa_etaria_na_ocorrencia]) = "" then "§AUSENTE§" else [faixa_etaria_na_ocorrencia], type text),
-			ComNatureza = Table.AddColumn(ComFaixa, "natureza_lesao_key", each if [natureza_lesao_original] = null or Text.Trim([natureza_lesao_original]) = "" then "§AUSENTE§" else [natureza_lesao_original], type text),
-			ComAgente = Table.AddColumn(ComNatureza, "agente_causador_key", each if [agente_causador_original] = null or Text.Trim([agente_causador_original]) = "" then "§AUSENTE§" else [agente_causador_original], type text)
+		    Raiz = Text.TrimEnd(Text.Trim(CaminhoPublicacaoCAT), {"/", Character.FromNumber(92)}),
+		    Pasta = if Raiz = "" then error "Defina CaminhoPublicacaoCAT com o snapshot_ativo retornado pelo publicador dimensional." else Raiz,
+		    Arquivos = Folder.Contents(Pasta),
+		    Ler = (Nome as text) as binary =>
+		        let
+		            Encontrados = Table.SelectRows(Arquivos, each [Name] = Nome),
+		            Conteudo = if Table.RowCount(Encontrados) = 1 then Encontrados{0}[Content] else error Error.Record("Arquivo ausente", "Arquivo obrigatório do snapshot dimensional.", [Arquivo=Nome])
+		        in
+		            if Value.Is(Conteudo, type binary) then Conteudo else error Error.Record("Arquivo inválido", "Esperado conteúdo binário.", [Arquivo=Nome]),
+		    Metadados = Json.Document(Ler("manifesto.json")),
+		    Identidade = Metadados[identidade_publicacao],
+		    Snapshot = List.Last(Text.Split(Text.Replace(Pasta, Character.FromNumber(92), "/"), "/")),
+		    Manifesto = if Metadados[contrato] = "cat-dimensional-v2" and Metadados[politica] = "B-2026-v1"
+		        and Metadados[snapshot] = Snapshot and Snapshot = "snapshot-" & Text.Start(Identidade, 24)
+		        and Text.Length(Identidade) = 64
+		        and Record.FieldCount(Metadados[tabelas]) = 10
+		        and Metadados[tabelas][FatoCAT][linhas] = Metadados[registros]
+		        then Metadados else error "O manifesto não corresponde ao snapshot dimensional indicado.",
+		    DataISO = (Valor as nullable text) as nullable date =>
+		        if Valor = null or Valor = "" then null else Date.FromText(Valor, [Format="yyyy-MM-dd", Culture="en-US"]),
+		    Importar = (Nome as text, Colunas as list, TiposEspeciais as list, Conversoes as list) as table =>
+		        let
+		            MetaTabela = Record.Field(Manifesto[tabelas], Nome),
+		            Binario = if MetaTabela[colunas] = Colunas then Ler(Nome & ".csv") else error Error.Record("Contrato de colunas inválido", "O manifesto e o modelo divergem.", [Tabela=Nome]),
+		            CSV = Csv.Document(Binario, [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		            Cabecalho = Table.PromoteHeaders(CSV, [PromoteAllScalars=true]),
+		            Validado = if Table.ColumnNames(Cabecalho) = Colunas then Cabecalho else error Error.Record("Cabeçalho inválido", "O CSV e o modelo divergem.", [Tabela=Nome]),
+		            Especiais = List.Transform(TiposEspeciais & Conversoes, each _{0}),
+		            Textos = List.Transform(List.RemoveItems(Colunas, Especiais), each {_, type text}),
+		            Tipado = Table.TransformColumnTypes(Validado, Textos & TiposEspeciais, "en-US")
+		        in
+		            Table.TransformColumns(Tipado, Conversoes)
 		in
-			ComAgente
+		    [Manifesto=Manifesto, Importar=Importar, DataISO=DataISO]
 
 expression FatoCATFonte =
-		let
-			Fonte = #"FonteCAT",
-			Colunas = Table.SelectColumns(Fonte, {"data_acidente", "data_emissao_cat", "indicador_obito_acidente", "arquivo_origem", "chave_anatomica", "tipo_acidente_key", "cnae_key", "cbo_key", "sexo_key", "faixa_etaria_key", "natureza_lesao_key", "agente_causador_key"})
-		in
-			Colunas
-
-expression DimTipoAcidenteFonte =
-		let
-		    Fonte = #"FonteCAT",
-		    Pares = Table.Distinct(Table.SelectColumns(Fonte, {"tipo_acidente_key", "tipo_acidente_original"})),
-		    Renomeada = Table.RenameColumns(Pares, {{"tipo_acidente_key", "Chave"}}),
-		    Rotulo = Table.AddColumn(Renomeada, "Rotulo", each if [Chave] = "§AUSENTE§" then "Sem informação" else Record.Field(_, "tipo_acidente_original"), type text),
-		    Resultado = Table.ReorderColumns(Rotulo, {"Chave", "Rotulo", "tipo_acidente_original"})
-		in
-		    Resultado
-
-expression DimCNAEFonte =
-		let
-		    Fonte = #"FonteCAT",
-		    Pares = Table.Distinct(Table.SelectColumns(Fonte, {"cnae_key", "cnae_codigo"})),
-		    Renomeada = Table.RenameColumns(Pares, {{"cnae_key", "Chave"}}),
-		    Rotulo = Table.AddColumn(Renomeada, "Rotulo", each if [Chave] = "§AUSENTE§" then "Sem informação" else Record.Field(_, "cnae_codigo"), type text),
-		    Resultado = Table.ReorderColumns(Rotulo, {"Chave", "Rotulo", "cnae_codigo"})
-		in
-		    Resultado
-
-expression DimCBOFonte =
-		let
-		    Fonte = #"FonteCAT",
-		    Pares = Table.Distinct(Table.SelectColumns(Fonte, {"cbo_key", "cbo_codigo"})),
-		    Renomeada = Table.RenameColumns(Pares, {{"cbo_key", "Chave"}}),
-		    Rotulo = Table.AddColumn(Renomeada, "Rotulo", each if [Chave] = "§AUSENTE§" then "Sem informação" else if [cbo_codigo] = "000000" then "000000 · marcador de ausência" else [cbo_codigo], type text),
-		    Situacao = Table.AddColumn(Rotulo, "SituacaoCodigo", each if [Chave] = "§AUSENTE§" then "Código ausente" else if [cbo_codigo] = "000000" then "Marcador 000000" else "Código informado", type text),
-		    Resultado = Table.ReorderColumns(Situacao, {"Chave", "Rotulo", "SituacaoCodigo", "cbo_codigo"})
-		in
-		    Resultado
-
-expression DimSexoFonte =
-		let
-		    Fonte = #"FonteCAT",
-		    Pares = Table.Distinct(Table.SelectColumns(Fonte, {"sexo_key", "sexo_original"})),
-		    Renomeada = Table.RenameColumns(Pares, {{"sexo_key", "Chave"}}),
-		    Rotulo = Table.AddColumn(Renomeada, "Rotulo", each if [Chave] = "§AUSENTE§" then "Sem informação" else Record.Field(_, "sexo_original"), type text),
-		    Resultado = Table.ReorderColumns(Rotulo, {"Chave", "Rotulo", "sexo_original"})
-		in
-		    Resultado
-
-expression DimFaixaEtariaFonte =
-		let
-		    Fonte = #"FonteCAT",
-		    Pares = Table.Distinct(Table.SelectColumns(Fonte, {"faixa_etaria_key", "faixa_etaria_na_ocorrencia"})),
-		    Renomeada = Table.RenameColumns(Pares, {{"faixa_etaria_key", "Chave"}}),
-		    Rotulo = Table.AddColumn(Renomeada, "Rotulo", each if [Chave] = "§AUSENTE§" then "Sem informação" else Record.Field(_, "faixa_etaria_na_ocorrencia"), type text),
-		    Resultado = Table.ReorderColumns(Rotulo, {"Chave", "Rotulo", "faixa_etaria_na_ocorrencia"})
-		in
-		    Resultado
-
-expression DimNaturezaLesaoFonte =
-		let
-		    Fonte = #"FonteCAT",
-		    Pares = Table.Distinct(Table.SelectColumns(Fonte, {"natureza_lesao_key", "natureza_lesao_original"})),
-		    Renomeada = Table.RenameColumns(Pares, {{"natureza_lesao_key", "Chave"}}),
-		    Rotulo = Table.AddColumn(Renomeada, "Rotulo", each if [Chave] = "§AUSENTE§" then "Sem informação" else Record.Field(_, "natureza_lesao_original"), type text),
-		    Resultado = Table.ReorderColumns(Rotulo, {"Chave", "Rotulo", "natureza_lesao_original"})
-		in
-		    Resultado
-
-expression DimAgenteCausadorFonte =
-		let
-		    Fonte = #"FonteCAT",
-		    Pares = Table.Distinct(Table.SelectColumns(Fonte, {"agente_causador_key", "agente_causador_original"})),
-		    Renomeada = Table.RenameColumns(Pares, {{"agente_causador_key", "Chave"}}),
-		    Rotulo = Table.AddColumn(Renomeada, "Rotulo", each if [Chave] = "§AUSENTE§" then "Sem informação" else Record.Field(_, "agente_causador_original"), type text),
-		    Resultado = Table.ReorderColumns(Rotulo, {"Chave", "Rotulo", "agente_causador_original"})
-		in
-		    Resultado
+		FonteCAT[Importar]("FatoCAT", {"data_acidente", "data_emissao_cat", "indicador_obito_acidente", "arquivo_origem", "chave_anatomica", "tipo_acidente_key", "cnae_key", "cbo_key", "sexo_key", "faixa_etaria_key", "natureza_lesao_key", "agente_causador_key"}, {{"chave_anatomica", Int64.Type}}, {{"data_acidente", FonteCAT[DataISO], type date}, {"data_emissao_cat", FonteCAT[DataISO], type date}})
 
 expression DimAnatomiaFonte =
-		let
-		    Fonte = #"FonteCAT",
-		    Colunas = Table.SelectColumns(Fonte, {"chave_anatomica", "parte_corpo_original", "grupo_anatomico", "subregiao_anatomica", "status_mapeamento_anatomico", "regiao_visualizavel"}),
-		    Distintos = Table.Distinct(Colunas),
-		    Renomeada = Table.RenameColumns(Distintos, {{"chave_anatomica", "Chave"}}),
-		    MapaExclusao = [partes_multiplas="Partes múltiplas", sistema_aparelho="Sistemas e aparelhos", lesao_sem_localizacao="Lesão sem localização", regiao_ampla="Região ampla", ausente="Ausente", sem_correspondencia="Sem correspondência", categoria_generica="Categoria genérica", ambiguo="Ambíguo"],
-		    Categoria = Table.AddColumn(Renomeada, "CategoriaExclusao", each if [regiao_visualizavel] then "Representável na silhueta" else Record.FieldOrDefault(MapaExclusao, [status_mapeamento_anatomico], "Status desconhecido"), type text),
-		    OrdemGrupo = {"Cabeca", "Pescoco", "Ombros", "Bracos", "Maos", "Sistemas", "Tronco", "TroncoGeral", "Dorso", "Quadris", "Superiores", "Inferiores", "Pernas", "Joelhos", "Pes", "Multiplas", "SemLocal"},
-		    Ordenada = Table.AddColumn(Categoria, "OrdemAnatomica", each let Posicao = List.PositionOf(OrdemGrupo, [grupo_anatomico]) in if Posicao < 0 then 999 else Posicao + 1, Int64.Type)
-		in
-		    Ordenada
+		FonteCAT[Importar]("DimAnatomia", {"Chave", "parte_corpo_original", "grupo_anatomico", "subregiao_anatomica", "status_mapeamento_anatomico", "regiao_visualizavel", "CategoriaExclusao", "OrdemAnatomica"}, {{"Chave", Int64.Type}, {"OrdemAnatomica", Int64.Type}}, {{"regiao_visualizavel", each if _ = "sim" then true else if _ = "nao" then false else error "Elegibilidade anatômica inválida.", type logical}})
 
 expression DimRecursoFonte =
-		let
-		    Fonte = #"FonteCAT",
-		    Colunas = Table.SelectColumns(Fonte, {"arquivo_origem", "recurso_id", "competencia_nominal", "sha256_arquivo", "registros_manifesto"}),
-		    Distintos = Table.Distinct(Colunas)
-		in
-		    Distintos
+		FonteCAT[Importar]("DimRecurso", {"arquivo_origem", "recurso_id", "competencia_nominal", "sha256_arquivo", "registros_manifesto"}, {{"registros_manifesto", Int64.Type}}, {})
+
+expression DimTipoAcidenteFonte =
+		FonteCAT[Importar]("DimTipoAcidente", {"Chave", "Rotulo", "tipo_acidente_original"}, {}, {})
+
+expression DimCNAEFonte =
+		FonteCAT[Importar]("DimCNAE", {"Chave", "Rotulo", "cnae_codigo", "SituacaoCodigo"}, {}, {})
+
+expression DimCBOFonte =
+		FonteCAT[Importar]("DimCBO", {"Chave", "Rotulo", "cbo_codigo", "SituacaoCodigo"}, {}, {})
+
+expression DimSexoFonte =
+		FonteCAT[Importar]("DimSexo", {"Chave", "Rotulo", "sexo_original"}, {}, {})
+
+expression DimFaixaEtariaFonte =
+		FonteCAT[Importar]("DimFaixaEtaria", {"Chave", "Rotulo", "faixa_etaria_na_ocorrencia"}, {}, {})
+
+expression DimNaturezaLesaoFonte =
+		FonteCAT[Importar]("DimNaturezaLesao", {"Chave", "Rotulo", "natureza_lesao_original"}, {}, {})
+
+expression DimAgenteCausadorFonte =
+		FonteCAT[Importar]("DimAgenteCausador", {"Chave", "Rotulo", "agente_causador_original"}, {}, {})
 
 expression DimCalendarioFonte =
 		let
-		    Fonte = #"FonteCAT",
-		    Datas = List.RemoveNulls(List.Combine({Fonte[data_acidente], Fonte[data_emissao_cat]})),
-		    Inicio = if List.IsEmpty(Datas) then null else List.Min(Datas),
-		    Fim = if List.IsEmpty(Datas) then null else List.Max(Datas),
-		    ListaDatas = if Inicio = null then {} else List.Dates(Inicio, Duration.Days(Fim - Inicio) + 1, #duration(1, 0, 0, 0)),
+		    Limites = FonteCAT[Manifesto][limites_temporais],
+		    Datas = List.RemoveNulls(List.Transform(Limites[data_acidente] & Limites[data_emissao_cat], FonteCAT[DataISO])),
+		    Inicio = Date.StartOfYear(List.Min(Datas)),
+		    Fim = Date.EndOfYear(List.Max(Datas)),
+		    ListaDatas = List.Dates(Inicio, Duration.Days(Fim - Inicio) + 1, #duration(1, 0, 0, 0)),
 		    Base = #table(type table [Data = date], List.Transform(ListaDatas, each {_})),
 		    Ano = Table.AddColumn(Base, "Ano", each Date.Year([Data]), Int64.Type),
 		    Trimestre = Table.AddColumn(Ano, "Trimestre", each "T" & Text.From(Date.QuarterOfYear([Data]), "en-US"), type text),

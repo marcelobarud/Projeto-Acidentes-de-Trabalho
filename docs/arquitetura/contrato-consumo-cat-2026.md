@@ -2,6 +2,8 @@
 
 Contrato de consumo baseado na composição B, aprovada provisoriamente para a Fase 3.1. O recorte padrão é de ocorrências de janeiro a setembro de 2026. A cauda parcial de outubro está disponível separadamente e os dois denominadores anatômicos foram aprovados. [Composição e cobertura](../governanca/composicao-analitica-cat.md) · [Fase 3.1](../relatorios/fases/fase-3-1.md)
 
+A partir da Fase 3.1.1, o Power BI usa os CSVs do [contrato dimensional](contrato-dimensional-cat-2026.md). A publicação plana descrita aqui é uma entrada verificável e regenerável para a materialização.
+
 ## Publicação e esquema de importação
 
 O pipeline usa `data/qualidade/cat/manifesto.json` como ponteiro do **tratado integral**. A futura camada analítica deve ter um manifesto próprio com identificador e estado de aprovação, cenário adotado e versão da política, data de geração, referência à publicação integral, versão de contrato, recursos escolhidos, SHA-256, caminhos relativos, contagens esperadas e indicadores de cobertura. O manifesto e os CSVs ficam fora do Git. Uma aprovação vale para o conjunto de versões verificado.

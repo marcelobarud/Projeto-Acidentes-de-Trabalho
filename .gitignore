@@ -5,6 +5,7 @@
 /data/tratados/cat/
 /data/qualidade/cat/
 /data/analitica/cat/
+/data/analitica/cat-dimensional/
 /.env
 /.env.*
 /docs/Ultimos_Documentos/

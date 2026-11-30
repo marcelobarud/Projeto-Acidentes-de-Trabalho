@@ -66,6 +66,12 @@ Preservar os nove brutos oficiais, seus manifestos e metadados, a publicação a
 
 Qualquer limpeza efetiva requer uma decisão posterior que aprove caminhos específicos, motivo e economia. O código desta fase não contém rotina de exclusão.
 
+## Atualização da Fase 3.1.1
+
+A publicação necessária ao Power BI é o snapshot dimensional fixado em seu parâmetro. Os brutos oficiais, manifesto tratado integral e versão de recuperação continuam indispensáveis. A publicação plana pode ser regenerada para materializar outra versão. O cache do Power BI pode ser regenerado a partir do snapshot dimensional e o cache Python de tratamento pode ser regenerado a partir dos brutos, com custos de recomputação diferentes.
+
+A nova verificação SHA-256 confirmou os quatro CSVs da proposta anterior, somando **194.580.114 bytes**. A cópia plana preliminar **800573c5cab44ffc97cc586a55f8310d** ocupa **130.402.585 bytes** e fica fora da seleção ativa. O candidato dimensional com chave anatômica textual ocupa **124.940.026 bytes** com manifesto. O snapshot dimensional ativo usa **80.955.177 bytes** com manifesto. A proposta para uma futura decisão é reter o snapshot ativo, manter uma versão compatível validada para recuperação quando disponível e avaliar os intermediários regeneráveis por caminho e hash. A auditoria preservou todos esses arquivos. [Medições da Fase 3.1.1](../relatorios/fases/fase-3-1-1.md)
+
 ## Testes e limitações
 
 Seis testes específicos cobrem proteção de brutos, publicação ativa e rastreados, validação de SHA, cache antigo em par e falhas de manifesto ou lock. Cinco passaram. A fixture de symlink exigia um privilégio indisponível no Windows. A revisão independente reproduziu uma junction NTFS e confirmou sua recusa.

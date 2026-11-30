@@ -1,6 +1,6 @@
 # Modelo dimensional da CAT 2026
 
-`powerbi/CAT 2026.pbip` usa uma estrela de importação independente do projeto de prova de conceito. A fonte da fato é a publicação analítica provisória B. Cada linha representa um registro de CAT publicado, incluindo as repetições residuais.
+`powerbi/CAT 2026.pbip` usa uma estrela de importação independente do projeto de prova de conceito. A publicação dimensional é derivada da composição provisória B. Cada linha da fato representa um registro de CAT publicado, incluindo as repetições residuais.
 
 ```mermaid
 flowchart LR
@@ -28,6 +28,8 @@ Os relacionamentos seguem direção única das dimensões para a fato. Datas de 
 
 ## Atualizar em outro computador
 
-Gere ou valide a publicação analítica pelo pipeline Python. Abra `CAT 2026.pbip` no Power BI Desktop, escolha **Transformar dados > Editar parâmetros** e configure `CaminhoPublicacaoCAT` com o caminho absoluto da pasta local `data/analitica/cat`. Em seguida, atualize. O valor depende da máquina. O parâmetro vazio sinaliza que a instalação local ainda precisa ser configurada. A lista de arquivos vem do manifesto dessa publicação e o modelo aplica o esquema explícito do CSV.
+Gere ou valide a publicação analítica plana com `python scripts/publicar_cat_2026.py`. Execute `python scripts/publicar_cat_dimensional.py` e copie o caminho indicado no campo `snapshot_ativo`. Abra `CAT 2026.pbip` no Power BI Desktop, escolha **Transformar dados > Editar parâmetros**, atribua esse caminho absoluto a `CaminhoPublicacaoCAT` e atualize. Repita a configuração quando o publicador apontar para outro snapshot. O valor vazio no repositório sinaliza que a instalação local precisa de configuração.
+
+O parâmetro referencia a pasta imutável da versão. Cada consulta seleciona seu arquivo pelo nome exato e valida o cabeçalho contra o manifesto interno e o esquema do modelo. A DimCalendario usa os limites de ocorrência e emissão no manifesto, completa os anos correspondentes e ordena o nome do mês pelo seu número. O Python valida hashes, contagens e integridade antes de ativar a versão. [Contrato dimensional](contrato-dimensional-cat-2026.md)
 
 O projeto original continua disponível como prova de conceito. A página técnica do novo projeto serve para homologação. As medidas de contagem total, elegíveis e não elegíveis estabelecem a reconciliação inicial para as futuras medidas da silhueta. [Relatório da fase](../relatorios/fases/fase-3-1.md)

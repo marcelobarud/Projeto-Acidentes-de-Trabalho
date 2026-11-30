@@ -15,6 +15,11 @@ table DimCNAE
 		summarizeBy: none
 		sourceColumn: cnae_codigo
 
+	column SituacaoCodigo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SituacaoCodigo
+
 	partition DimCNAE = m
 		mode: import
 		source =

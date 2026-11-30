@@ -24,6 +24,7 @@ table DimCalendario
 		dataType: string
 		summarizeBy: none
 		sourceColumn: Mes
+		sortByColumn: MesNumero
 
 	column AnoMes
 		dataType: string
