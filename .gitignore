@@ -4,3 +4,6 @@
 /data/temporarios/
 /.env
 /.env.*
+/Ultimos_Documentos/
+/.exportacao-docs-*/
+/docs/Ultimos_Documentos.zip

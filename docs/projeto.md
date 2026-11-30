@@ -14,6 +14,10 @@ A exploração examinou 125.208 linhas da CAT em três competências e validou o
 - [Perfil de qualidade da CAT](dados/perfil-cat.md) e [dicionário anatômico preliminar](dados/dicionario-anatomico.md)
 - [Proposta de pipeline, modelo dimensional e análises](arquitetura/pipeline-e-modelagem.md)
 
+## Fase 1.1
+
+A governança operacional fica no [AGENTS.md](../AGENTS.md). Os [perfis nativos do Codex](governanca/orquestracao-multiagente.md) e a [exportação por commit](governanca/exportacao-documental.md) têm procedimentos próprios. A Fase 1 continua referenciada pelo commit `481c6d3` e o piloto segue pendente de aprovação. [Relatório da Fase 1.1](relatorios/fases/fase-1-1.md)
+
 ## Fontes
 
 | Fonte | Papel no projeto | Acesso |
@@ -50,6 +54,8 @@ A exploração examinou 125.208 linhas da CAT em três competências e validou o
 | 2026-11-29 | Substituir o mockup web pelo PBIP, com seleção anatômica em Deneb e detalhamento nativo. | Implementada no PBIP |
 | 2026-11-29 | Manter “Registros de CAT” como unidade para microdados e AEAT/AEPS como referência por edição e universo. | Validada para as amostras |
 | 2026-11-29 | Definir o piloto mensal e aprovar as correspondências anatômicas antes de integrar novos dados ao PBIP. | Pendente de aprovação |
+| 2026-11-29 | Exportar os documentos do HEAD após cada commit para `Ultimos_Documentos/`, com manifesto e caminhos relativos. | Implementada |
+| 2026-11-29 | Configurar quatro executores Luna High e um reviewer acionado diretamente pelo orquestrador, com herança de modelo e effort. | Implementada · [evidências](relatorios/fases/fase-1-1.md#homologação-no-codex) |
 
 Registre novas decisões na tabela com data, impacto e estado. Atualize as regras e os links nas seções correspondentes quando houver mudanças.
 
