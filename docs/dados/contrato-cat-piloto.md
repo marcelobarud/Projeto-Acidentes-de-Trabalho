@@ -48,6 +48,8 @@ As regras conservadoras usam os prefixos observados no vocabulário de 20 caract
 
 ## Proveniência e qualidade
 
+A Fase 2.3.1 aplicou este contrato e a mesma versão das regras aos nove lotes nominais de janeiro a setembro de 2026. A auditoria ampliada usa os CSVs brutos e tratados pela proveniência de cada linha. [Matrizes da janela de 2026](matrizes-cat-2026.md)
+
 `processar` recebe a proveniência produzida pela ingestão. O SHA do arquivo e a posição ordinal do registro de origem formam uma chave técnica reprodutível. Hashes transitórios das 27 células originais ordenadas identificam repetições exatas dentro do conteúdo de entrada. A saída preserva todas as linhas válidas do leiaute, mesmo repetidas. Registros com quantidade inesperada de campos abortam o arquivo. A mensagem informa posição ordinal e quantidade de colunas esperada e recebida, sem expor valores. O relatório guarda contadores de campos ausentes, distribuição mensal de P23 e P25, datas inválidas, emissões posteriores à ocorrência, diferenças entre P2 e P23, ocorrências fora da competência, domínios desconhecidos, faixas etárias não calculáveis, cobertura anatômica e repetições. A contagem é **Registros de CAT**.
 
 O módulo aceita o ZIP com exatamente um CSV ou um CSV no leiaute completo de 27 colunas. Usa UTF-8 quando válido e Windows-1252 como fallback, sempre com delimitador `;`. A identificação é pelo conteúdo e cabeçalho, nunca apenas pela extensão do catálogo. A versão inicial registra transparência de códigos, datas, filtros e status, e não converte arquivo republicado silenciosamente.

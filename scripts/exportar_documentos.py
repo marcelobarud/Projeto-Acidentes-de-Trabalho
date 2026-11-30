@@ -25,6 +25,7 @@ STRUCTURED_DOCUMENTS = {
     "docs/dados/amostras-cat.json",
     "docs/dados/inventario-cat.json",
     "docs/dados/qualidade-cat-piloto.json",
+    "docs/dados/qualidade-cat-2026.json",
 }
 ROOT_TEXT_DOCS = {"readme", "agents", "license", "licence", "contributing", "changelog", "security", "code_of_conduct"}
 SENSITIVE_NAMES = {"secret", "secrets", "segredo", "segredos", "credentials", "credenciais", "tokens",

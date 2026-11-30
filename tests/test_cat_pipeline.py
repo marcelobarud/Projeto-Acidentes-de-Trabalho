@@ -99,6 +99,16 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(totais["processados"], 6)
         self.assertFalse((self.area.qualidade / "ultima-falha.json").exists())
 
+    def test_interrupcao_preserva_publicacao_e_permite_retomar(self):
+        self.executar("2026-08")
+        anterior = self.area.manifesto.read_bytes()
+        with patch.object(pipeline, "processar", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                self.executar("2026-08", "2026-09")
+        self.assertEqual(self.area.manifesto.read_bytes(), anterior)
+        self.assertEqual(self.executar(acao="validar")[2]["processados"], 3)
+        self.assertEqual(self.executar("2026-08", "2026-09")[2]["processados"], 6)
+
     def test_validacao_detecta_csv_modificado_e_reexecucao_recupera(self):
         _, anterior, _ = self.executar("2026-08")
         entrada = anterior["recursos"][0]

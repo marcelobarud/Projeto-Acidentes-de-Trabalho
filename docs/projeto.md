@@ -16,15 +16,19 @@ A exploração examinou 125.208 linhas da CAT em três competências e validou o
 
 ## Fase 1.1
 
-A governança operacional fica no [AGENTS.md](../AGENTS.md). Os [perfis nativos do Codex](governanca/orquestracao-multiagente.md) e a [exportação por commit](governanca/exportacao-documental.md) têm procedimentos próprios. A Fase 1 continua referenciada pelo commit `481c6d3` e o piloto segue pendente de aprovação. [Relatório da Fase 1.1](relatorios/fases/fase-1-1.md)
+A governança operacional fica no [AGENTS.md](../AGENTS.md). Os [perfis nativos do Codex](governanca/orquestracao-multiagente.md) e a [exportação por commit](governanca/exportacao-documental.md) têm procedimentos próprios. A Fase 1 continua referenciada pelo commit `481c6d3`. O piloto foi aprovado na Fase 2.2. [Relatório da Fase 1.1](relatorios/fases/fase-1-1.md)
 
 ## Fase 2.1
 
-Dois catálogos CAT do INSS publicam 83 arquivos de dados de jan/2011 a set/2026. Dez amostras confirmam mudanças de layout e lotes parciais em nov–dez/2025. A UF de ocorrência segue bloqueada. A recomendação para o piloto técnico é ago–set/2026, com 145.202 linhas brutas observadas e dois arquivos de 27 colunas. A decisão da janela segue pendente. [Relatório da Fase 2.1](relatorios/fases/fase-2-1.md) · [Catálogos e lacunas](pesquisas/cobertura-historica-cat.md) · [Matriz de compatibilidade](dados/compatibilidade-historica-cat.md)
+Dois catálogos CAT do INSS publicavam 83 arquivos de dados de jan/2011 a set/2026 na consulta da fase. Dez amostras confirmaram mudanças de layout e lotes parciais em nov–dez/2025. A UF de ocorrência segue bloqueada. A janela técnica recomendada de ago–set/2026 foi aprovada na Fase 2.2. [Relatório da Fase 2.1](relatorios/fases/fase-2-1.md) · [Catálogos e lacunas](pesquisas/cobertura-historica-cat.md) · [Matriz de compatibilidade](dados/compatibilidade-historica-cat.md)
 
 ## Fase 2.2
 
 O usuário aprovou ago–set/2026 para homologação técnica. O pipeline produz CSVs por competência, com controle de versões do arquivo original, auditoria de repetições e classificação anatômica conservadora. [Relatório da Fase 2.2](relatorios/fases/fase-2-2.md) · [Execução local](arquitetura/pipeline-cat-piloto.md) · [Contrato](dados/contrato-cat-piloto.md)
+
+## Fase 2.3.1
+
+O usuário aprovou a expansão de janeiro a setembro de 2026. Os nove recursos passaram pelo contrato de 27 colunas. A auditoria encontrou sobreposição expressiva entre maio, junho e julho. As linhas permanecem na publicação técnica e qualquer indicador temporal para o dashboard precisa explicitar a cobertura e a sobreposição. [Relatório da Fase 2.3.1](relatorios/fases/fase-2-3-1.md)
 
 ## Fontes
 
@@ -61,13 +65,14 @@ O usuário aprovou ago–set/2026 para homologação técnica. O pipeline produz
 | 2026-11-29 | Conferir amostras mensais da CAT. A comparação observou dois layouts, nenhuma chave explícita de evento ou trabalhador, ausência de lateralidade e anomalia geográfica. | Validada para a amostra. Geografia em investigação |
 | 2026-11-29 | Substituir o mockup web pelo PBIP, com seleção anatômica em Deneb e detalhamento nativo. | Implementada no PBIP |
 | 2026-11-29 | Manter “Registros de CAT” como unidade para microdados e AEAT/AEPS como referência por edição e universo. | Validada para as amostras |
-| 2026-11-29 | Definir o piloto mensal e aprovar as correspondências anatômicas antes de integrar novos dados ao PBIP. | Pendente de aprovação |
+| 2026-11-29 | Definir o piloto mensal e aprovar as correspondências anatômicas antes de integrar novos dados ao PBIP. | Janela aprovada na Fase 2.2. Revisão das correspondências pendente para o painel |
 | 2026-11-29 | Exportar os documentos do HEAD após cada commit autorizado em pasta e ZIP espelhados em `docs/`, com manifesto e caminhos relativos. | Implementada na Fase 2.1 |
 | 2026-11-29 | Configurar quatro executores Luna High e um reviewer acionado diretamente pelo orquestrador, com herança de modelo e effort. | Implementada · [evidências](relatorios/fases/fase-1-1.md#homologação-no-codex) |
 | 2026-11-29 | Bloquear recortes por UF da ocorrência até validação da semântica e da codificação. Avaliar município e UF do empregador com o rótulo cadastral. | Fundamentada nas amostras |
-| 2026-11-29 | Usar ago–set/2026 como piloto técnico, mantendo em aberto o horizonte histórico do dashboard. | Recomendada, pendente de aprovação |
+| 2026-11-29 | Usar ago–set/2026 como piloto técnico, mantendo em aberto o horizonte histórico do dashboard. | Recomendada na Fase 2.1 e aprovada na Fase 2.2 |
 | 2026-11-29 | Aprovar os lotes de agosto e setembro/2026 para homologar a ingestão e o tratamento da CAT. | Aprovada pelo usuário na Fase 2.2 |
 | 2026-11-29 | Atualizar o objetivo do painel para bloquear a UF de ocorrência e explicitar o caráter cadastral dos recortes do empregador. | Registrada na Fase 2.2 |
+| 2026-11-30 | Expandir a publicação técnica da CAT para jan–set/2026 e manter as regras de contagem da Fase 2.2. | Aprovada pelo usuário na Fase 2.3.1 |
 
 Registre novas decisões na tabela com data, impacto e estado. Atualize as regras e os links nas seções correspondentes quando houver mudanças.
 

@@ -46,4 +46,15 @@ Layout inesperado, quebra da integridade e divergências de reconciliação bloq
 
 ## Expansão futura
 
+Para reproduzir a janela aprovada de janeiro a setembro de 2026 no PowerShell, selecione explicitamente os nove recursos e rode a auditoria da publicação ativa. O padrão do comando segue sendo o piloto de agosto e setembro. A auditoria cruza posições e chaves técnicas entre brutos e tratados e emite somente agregados.
+
+```powershell
+$competenciasCat = 1..9 | ForEach-Object { '--competencia'; '2026-{0:00}' -f $_ }
+python scripts/processar_cat.py executar @competenciasCat
+python scripts/processar_cat.py validar
+python scripts/auditar_cat_2026.py --saida data/qualidade/cat/auditoria-2026.json
+```
+
+A auditoria lê o manifesto uma vez e usa as partições daquela publicação, mesmo que o ponteiro ativo seja trocado durante a leitura. Para reproduzir o JSON documental, acrescente `--resumo-publicavel docs/dados/qualidade-cat-2026.json`, que suprime cruzamentos raros e mantém as faixas de atraso. Operadores devem ler o manifesto ativo para descobrir a pasta de CSVs da janela. [Homologação da janela aprovada](../relatorios/fases/fase-2-3-1.md)
+
 Antes de incluir outros períodos, compare o cabeçalho ordenado, os domínios, as somas por competência e o preenchimento. Novos layouts exigem regras próprias, validação de compatibilidade e nova versão do contrato quando afetarem a saída. A aceitação de um lote posterior com novo hash exige examinar o relatório de divergências. A futura integração ao Power BI deverá validar a cobertura dos atributos escolhidos e os resultados da silhueta com a unidade de contagem definida para a CAT.

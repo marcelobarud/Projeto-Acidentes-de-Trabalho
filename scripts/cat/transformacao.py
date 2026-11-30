@@ -240,6 +240,10 @@ def _read_source(path: Path):
     return reader, encoding, member
 
 
+def fingerprint_linha(valores):
+    return hashlib.sha256(json.dumps(valores, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
 def processar(origem: dict, destino: Path) -> tuple[dict, Counter]:
     """Processa um ZIP ou CSV oficial, sem gravar CPF/CNPJ ou nascimento no CSV tratado."""
     source_path = Path(origem["caminho"])
@@ -283,7 +287,7 @@ def processar(origem: dict, destino: Path) -> tuple[dict, Counter]:
                         "Conteúdo da linha omitido."
                     )
                 qualidade["lidos"] += 1
-                fingerprints[hashlib.sha256(json.dumps(row, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()] += 1
+                fingerprints[fingerprint_linha(row).hexdigest()] += 1
                 dates = {}
                 for index, label in date_indexes.items():
                     parsed, status = _data(row[index], qualidade["datas"][label])
