@@ -1,5 +1,7 @@
 # Proposta preliminar de pipeline e modelagem
 
+A ingestão, o tratamento e a reconciliação do layout piloto foram implementados na Fase 2.2. Este documento preserva a proposta de modelagem. [Pipeline local](pipeline-cat-piloto.md) · [Contrato de dados](../dados/contrato-cat-piloto.md)
+
 **Data:** 29/11/2026. **Estado:** recomendada para revisão. A proposta usa o [perfil CAT](../dados/perfil-cat.md) e a [auditoria do protótipo](../relatorios/fases/auditoria-tecnica.md).
 
 ## Arquitetura

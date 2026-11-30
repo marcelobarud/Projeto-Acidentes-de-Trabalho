@@ -2,6 +2,8 @@
 **/__pycache__/
 /data/brutos/
 /data/temporarios/
+/data/tratados/cat/
+/data/qualidade/cat/
 /.env
 /.env.*
 /docs/Ultimos_Documentos/

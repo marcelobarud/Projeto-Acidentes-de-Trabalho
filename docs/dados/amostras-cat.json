@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "uso_pipeline_piloto": "A homologação confere os hashes e as contagens dos lotes 2026-08 e 2026-09. Em caso de hash diferente, o perfil anterior fica como referência histórica, e o pipeline sinaliza a necessidade de revisão.",
   "data_perfil": "2026-11-29",
   "metodo_sobreposicao": "Interseção de conjuntos de SHA-256 transitórios da sequência completa de valores de cada linha CSV, após decodificação, em pares com cabeçalhos posicionais idênticos. A interseção conta linhas distintas, sem alterar os arquivos ou a contagem de registros.",
   "sobreposicoes_observadas": [

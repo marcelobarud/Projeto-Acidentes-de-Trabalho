@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Analisar a distribuição dos registros de acidente de trabalho por parte do corpo atingida e investigar os recortes com maior volume. O painel terá uma silhueta selecionável e detalhamento por período, UF da ocorrência, tipo de acidente, atividade econômica (CNAE), ocupação (CBO), natureza da lesão e agente causador, conforme a disponibilidade na CAT pública.
+Analisar a distribuição dos registros de acidente de trabalho por parte do corpo atingida. O painel terá uma silhueta selecionável e detalhamento por período, tipo de acidente, atividade econômica (CNAE), ocupação (CBO), natureza da lesão e agente causador, conforme a qualidade da CAT pública. A UF de ocorrência fica bloqueada até validação. Município e UF do empregador são candidatos a recortes cadastrais próprios.
 
 ## Fase 1
 
@@ -22,6 +22,10 @@ A governança operacional fica no [AGENTS.md](../AGENTS.md). Os [perfis nativos 
 
 Dois catálogos CAT do INSS publicam 83 arquivos de dados de jan/2011 a set/2026. Dez amostras confirmam mudanças de layout e lotes parciais em nov–dez/2025. A UF de ocorrência segue bloqueada. A recomendação para o piloto técnico é ago–set/2026, com 145.202 linhas brutas observadas e dois arquivos de 27 colunas. A decisão da janela segue pendente. [Relatório da Fase 2.1](relatorios/fases/fase-2-1.md) · [Catálogos e lacunas](pesquisas/cobertura-historica-cat.md) · [Matriz de compatibilidade](dados/compatibilidade-historica-cat.md)
 
+## Fase 2.2
+
+O usuário aprovou ago–set/2026 para homologação técnica. O pipeline produz CSVs por competência, com controle de versões do arquivo original, auditoria de repetições e classificação anatômica conservadora. [Relatório da Fase 2.2](relatorios/fases/fase-2-2.md) · [Execução local](arquitetura/pipeline-cat-piloto.md) · [Contrato](dados/contrato-cat-piloto.md)
+
 ## Fontes
 
 | Fonte | Papel no projeto | Acesso |
@@ -35,7 +39,7 @@ Dois catálogos CAT do INSS publicam 83 arquivos de dados de jan/2011 a set/2026
 ## Pipeline e modelo
 
 - **Protótipo atual.** O extrator Python lê a tabela anual do AEPS, valida as somas e gera CSV e JSON. Cada linha descreve uma parte atingida e um motivo, com uma contagem agregada. O CSV carrega somente casos com CAT registrada. O AEPS 2025 contabiliza 829.297 nessa condição e 108.691 sem CAT, com parte do corpo ignorada. O gerador do PBIP incorpora o CSV ao modelo local e o visual Deneb usa a geometria de `powerbi/silhueta.json`.
-- **Extração mensal planejada.** O piloto proposto preserva os originais fora do Git e registra recurso, competência, versão do layout, coleta e hash. O CSV UTF-8 tratado deve manter esquema estável. O contrato de dados e a janela piloto aguardam aprovação.
+- **Extração mensal.** O piloto aprovado para ago–set/2026 preserva originais e tratados fora do Git, com manifesto por janela e versão por SHA-256. O CSV UTF-8 mantém um esquema estável no layout piloto. [Execução local](arquitetura/pipeline-cat-piloto.md) · [Contrato](dados/contrato-cat-piloto.md)
 - **Modelo de microdados planejado.** Usar uma tabela de registros da CAT e dimensões de data, parte do corpo, atividade econômica e ocupação. Usar a data do acidente como referência temporal inicial. O conector Pasta pode combinar os CSVs mensais.
 - **Contagem.** Usar “Registros de CAT” no painel de microdados até verificar quais identificadores permitem tratar reaberturas, retificações e comunicações de óbito. A amostra do mockup usa a contagem oficial agregada “Com CAT registrada”.
 
@@ -62,6 +66,8 @@ Dois catálogos CAT do INSS publicam 83 arquivos de dados de jan/2011 a set/2026
 | 2026-11-29 | Configurar quatro executores Luna High e um reviewer acionado diretamente pelo orquestrador, com herança de modelo e effort. | Implementada · [evidências](relatorios/fases/fase-1-1.md#homologação-no-codex) |
 | 2026-11-29 | Bloquear recortes por UF da ocorrência até validação da semântica e da codificação. Avaliar município e UF do empregador com o rótulo cadastral. | Fundamentada nas amostras |
 | 2026-11-29 | Usar ago–set/2026 como piloto técnico, mantendo em aberto o horizonte histórico do dashboard. | Recomendada, pendente de aprovação |
+| 2026-11-29 | Aprovar os lotes de agosto e setembro/2026 para homologar a ingestão e o tratamento da CAT. | Aprovada pelo usuário na Fase 2.2 |
+| 2026-11-29 | Atualizar o objetivo do painel para bloquear a UF de ocorrência e explicitar o caráter cadastral dos recortes do empregador. | Registrada na Fase 2.2 |
 
 Registre novas decisões na tabela com data, impacto e estado. Atualize as regras e os links nas seções correspondentes quando houver mudanças.
 

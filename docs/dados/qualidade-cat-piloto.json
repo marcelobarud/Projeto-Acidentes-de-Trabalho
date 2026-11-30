@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "data_local_homologacao": "2026-11-29",
+  "contrato": "cat-piloto-27-colunas-v1",
+  "versao_regras": "2026-11-29.2",
+  "status_referencia": "reconciliado",
+  "janela": {
+    "lidos": 145202,
+    "processados": 145202,
+    "nao_processados": 0,
+    "arquivos_brutos_identicos": 0,
+    "repeticoes_internas_excedentes": 119,
+    "bytes_brutos": 34282881,
+    "bytes_tratados": 97290057,
+    "na_silhueta": 121330,
+    "fora_da_silhueta": 23872,
+    "percentual_silhueta": 83.56
+  },
+  "por_arquivo": {
+    "2026-08": {
+      "resource_id": "a180debf-6457-4f2d-83ef-4f26d55a4691",
+      "sha256_bruto": "f514263e65f319c49cb49687308d2387d55aa7c8862b6d7b85b56a36b3d3d5f0",
+      "bytes_bruto": 16123022,
+      "bytes_tratado": 45297894,
+      "lidos": 67583,
+      "processados": 67583,
+      "nao_processados": 0,
+      "cabecalhos_repetidos": 0,
+      "linhas_identicas_excedentes": 22,
+      "datas": {
+        "data_acidente": {},
+        "data_acidente_competencia": {},
+        "data_emissao": {},
+        "data_afastamento": {
+          "ausente": 626
+        },
+        "data_despacho": {
+          "ausente": 67583
+        },
+        "data_nascimento": {
+          "ausente": 3788
+        },
+        "distribuicao_ocorrencia_por_mes": {
+          "2026-08": 51872,
+          "2026-07": 12584,
+          "2026-04": 392,
+          "2026-01": 185,
+          "2026-06": 1375,
+          "2026-02": 234,
+          "2026-05": 604,
+          "2026-03": 326,
+          "2026-09": 11
+        },
+        "distribuicao_emissao_por_mes": {
+          "2026-08": 67383,
+          "2026-09": 200
+        }
+      },
+      "avisos": {
+        "emissao_fora_da_competencia_nominal": 200
+      },
+      "campos_analiticos_ausentes": {
+        "cid10": 67583,
+        "cbo_descricao": 9119,
+        "uf_ocorrencia": 21829,
+        "cnae_codigo_marcador_0000": 2469,
+        "cnae_codigo": 2469,
+        "cnae_descricao": 2507,
+        "sexo_nao_informado": 3788,
+        "agente_causador": 586,
+        "sexo_indeterminado": 187
+      },
+      "anatomia": {
+        "correspondencia_inequivoca": 53310,
+        "regiao_ampla": 9153,
+        "partes_multiplas": 4252,
+        "lesao_sem_localizacao": 629,
+        "sistema_aparelho": 239
+      },
+      "anatomia_visualizavel": 56620,
+      "idade": {
+        "idade_sem_datas_diarias_validas": 3788
+      },
+      "tipos_acidente": {
+        "Típico": 47477,
+        "Trajeto": 17706,
+        "Doença": 2400
+      },
+      "dominios": {
+        "tipo_acidente:conhecido": 67583,
+        "obito:conhecido": 67583,
+        "uf_empregador:conhecido": 65046,
+        "cbo_codigo:formato_observado": 67583,
+        "cnae_codigo:formato_observado": 65114,
+        "tipo_empregador:conhecido": 67525,
+        "uf_empregador:ausente": 2537,
+        "cnae_codigo:ausente": 2469,
+        "tipo_empregador:ausente": 58
+      },
+      "emissao_posterior_a_ocorrencia": 61639,
+      "ocorrencias_fora_da_competencia_nominal": 15711,
+      "divergencias_data_acidente_p2_p23": 0
+    },
+    "2026-09": {
+      "resource_id": "21f036a2-90e9-42de-bda5-3d43fdb97766",
+      "sha256_bruto": "1768ff164f6c83d91ec05c1fcd4a845ec70ae921c4eeb43a19d287cc905cb016",
+      "bytes_bruto": 18159859,
+      "bytes_tratado": 51992163,
+      "lidos": 77619,
+      "processados": 77619,
+      "nao_processados": 0,
+      "cabecalhos_repetidos": 0,
+      "linhas_identicas_excedentes": 97,
+      "datas": {
+        "data_acidente": {},
+        "data_acidente_competencia": {},
+        "data_emissao": {},
+        "data_afastamento": {
+          "ausente": 681
+        },
+        "data_despacho": {
+          "ausente": 77619
+        },
+        "data_nascimento": {
+          "ausente": 34002
+        },
+        "distribuicao_ocorrencia_por_mes": {
+          "2026-09": 58520,
+          "2026-08": 15137,
+          "2026-07": 1641,
+          "2026-06": 739,
+          "2026-05": 430,
+          "2026-03": 338,
+          "2026-04": 346,
+          "2026-01": 220,
+          "2026-02": 239,
+          "2026-10": 9
+        },
+        "distribuicao_emissao_por_mes": {
+          "2026-09": 77420,
+          "2026-10": 199
+        }
+      },
+      "avisos": {
+        "emissao_fora_da_competencia_nominal": 199
+      },
+      "campos_analiticos_ausentes": {
+        "cnae_codigo_marcador_0000": 2721,
+        "cnae_codigo": 2721,
+        "cnae_descricao": 2769,
+        "cid10": 77619,
+        "sexo_nao_informado": 34002,
+        "uf_ocorrencia": 25025,
+        "cbo_descricao": 10516,
+        "sexo_indeterminado": 124,
+        "agente_causador": 625
+      },
+      "anatomia": {
+        "correspondencia_inequivoca": 60978,
+        "partes_multiplas": 5044,
+        "regiao_ampla": 10541,
+        "lesao_sem_localizacao": 767,
+        "sistema_aparelho": 289
+      },
+      "anatomia_visualizavel": 64710,
+      "idade": {
+        "idade_sem_datas_diarias_validas": 34002
+      },
+      "tipos_acidente": {
+        "Típico": 54139,
+        "Trajeto": 20897,
+        "Doença": 2583
+      },
+      "dominios": {
+        "tipo_acidente:conhecido": 77619,
+        "obito:conhecido": 77619,
+        "uf_empregador:ausente": 2808,
+        "cbo_codigo:formato_observado": 77619,
+        "cnae_codigo:ausente": 2721,
+        "tipo_empregador:conhecido": 77547,
+        "uf_empregador:conhecido": 74811,
+        "cnae_codigo:formato_observado": 74898,
+        "tipo_empregador:ausente": 72
+      },
+      "emissao_posterior_a_ocorrencia": 70748,
+      "ocorrencias_fora_da_competencia_nominal": 19099,
+      "divergencias_data_acidente_p2_p23": 0
+    }
+  },
+  "indicadores_janela": {
+    "anatomia_visualizavel": 121330,
+    "emissao_posterior_a_ocorrencia": 132387,
+    "ocorrencias_fora_da_competencia_nominal": 34810,
+    "divergencias_data_acidente_p2_p23": 0,
+    "cabecalhos_repetidos": 0,
+    "datas": {
+      "data_acidente": {},
+      "data_acidente_competencia": {},
+      "data_emissao": {},
+      "data_afastamento": {
+        "ausente": 1307
+      },
+      "data_despacho": {
+        "ausente": 145202
+      },
+      "data_nascimento": {
+        "ausente": 37790
+      },
+      "distribuicao_ocorrencia_por_mes": {
+        "2026-08": 67009,
+        "2026-07": 14225,
+        "2026-04": 738,
+        "2026-01": 405,
+        "2026-06": 2114,
+        "2026-02": 473,
+        "2026-05": 1034,
+        "2026-03": 664,
+        "2026-09": 58531,
+        "2026-10": 9
+      },
+      "distribuicao_emissao_por_mes": {
+        "2026-08": 67383,
+        "2026-09": 77620,
+        "2026-10": 199
+      }
+    },
+    "avisos": {
+      "emissao_fora_da_competencia_nominal": 399
+    },
+    "campos_analiticos_ausentes": {
+      "cid10": 145202,
+      "cbo_descricao": 19635,
+      "uf_ocorrencia": 46854,
+      "cnae_codigo_marcador_0000": 5190,
+      "cnae_codigo": 5190,
+      "cnae_descricao": 5276,
+      "sexo_nao_informado": 37790,
+      "agente_causador": 1211,
+      "sexo_indeterminado": 311
+    },
+    "anatomia": {
+      "correspondencia_inequivoca": 114288,
+      "regiao_ampla": 19694,
+      "partes_multiplas": 9296,
+      "lesao_sem_localizacao": 1396,
+      "sistema_aparelho": 528
+    },
+    "idade": {
+      "idade_sem_datas_diarias_validas": 37790
+    },
+    "tipos_acidente": {
+      "Típico": 101616,
+      "Trajeto": 38603,
+      "Doença": 4983
+    },
+    "dominios": {
+      "tipo_acidente:conhecido": 145202,
+      "obito:conhecido": 145202,
+      "uf_empregador:conhecido": 139857,
+      "cbo_codigo:formato_observado": 145202,
+      "cnae_codigo:formato_observado": 140012,
+      "tipo_empregador:conhecido": 145072,
+      "uf_empregador:ausente": 5345,
+      "cnae_codigo:ausente": 5190,
+      "tipo_empregador:ausente": 130
+    },
+    "codigos": {
+      "cbo:formato_observado": 145202,
+      "cnae:formato_observado": 140012,
+      "cnae:ausente": 5190
+    }
+  },
+  "sobreposicoes": [
+    {
+      "competencias": [
+        "2026-08",
+        "2026-09"
+      ],
+      "linhas_distintas_iguais": 191,
+      "menor_multiplicidade_somada": 191
+    }
+  ],
+  "medicoes_locais": {
+    "processamento-final": {
+      "segundos": 32.974,
+      "pico_memoria_mib_amostrado": 236.84
+    },
+    "reuso-final": {
+      "segundos": 2.799,
+      "pico_memoria_mib_amostrado": 27.54
+    },
+    "validacao-final": {
+      "segundos": 1.512,
+      "pico_memoria_mib_amostrado": 22.52
+    }
+  }
+}

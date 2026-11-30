@@ -1,5 +1,11 @@
 {
   "schema_version": 2,
+  "uso_pipeline_piloto": {
+    "competencias_aprovadas": ["2026-08", "2026-09"],
+    "chave_selecao": "competencia_nominal_mensal",
+    "evidencia_identidade_local": "sha256_observado",
+    "observacao": "O SHA-256 observado identifica a versão perfilada. Uma nova coleta oficial pode entregar versão diferente."
+  },
   "consulta_utc": "2026-11-29",
   "orgao": "Instituto Nacional do Seguro Social (INSS)",
   "metodologia": "CKAN package_show para todos os recursos publicados nos dois conjuntos CAT, package_search(q=CAT) para descobrir conjuntos relacionados, seguido de HEAD e GET Range bytes=0-63 com fechamento após até 64 bytes. Nenhum corpo completo foi baixado nesta execução. status=200 com Range ignorado foi interrompido após no máximo 64 bytes. Tamanhos efetivos informados somente para os três ZIPs já perfilados na Fase 1.",

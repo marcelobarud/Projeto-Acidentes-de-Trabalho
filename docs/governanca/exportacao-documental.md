@@ -8,6 +8,8 @@ O exportador compara o HEAD com o primeiro pai. Em um commit inicial, a referên
 
 O escopo automático inclui Markdown, reStructuredText e AsciiDoc na raiz, arquivos institucionais da raiz reconhecidos pelo nome, e extensões documentais sob `docs/` (Markdown, texto, PDF, Word, ODT e PPTX). Pastas e nomes comuns de brutos, credenciais e temporários ficam de fora. A lista de extensão é explícita: código, bases, arquivos internos do PBIP e ZIPs ficam fora mesmo quando o commit os inclui. Revise os documentos e o manifesto antes de compartilhar. A classificação de caminhos do script não identifica informações pessoais ou segredos no conteúdo.
 
+Os caminhos estruturados autorizados são `docs/dados/inventario-cat.json`, `docs/dados/amostras-cat.json` e `docs/dados/qualidade-cat-piloto.json`. São metadados públicos e estatísticas agregadas, revisados para compartilhamento. Eles entram quando adicionados, modificados ou renomeados no último commit. Outros JSONs, CSVs, manifestos do pipeline, dados tratados e microdados permanecem fora do escopo. Revise o conteúdo antes de autorizar um novo caminho ou compartilhar mudanças em um arquivo da lista.
+
 ## Executar e conferir
 
 Com Git e Python disponíveis no Windows, execute na raiz após cada commit:

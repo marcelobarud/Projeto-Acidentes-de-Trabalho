@@ -21,6 +21,11 @@ ARCHIVE = "docs/Ultimos_Documentos.zip"
 MANIFEST = "COMMIT.md"
 MANIFEST_HEADER = "# Exportação documental por commit\n"
 DOC_EXTENSIONS = {".md", ".markdown", ".rst", ".adoc", ".asciidoc", ".txt", ".pdf", ".docx", ".odt", ".pptx"}
+STRUCTURED_DOCUMENTS = {
+    "docs/dados/amostras-cat.json",
+    "docs/dados/inventario-cat.json",
+    "docs/dados/qualidade-cat-piloto.json",
+}
 ROOT_TEXT_DOCS = {"readme", "agents", "license", "licence", "contributing", "changelog", "security", "code_of_conduct"}
 SENSITIVE_NAMES = {"secret", "secrets", "segredo", "segredos", "credentials", "credenciais", "tokens",
                    "microdados", "brutos", "raw", "temporarios", "tmp", "backup", "backups"}
@@ -72,6 +77,8 @@ def is_document(name):
         return False
     if any(part.startswith(".") or part.split(".")[0].casefold() in SENSITIVE_NAMES for part in parts):
         return False
+    if name in STRUCTURED_DOCUMENTS:
+        return True
     if len(parts) == 1:
         if path.stem.casefold() in ROOT_TEXT_DOCS and path.suffix.lower() in DOC_EXTENSIONS | {""}:
             return True

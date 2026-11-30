@@ -175,6 +175,16 @@ class ExportarDocumentosTests(unittest.TestCase):
         with zipfile.ZipFile(self.archive) as zipped:
             self.assertEqual(zipped.namelist(), [MANIFEST])
 
+    def test_documentos_estruturados_exigem_caminho_literal_permitido(self) -> None:
+        allowed = {f"docs/dados/{name}.json" for name in ("amostras-cat", "inventario-cat", "qualidade-cat-piloto")}
+        for name in allowed | {"docs/dados/interno.json", "docs/dados/dicionario.csv",
+                               "docs/qualidade-cat-piloto.json", "data/inventario-cat.json"}:
+            self.put(name, "{}\n")
+        self.commit("documentação estruturada")
+        self.assert_cli_ok(self.run_cli())
+        with zipfile.ZipFile(self.archive) as zipped:
+            self.assertEqual(set(zipped.namelist()), allowed | {MANIFEST})
+
     def test_execucao_sem_alteracoes_e_idempotente_para_arquivos_e_manifesto(self) -> None:
         self.put("docs/guia.md", "guia atual\n")
         self.commit("documentação")
