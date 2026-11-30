@@ -54,6 +54,8 @@ Na Fase 3.1, o usuário autorizou a adoção provisória do cenário B, o recort
 
 ## Pipeline e modelo
 
+- **Fase 3.2 em andamento.** As medidas e seus contextos estão no [catálogo DAX](arquitetura/catalogo-medidas-cat-2026.md). A validação Python reproduziu referências do snapshot e consultas DAX foram executadas em uma cópia carregada no Desktop. A homologação completa de contextos e interações permanece pendente. [Relatório e evidências](relatorios/fases/fase-3-2.md)
+
 - **Diretriz de desempenho integrada.** A engenharia Python entrega fato, dimensões, chaves e validações. O Power Query importa o snapshot e aplica esquema e tipos, com o calendário como exceção gerada no Power BI. O modelo semântico administra estrutura e propagação. DAX calcula medidas dependentes do contexto. Compare tempo, memória e armazenamento de ponta a ponta a cada otimização. [Contrato dimensional](arquitetura/contrato-dimensional-cat-2026.md) · [Fase 3.1.1](relatorios/fases/fase-3-1-1.md)
 
 - **Protótipo atual.** O extrator Python lê a tabela anual do AEPS, valida as somas e gera CSV e JSON. Cada linha descreve uma parte atingida e um motivo, com uma contagem agregada. O CSV carrega somente casos com CAT registrada. O AEPS 2025 contabiliza 829.297 nessa condição e 108.691 sem CAT, com parte do corpo ignorada. O gerador do PBIP incorpora o CSV ao modelo local e o visual Deneb usa a geometria de `powerbi/silhueta.json`.

@@ -1,16 +1,338 @@
 table FatoCAT
 
+	/// Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
 	measure 'Registros de CAT' = COUNTROWS(FatoCAT)
+		displayFolder: 01 Gerais
 		formatString: #,0
 
+	/// Referência técnica integral da publicação carregada, removendo todos os filtros do modelo.
 	measure 'Total da publicação homologada' = CALCULATE([Registros de CAT], REMOVEFILTERS())
+		displayFolder: 99 Validação técnica
 		formatString: #,0
 
+	/// Conta os registros classificados como elegíveis e mantém outros filtros anatômicos aplicados.
 	measure 'Registros elegíveis à silhueta' = CALCULATE([Registros de CAT], KEEPFILTERS(DimAnatomia[regiao_visualizavel] = TRUE()))
+		displayFolder: 03 Anatomia
 		formatString: #,0
 
+	/// Conta os registros fora da silhueta, preservando seus grupos de exclusão e demais filtros.
 	measure 'Registros não elegíveis à silhueta' = CALCULATE([Registros de CAT], KEEPFILTERS(DimAnatomia[regiao_visualizavel] = FALSE()))
+		displayFolder: 03 Anatomia
 		formatString: #,0
+
+	/// Participação da categoria no conjunto mantido pelos filtros externos ao visual; a interação deve ser validada no relatório.
+	measure '% do contexto selecionado' = DIVIDE([Registros de CAT], CALCULATE([Registros de CAT], ALLSELECTED()))
+		displayFolder: 01 Gerais
+		formatString: 0.0%;-0.0%;-
+
+	/// Total no contexto analítico atual preservando filtros não anatômicos e removendo todos os filtros de DimAnatomia.
+	measure 'Registros no contexto sem filtro anatômico' = CALCULATE([Registros de CAT], REMOVEFILTERS(DimAnatomia))
+		displayFolder: 03 Anatomia
+		formatString: #,0
+
+	/// Registros da categoria anatômica divididos por todos os registros do contexto, inclusive os não representáveis; remove filtros de DimAnatomia apenas do denominador.
+	measure '% da região no contexto geral' = DIVIDE([Registros de CAT], [Registros no contexto sem filtro anatômico])
+		displayFolder: 03 Anatomia
+		formatString: 0.0%;-0.0%;-
+
+	/// Total elegível para a silhueta no contexto atual, preservando filtros não anatômicos e removendo DimAnatomia.
+	measure 'Elegíveis no contexto sem filtro anatômico' = CALCULATE([Registros elegíveis à silhueta], REMOVEFILTERS(DimAnatomia))
+		displayFolder: 03 Anatomia
+		formatString: #,0
+
+	/// Participação da região somente entre registros elegíveis no mesmo contexto não anatômico; categorias não elegíveis ficam sem contribuição.
+	measure '% da região entre elegíveis' = DIVIDE([Registros elegíveis à silhueta], [Elegíveis no contexto sem filtro anatômico])
+		displayFolder: 03 Anatomia
+		formatString: 0.0%;-0.0%;-
+
+	/// Registros elegíveis divididos por todos os registros do contexto não anatômico, incluindo exclusões anatômicas.
+	measure 'Cobertura da silhueta' = DIVIDE([Elegíveis no contexto sem filtro anatômico], [Registros no contexto sem filtro anatômico])
+		displayFolder: 03 Anatomia
+		formatString: 0.0%;-0.0%;-
+
+	/// Conta grupos anatômicos elegíveis com registros no contexto e na seleção atual.
+	measure 'Regiões anatômicas representadas' = COUNTROWS(FILTER(ALLSELECTED(DimAnatomia[grupo_anatomico]), CALCULATE([Registros elegíveis à silhueta]) > 0))
+		displayFolder: 03 Anatomia
+		formatString: #,0
+
+	/// Conta registros filtrados pela data de emissão da CAT por meio da relação inativa com DimCalendario.
+	measure 'Registros pela data de emissão' = CALCULATE([Registros de CAT], USERELATIONSHIP(FatoCAT[data_emissao_cat], DimCalendario[Data]))
+		displayFolder: 02 Temporais
+		formatString: #,0
+
+	/// Acumula no ano até a última data com ocorrência disponível, sem prolongar valores por meses futuros sem dados.
+	measure 'Registros no acumulado do ano' =
+			VAR RegistrosNoContextoAtual = [Registros de CAT]
+			VAR DataFinalContexto = MAX(DimCalendario[Data])
+			VAR DataMaximaDisponivel = CALCULATE(MAX(FatoCAT[data_acidente]), REMOVEFILTERS(DimCalendario))
+			VAR DataFinalYTD = MIN(DataFinalContexto, DataMaximaDisponivel)
+			RETURN
+				IF(
+					NOT ISBLANK(RegistrosNoContextoAtual) && NOT ISBLANK(DataFinalYTD),
+					CALCULATE(
+						[Registros de CAT],
+						FILTER(
+							ALL(DimCalendario),
+							DimCalendario[Data] >= DATE(YEAR(DataFinalYTD), 1, 1)
+								&& DimCalendario[Data] <= DataFinalYTD
+						)
+					)
+				)
+		displayFolder: 02 Temporais
+		formatString: #,0
+
+	/// Acumula registros de ocorrência até a data do contexto usando a seleção externa do calendário; meses sem registros na publicação retornam vazio.
+	measure 'Registros acumulados no período selecionado' =
+			VAR DataFinal = MAX(DimCalendario[Data])
+			VAR DatasSelecionadas = ALLSELECTED(DimCalendario)
+			VAR RegistrosNoContextoAtual = [Registros de CAT]
+			RETURN
+				IF(NOT ISBLANK(RegistrosNoContextoAtual), CALCULATE([Registros de CAT], FILTER(DatasSelecionadas, DimCalendario[Data] <= DataFinal)))
+		displayFolder: 02 Temporais
+		formatString: #,0
+
+	/// Compara somente um mês completo selecionado dentro de jan-set/2026 com o mês calendário anterior; outubro parcial, janeiro sem mês anterior homologado e períodos múltiplos ficam vazios.
+	measure 'Registros no período anterior' =
+			VAR DatasAtuais = VALUES(DimCalendario[Data])
+			VAR QuantidadeDias = COUNTROWS(DatasAtuais)
+			VAR DataInicial = MINX(DatasAtuais, DimCalendario[Data])
+			VAR DataFinal = MAXX(DatasAtuais, DimCalendario[Data])
+			VAR MesesNoIntervalo = DATEDIFF(EOMONTH(DataInicial, 0), EOMONTH(DataFinal, 0), MONTH) + 1
+			VAR MesUnico = MesesNoIntervalo = 1
+			VAR PeriodoCompleto =
+				QuantidadeDias > 0
+					&& MesUnico
+					&& DataInicial = DATE(YEAR(DataInicial), MONTH(DataInicial), 1)
+					&& DataFinal = EOMONTH(DataFinal, 0)
+					&& QuantidadeDias = DATEDIFF(DataInicial, DataFinal, DAY) + 1
+					&& DISTINCTCOUNT(DimCalendario[AnoMes]) = MesesNoIntervalo
+			VAR JanelaHomologada = DataInicial >= DATE(2026, 1, 1) && DataFinal <= DATE(2026, 9, 30)
+			VAR InicioAnterior = EOMONTH(DataInicial, -2) + 1
+			VAR FimAnterior = EOMONTH(DataInicial, -1)
+			VAR AnteriorNaJanela = InicioAnterior >= DATE(2026, 1, 1) && FimAnterior <= DATE(2026, 9, 30)
+			VAR ResultadoAnterior =
+				IF(
+					PeriodoCompleto && JanelaHomologada && AnteriorNaJanela,
+					CALCULATE(
+						[Registros de CAT],
+						REMOVEFILTERS(DimCalendario),
+						DATESBETWEEN(DimCalendario[Data], InicioAnterior, FimAnterior)
+					)
+				)
+			RETURN
+				IF(NOT ISBLANK(ResultadoAnterior) && ResultadoAnterior > 0, ResultadoAnterior)
+		displayFolder: 02 Temporais
+		formatString: #,0
+
+	/// Diferença de registros frente ao intervalo anterior de mesma duração; fica vazia quando a comparação não está disponível.
+	measure 'Variação absoluta contra período anterior' =
+			VAR Anterior = [Registros no período anterior]
+			VAR Atual = [Registros de CAT]
+			RETURN IF(NOT ISBLANK(Atual) && NOT ISBLANK(Anterior), Atual - Anterior)
+		displayFolder: 02 Temporais
+		formatString: #,0;-#,0;-
+
+	/// Variação absoluta dividida pelo total anterior; não calcula quando o período anterior não tem registros.
+	measure 'Variação percentual contra período anterior' =
+			VAR Anterior = [Registros no período anterior]
+			VAR Atual = [Registros de CAT]
+			RETURN IF(NOT ISBLANK(Atual) && NOT ISBLANK(Anterior), DIVIDE([Variação absoluta contra período anterior], Anterior))
+		displayFolder: 02 Temporais
+		formatString: 0.0%;-0.0%;-
+
+	/// Média mensal apenas quando o contexto cobre dois ou mais meses completos e consecutivos entre jan-set/2026; períodos parciais ou fora da janela ficam vazios.
+	measure 'Média mensal em meses completos homologados' =
+			VAR DatasAtuais = VALUES(DimCalendario[Data])
+			VAR QuantidadeDias = COUNTROWS(DatasAtuais)
+			VAR DataInicial = MINX(DatasAtuais, DimCalendario[Data])
+			VAR DataFinal = MAXX(DatasAtuais, DimCalendario[Data])
+			VAR MesesNoIntervalo = DATEDIFF(EOMONTH(DataInicial, 0), EOMONTH(DataFinal, 0), MONTH) + 1
+			VAR PeriodoCompleto =
+				QuantidadeDias > 0
+					&& DataInicial = DATE(YEAR(DataInicial), MONTH(DataInicial), 1)
+					&& DataFinal = EOMONTH(DataFinal, 0)
+					&& QuantidadeDias = DATEDIFF(DataInicial, DataFinal, DAY) + 1
+					&& DISTINCTCOUNT(DimCalendario[AnoMes]) = MesesNoIntervalo
+			VAR JanelaHomologada = DataInicial >= DATE(2026, 1, 1) && DataFinal <= DATE(2026, 9, 30)
+			RETURN
+				IF(PeriodoCompleto && JanelaHomologada && MesesNoIntervalo > 1, DIVIDE([Registros de CAT], MesesNoIntervalo))
+		displayFolder: 02 Temporais
+		formatString: #,0.0
+
+	/// Conta registros cujo código CNAE foi informado; não representa risco ou taxa por atividade.
+	measure 'Registros com CNAE informado' = CALCULATE([Registros de CAT], KEEPFILTERS(DimCNAE[SituacaoCodigo] = "Informado"))
+		displayFolder: 10 Qualidade dos dados
+		formatString: #,0
+
+	/// Conta registros sem código CNAE informado no contexto.
+	measure 'Registros sem CNAE informado' = CALCULATE([Registros de CAT], KEEPFILTERS(DimCNAE[SituacaoCodigo] = "Ausente"))
+		displayFolder: 10 Qualidade dos dados
+		formatString: #,0
+
+	/// Registros com código CNAE informado divididos pelos registros do contexto sem filtro da dimensão CNAE.
+	measure '% preenchimento CNAE' = DIVIDE([Registros com CNAE informado], CALCULATE([Registros de CAT], REMOVEFILTERS(DimCNAE)))
+		displayFolder: 10 Qualidade dos dados
+		formatString: 0.0%;-0.0%;-
+
+	/// Conta registros com código CBO informado, excluindo ausência e o marcador 000000.
+	measure 'Registros com CBO informado' = CALCULATE([Registros de CAT], KEEPFILTERS(DimCBO[SituacaoCodigo] = "Código informado"))
+		displayFolder: 10 Qualidade dos dados
+		formatString: #,0
+
+	/// Conta separadamente ocorrências do marcador 000000 preservado no código CBO.
+	measure 'Registros com marcador CBO 000000' = CALCULATE([Registros de CAT], KEEPFILTERS(DimCBO[SituacaoCodigo] = "Marcador 000000"))
+		displayFolder: 10 Qualidade dos dados
+		formatString: #,0
+
+	/// Conta registros sem código CBO informado, sem agrupar o marcador 000000 nesta medida.
+	measure 'Registros sem CBO informado' = CALCULATE([Registros de CAT], KEEPFILTERS(DimCBO[SituacaoCodigo] = "Código ausente"))
+		displayFolder: 10 Qualidade dos dados
+		formatString: #,0
+
+	/// Registros com código CBO informado e diferente do marcador 000000 divididos pelo contexto sem filtro de CBO.
+	measure '% preenchimento CBO' = DIVIDE([Registros com CBO informado], CALCULATE([Registros de CAT], REMOVEFILTERS(DimCBO)))
+		displayFolder: 10 Qualidade dos dados
+		formatString: 0.0%;-0.0%;-
+
+	/// Conta somente categorias úteis de sexo; Sem informação, Não Informado e Indeterminado permanecem separáveis e não são imputados.
+	measure 'Registros com sexo informado' =
+			CALCULATE(
+				[Registros de CAT],
+				KEEPFILTERS(DimSexo[Rotulo] <> "Sem informação"),
+				KEEPFILTERS(DimSexo[Rotulo] <> "Não Informado"),
+				KEEPFILTERS(DimSexo[Rotulo] <> "Indeterminado")
+			)
+		displayFolder: 06 Demografia
+		formatString: #,0
+
+	/// Conta somente registros na categoria técnica sem valor de sexo, distinta de Não Informado e Indeterminado.
+	measure 'Registros sem valor de sexo' = CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Sem informação"))
+		displayFolder: 06 Demografia
+		formatString: #,0
+
+	/// Conta separadamente a categoria original Não Informado.
+	measure 'Registros com sexo Não Informado' = CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Não Informado"))
+		displayFolder: 06 Demografia
+		formatString: #,0
+
+	/// Conta separadamente a categoria original Indeterminado.
+	measure 'Registros com sexo Indeterminado' = CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Indeterminado"))
+		displayFolder: 06 Demografia
+		formatString: #,0
+
+	/// Soma as três categorias não úteis de sexo, mantendo suas medidas detalhadas disponíveis.
+	measure 'Registros sem informação útil de sexo' = [Registros sem valor de sexo] + [Registros com sexo Não Informado] + [Registros com sexo Indeterminado]
+		displayFolder: 06 Demografia
+		formatString: #,0
+
+	/// Registros com sexo informado divididos pelo total do contexto sem filtro da dimensão sexo.
+	measure '% preenchimento sexo' = DIVIDE([Registros com sexo informado], CALCULATE([Registros de CAT], REMOVEFILTERS(DimSexo)))
+		displayFolder: 06 Demografia
+		formatString: 0.0%;-0.0%;-
+
+	/// Conta registros com faixa etária calculada; mantém a categoria sem informação separada.
+	measure 'Registros com faixa etária informada' = CALCULATE([Registros de CAT], KEEPFILTERS(DimFaixaEtaria[Rotulo] <> "Sem informação"))
+		displayFolder: 06 Demografia
+		formatString: #,0
+
+	/// Conta registros classificados sem informação de faixa etária.
+	measure 'Registros sem faixa etária informada' = CALCULATE([Registros de CAT], KEEPFILTERS(DimFaixaEtaria[Rotulo] = "Sem informação"))
+		displayFolder: 06 Demografia
+		formatString: #,0
+
+	/// Registros com faixa etária calculada divididos pelo total do contexto sem filtro da dimensão etária.
+	measure '% preenchimento faixa etária' = DIVIDE([Registros com faixa etária informada], CALCULATE([Registros de CAT], REMOVEFILTERS(DimFaixaEtaria)))
+		displayFolder: 06 Demografia
+		formatString: 0.0%;-0.0%;-
+
+	/// Conta registros com categoria de natureza da lesão informada.
+	measure 'Registros com natureza da lesão informada' = CALCULATE([Registros de CAT], KEEPFILTERS(DimNaturezaLesao[Rotulo] <> "Sem informação"))
+		displayFolder: 08 Lesões
+		formatString: #,0
+
+	/// Registros com natureza da lesão informada divididos pelo total do contexto sem filtro da dimensão.
+	measure '% preenchimento natureza da lesão' = DIVIDE([Registros com natureza da lesão informada], CALCULATE([Registros de CAT], REMOVEFILTERS(DimNaturezaLesao)))
+		displayFolder: 10 Qualidade dos dados
+		formatString: 0.0%;-0.0%;-
+
+	/// Conta registros com categoria de agente causador informada.
+	measure 'Registros com agente causador informado' = CALCULATE([Registros de CAT], KEEPFILTERS(DimAgenteCausador[Rotulo] <> "Sem informação"))
+		displayFolder: 08 Lesões
+		formatString: #,0
+
+	/// Registros com agente causador informado divididos pelo total do contexto sem filtro da dimensão.
+	measure '% preenchimento agente causador' = DIVIDE([Registros com agente causador informado], CALCULATE([Registros de CAT], REMOVEFILTERS(DimAgenteCausador)))
+		displayFolder: 10 Qualidade dos dados
+		formatString: 0.0%;-0.0%;-
+
+	/// Ordena grupos ou categorias anatômicas pela contagem conforme o atributo visível; empates são densos e categorias vazias ficam sem posição.
+	measure 'Ranking anatômico por registros' =
+			VAR RegistrosAtuais = [Registros de CAT]
+			VAR GrupoEmEscopo = ISINSCOPE(DimAnatomia[grupo_anatomico])
+			VAR CategoriaEmEscopo = ISINSCOPE(DimAnatomia[parte_corpo_original])
+			RETURN
+				IF(
+					NOT ISBLANK(RegistrosAtuais),
+					SWITCH(
+						TRUE(),
+						CategoriaEmEscopo, RANKX(ALLSELECTED(DimAnatomia), [Registros de CAT], , DESC, DENSE),
+						GrupoEmEscopo, RANKX(ALLSELECTED(DimAnatomia[grupo_anatomico], DimAnatomia[OrdemAnatomica]), [Registros de CAT], , DESC, DENSE),
+						BLANK()
+					)
+				)
+		displayFolder: 03 Anatomia
+		formatString: #,0
+
+	/// Ordena rótulos ou códigos CNAE; empates são densos e categorias vazias ficam sem posição.
+	measure 'Ranking CNAE por registros' =
+			VAR RegistrosAtuais = [Registros de CAT]
+			VAR AtributoEmEscopo = ISINSCOPE(DimCNAE[Rotulo]) || ISINSCOPE(DimCNAE[cnae_codigo])
+			RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(DimCNAE), [Registros de CAT], , DESC, DENSE))
+		displayFolder: 07 Atividades econômicas
+		formatString: #,0
+
+	/// Ordena rótulos ou códigos CBO; empates são densos e categorias vazias ficam sem posição.
+	measure 'Ranking CBO por registros' =
+			VAR RegistrosAtuais = [Registros de CAT]
+			VAR AtributoEmEscopo = ISINSCOPE(DimCBO[Rotulo]) || ISINSCOPE(DimCBO[cbo_codigo])
+			RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(DimCBO), [Registros de CAT], , DESC, DENSE))
+		displayFolder: 07 Ocupações
+		formatString: #,0
+
+	/// Ordena rótulos ou descrições de natureza da lesão; empates são densos e categorias vazias ficam sem posição.
+	measure 'Ranking natureza da lesão por registros' =
+			VAR RegistrosAtuais = [Registros de CAT]
+			VAR AtributoEmEscopo = ISINSCOPE(DimNaturezaLesao[Rotulo]) || ISINSCOPE(DimNaturezaLesao[natureza_lesao_original])
+			RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(DimNaturezaLesao), [Registros de CAT], , DESC, DENSE))
+		displayFolder: 08 Lesões
+		formatString: #,0
+
+	/// Ordena rótulos ou descrições de agente causador; empates são densos e categorias vazias ficam sem posição.
+	measure 'Ranking agente causador por registros' =
+			VAR RegistrosAtuais = [Registros de CAT]
+			VAR AtributoEmEscopo = ISINSCOPE(DimAgenteCausador[Rotulo]) || ISINSCOPE(DimAgenteCausador[agente_causador_original])
+			RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(DimAgenteCausador), [Registros de CAT], , DESC, DENSE))
+		displayFolder: 08 Lesões
+		formatString: #,0
+
+	/// Conta registros de CAT com indicação publicada Sim; não representa óbitos únicos.
+	measure 'Registros com indicação de óbito' = CALCULATE([Registros de CAT], KEEPFILTERS(FatoCAT[indicador_obito_acidente] = "Sim"))
+		displayFolder: 09 Gravidade
+		formatString: #,0
+
+	/// Conta registros de CAT com indicação publicada Não.
+	measure 'Registros sem indicação de óbito' = CALCULATE([Registros de CAT], KEEPFILTERS(FatoCAT[indicador_obito_acidente] = "Não"))
+		displayFolder: 09 Gravidade
+		formatString: #,0
+
+	/// Participação dos registros com indicação Sim entre as categorias de óbito no mesmo contexto, sem contar eventos únicos.
+	measure '% de registros com indicação de óbito' = DIVIDE([Registros com indicação de óbito], CALCULATE([Registros de CAT], REMOVEFILTERS(FatoCAT[indicador_obito_acidente])))
+		displayFolder: 09 Gravidade
+		formatString: 0.0%;-0.0%;-
+
+	/// Texto de apresentação da unidade dos indicadores do modelo.
+	measure 'Unidade de contagem' = "Registros de CAT"
+		displayFolder: 11 Interface
 
 	column data_acidente
 		dataType: dateTime

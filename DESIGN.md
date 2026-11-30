@@ -24,6 +24,12 @@ As capturas são de terceiros e ficam em `docs/design/referencias/` para consult
 
 ## Propostas para validar depois
 
+### Representação anatômica
+
+Na Fase 4.2, desenvolver uma representação tecnicamente bidimensional com aparência tridimensional: volume aparente, iluminação e sombreamento suave, como um manequim humano neutro, sem detalhes faciais, com proporções naturais e acabamento clean. Considerar vistas frontal e dorsal, preservando a segmentação anatômica, a interação com os demais visuais e a aplicação dinâmica de cores por região. Uma representação bilateral compartilha a contagem da região, sem inventar lateralidade.
+
+Avaliar SVG estilizado, imagem-base com sobreposição de regiões, Deneb, HTML Content ou outra solução adequada; tecnologia e geometria permanecem abertas. Rotação e renderização 3D real não são requisitos. Uma eventual imagem de referência serve apenas para orientar a aparência e deve permanecer junto às referências locais, fora do Git e do ZIP documental enquanto seus direitos de redistribuição não forem verificados. A paleta permanece experimental.
+
 Como ponto de partida experimental, testar uma página de 1920 × 1200 px, barra recolhida de 56 a 72 px, barra expandida de 220 a 250 px, tema claro, cartões discretos e ícones simples. Avaliar Deneb, HTML Content, SVG e visuais nativos conforme licença, desempenho, acessibilidade, interação e publicação. Validar a geometria anatômica em etapa visual própria.
 
 Prototipar os estados recolhido e expandido em uma tela, verificar foco e legibilidade e medir o espaço que sobra para os visuais. Comparar a experiência com painel lateral sobreposto e com espaço reservado. No Power BI, testar marcadores caso sirvam para alternar a visibilidade do menu sem alterar as seleções e os filtros. Paleta, tipografia, dimensões, composição de páginas e componentes definitivos ficam em aberto para validação humana.
