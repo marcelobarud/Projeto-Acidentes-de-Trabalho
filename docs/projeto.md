@@ -18,6 +18,10 @@ A exploração examinou 125.208 linhas da CAT em três competências e validou o
 
 A governança operacional fica no [AGENTS.md](../AGENTS.md). Os [perfis nativos do Codex](governanca/orquestracao-multiagente.md) e a [exportação por commit](governanca/exportacao-documental.md) têm procedimentos próprios. A Fase 1 continua referenciada pelo commit `481c6d3` e o piloto segue pendente de aprovação. [Relatório da Fase 1.1](relatorios/fases/fase-1-1.md)
 
+## Fase 2.1
+
+Dois catálogos CAT do INSS publicam 83 arquivos de dados de jan/2011 a set/2026. Dez amostras confirmam mudanças de layout e lotes parciais em nov–dez/2025. A UF de ocorrência segue bloqueada. A recomendação para o piloto técnico é ago–set/2026, com 145.202 linhas brutas observadas e dois arquivos de 27 colunas. A decisão da janela segue pendente. [Relatório da Fase 2.1](relatorios/fases/fase-2-1.md) · [Catálogos e lacunas](pesquisas/cobertura-historica-cat.md) · [Matriz de compatibilidade](dados/compatibilidade-historica-cat.md)
+
 ## Fontes
 
 | Fonte | Papel no projeto | Acesso |
@@ -31,7 +35,7 @@ A governança operacional fica no [AGENTS.md](../AGENTS.md). Os [perfis nativos 
 ## Pipeline e modelo
 
 - **Protótipo atual.** O extrator Python lê a tabela anual do AEPS, valida as somas e gera CSV e JSON. Cada linha descreve uma parte atingida e um motivo, com uma contagem agregada. O CSV carrega somente casos com CAT registrada. O AEPS 2025 contabiliza 829.297 nessa condição e 108.691 sem CAT, com parte do corpo ignorada. O gerador do PBIP incorpora o CSV ao modelo local e o visual Deneb usa a geometria de `powerbi/silhueta.json`.
-- **Extração mensal planejada.** A Fase 1 verificou três arquivos da CAT. O piloto proposto preserva os originais fora do Git e registra recurso, competência, versão do layout, coleta e hash. O CSV UTF-8 tratado deve manter esquema estável. O contrato de dados e a janela piloto aguardam aprovação.
+- **Extração mensal planejada.** O piloto proposto preserva os originais fora do Git e registra recurso, competência, versão do layout, coleta e hash. O CSV UTF-8 tratado deve manter esquema estável. O contrato de dados e a janela piloto aguardam aprovação.
 - **Modelo de microdados planejado.** Usar uma tabela de registros da CAT e dimensões de data, parte do corpo, atividade econômica e ocupação. Usar a data do acidente como referência temporal inicial. O conector Pasta pode combinar os CSVs mensais.
 - **Contagem.** Usar “Registros de CAT” no painel de microdados até verificar quais identificadores permitem tratar reaberturas, retificações e comunicações de óbito. A amostra do mockup usa a contagem oficial agregada “Com CAT registrada”.
 
@@ -54,8 +58,10 @@ A governança operacional fica no [AGENTS.md](../AGENTS.md). Os [perfis nativos 
 | 2026-11-29 | Substituir o mockup web pelo PBIP, com seleção anatômica em Deneb e detalhamento nativo. | Implementada no PBIP |
 | 2026-11-29 | Manter “Registros de CAT” como unidade para microdados e AEAT/AEPS como referência por edição e universo. | Validada para as amostras |
 | 2026-11-29 | Definir o piloto mensal e aprovar as correspondências anatômicas antes de integrar novos dados ao PBIP. | Pendente de aprovação |
-| 2026-11-29 | Exportar os documentos do HEAD após cada commit para `Ultimos_Documentos/`, com manifesto e caminhos relativos. | Implementada |
+| 2026-11-29 | Exportar os documentos do HEAD após cada commit autorizado em pasta e ZIP espelhados em `docs/`, com manifesto e caminhos relativos. | Implementada na Fase 2.1 |
 | 2026-11-29 | Configurar quatro executores Luna High e um reviewer acionado diretamente pelo orquestrador, com herança de modelo e effort. | Implementada · [evidências](relatorios/fases/fase-1-1.md#homologação-no-codex) |
+| 2026-11-29 | Bloquear recortes por UF da ocorrência até validação da semântica e da codificação. Avaliar município e UF do empregador com o rótulo cadastral. | Fundamentada nas amostras |
+| 2026-11-29 | Usar ago–set/2026 como piloto técnico, mantendo em aberto o horizonte histórico do dashboard. | Recomendada, pendente de aprovação |
 
 Registre novas decisões na tabela com data, impacto e estado. Atualize as regras e os links nas seções correspondentes quando houver mudanças.
 

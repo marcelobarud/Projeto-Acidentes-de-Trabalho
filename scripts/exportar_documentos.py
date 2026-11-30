@@ -12,10 +12,12 @@ import subprocess
 import sys
 import tempfile
 from typing import NamedTuple
+import zipfile
 
 
 PROJECT = "Acidentes de Trabalho"
-DESTINATION = "Ultimos_Documentos"
+DESTINATION = "docs/Ultimos_Documentos"
+ARCHIVE = "docs/Ultimos_Documentos.zip"
 MANIFEST = "COMMIT.md"
 MANIFEST_HEADER = "# Exportação documental por commit\n"
 DOC_EXTENSIONS = {".md", ".markdown", ".rst", ".adoc", ".asciidoc", ".txt", ".pdf", ".docx", ".odt", ".pptx"}
@@ -65,6 +67,9 @@ def changes_in_commit(root, head, parent):
 def is_document(name):
     path = PurePosixPath(name)
     parts = path.parts
+    if (len(parts) >= 2 and parts[0].casefold() == "docs"
+            and parts[1].casefold() in {"ultimos_documentos", "ultimos_documentos.zip"}):
+        return False
     if any(part.startswith(".") or part.split(".")[0].casefold() in SENSITIVE_NAMES for part in parts):
         return False
     if len(parts) == 1:
@@ -163,16 +168,34 @@ def inspect_tree(directory):
 
 
 def existing_export(root, destination, head):
-    if destination != root / DESTINATION or destination.parent.resolve(strict=True) != root:
+    docs = root / "docs"
+    docs_kind = file_kind(docs)
+    if (destination != root / Path(DESTINATION)
+            or docs_kind not in (None, "directory")
+            or (docs_kind == "directory" and docs.resolve(strict=True) != docs)
+            or any(path.name.casefold() == "docs" and path.name != "docs" for path in root.iterdir())):
         raise ValueError(f"Diretório de exportação inválido: {destination}")
-    names = git(root, "ls-files", "-z") + git(root, "ls-tree", "--name-only", "-z", head)
+    names = git(root, "ls-files", "-z") + git(root, "ls-tree", "-r", "--name-only", "-z", head)
+    tracked = names.decode("utf-8").split("\0")
     reserved = DESTINATION.casefold()
-    if any(name.split("/", 1)[0].casefold() == reserved for name in names.decode("utf-8").split("\0")):
-        raise ValueError(f"{DESTINATION} tem conteúdo rastreado pelo Git.")
-    if any(path.name.casefold() == reserved and path.name != DESTINATION for path in root.iterdir()):
-        raise ValueError(f"Há uma pasta ou arquivo com grafia alternativa ao destino {DESTINATION}.")
+    archive_reserved = ARCHIVE.casefold()
+    if any(name.casefold() == "docs"
+           or (name.casefold().startswith("docs/") and not name.startswith("docs/")) for name in tracked):
+        raise ValueError("Há um caminho rastreado incompatível com o diretório docs/.")
+    if any(name.casefold() == reserved or name.casefold().startswith(reserved + "/")
+           or name.casefold() == archive_reserved or name.casefold().startswith(archive_reserved + "/")
+           for name in tracked):
+        raise ValueError("Os artefatos de exportação têm conteúdo rastreado pelo Git.")
+    if docs_kind == "directory":
+        for path in docs.iterdir():
+            if (path.name.casefold() == "ultimos_documentos" and path.name != "Ultimos_Documentos"):
+                raise ValueError("Há uma pasta com grafia alternativa ao destino docs/Ultimos_Documentos.")
+            if (path.name.casefold() == "ultimos_documentos.zip" and path.name != "Ultimos_Documentos.zip"):
+                raise ValueError("Há um arquivo com grafia alternativa ao destino docs/Ultimos_Documentos.zip.")
     if not git(root, "check-ignore", "--", f"{DESTINATION}/", allowed=(0, 1)):
         raise ValueError(f"{DESTINATION}/ deve estar ignorada pelo Git.")
+    if not git(root, "check-ignore", "--", ARCHIVE, allowed=(0, 1)):
+        raise ValueError(f"{ARCHIVE} deve estar ignorado pelo Git.")
     kind = file_kind(destination)
     if kind is None:
         return set(), set()
@@ -184,6 +207,52 @@ def existing_export(root, destination, head):
         if manifest not in files or not manifest.read_bytes().startswith(MANIFEST_HEADER.encode("utf-8")):
             raise ValueError(f"Pasta não vazia sem manifesto de exportação reconhecido: {destination}")
     return files, folders
+
+
+def validate_existing_archive(archive):
+    kind = file_kind(archive)
+    if kind is None:
+        return None
+    if kind != "file":
+        raise ValueError(f"ZIP de exportação precisa ser um arquivo regular: {archive}")
+    try:
+        with zipfile.ZipFile(archive, "r") as zipped:
+            names = zipped.namelist()
+            if len(names) != len(set(names)) or MANIFEST not in names:
+                raise ValueError(f"ZIP de exportação existente não reconhecido: {archive}")
+            for name in names:
+                if name != MANIFEST:
+                    safe_parts(name)
+            marker = MANIFEST_HEADER.encode("utf-8")
+            with zipped.open(MANIFEST) as manifest:
+                if manifest.read(len(marker)) != marker:
+                    raise ValueError(f"ZIP de exportação existente não reconhecido: {archive}")
+            return True
+    except (zipfile.BadZipFile, RuntimeError) as error:
+        raise ValueError(f"ZIP de exportação existente inválido: {archive}") from error
+
+
+def write_archive(source, archive):
+    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as zipped:
+        for path in sorted(p for p in source.rglob("*") if p.is_file()):
+            relative = path.relative_to(source).as_posix()
+            zipped.write(path, relative)
+
+
+def archive_matches(archive, contents, manifest_bytes):
+    try:
+        with zipfile.ZipFile(archive, "r") as zipped:
+            names = zipped.namelist()
+            expected = set(contents) | {MANIFEST}
+            if len(names) != len(set(names)) or set(names) != expected:
+                return False
+            for name in names:
+                payload = manifest_bytes if name == MANIFEST else contents[name]
+                if zipped.getinfo(name).file_size != len(payload) or zipped.read(name) != payload:
+                    return False
+            return True
+    except (OSError, zipfile.BadZipFile, RuntimeError, KeyError):
+        return False
 
 
 @contextmanager
@@ -219,8 +288,10 @@ def export_locked(root):
     contents = {name: git(root, "cat-file", "blob", blob) for name, blob in blobs.items()}
     prefix = manifest_body(head, parent, branch, commit_date, message.strip(), entries, len(contents))
     prefix = (prefix + "- Data da exportação (UTC): ").encode("utf-8")
-    destination = root / DESTINATION
+    destination = root / Path(DESTINATION)
+    archive = root / Path(ARCHIVE)
     old_files, old_folders = existing_export(root, destination, head)
+    old_archive = validate_existing_archive(archive)
     manifest = destination / MANIFEST
     expected_files = {destination.joinpath(*safe_parts(name)): payload for name, payload in contents.items()}
     expected_folders = {parent for path in expected_files for parent in path.parents if destination in parent.parents}
@@ -234,12 +305,14 @@ def export_locked(root):
         old_manifest = manifest.read_bytes()
         if old_manifest.startswith(prefix) and re.fullmatch(rb"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+00:00\n",
                                                            old_manifest[len(prefix):]):
-            if current_revision(root) != (head, branch):
-                raise RuntimeError("O HEAD ou a branch mudou durante a exportação. Execute novamente.")
-            return head, len(contents), False
+            if old_archive is not None and archive_matches(archive, contents, old_manifest):
+                if current_revision(root) != (head, branch):
+                    raise RuntimeError("O HEAD ou a branch mudou durante a exportação. Execute novamente.")
+                return head, len(contents), False
 
     temp = Path(tempfile.mkdtemp(prefix=".exportacao-docs-", dir=root))
     replacement, backup = temp / "novo", temp / "anterior"
+    archive_replacement, archive_backup = temp / "novo.zip", temp / "anterior.zip"
     keep_backup = False
     try:
         replacement.mkdir()
@@ -249,21 +322,37 @@ def export_locked(root):
             with target.open("xb") as file:
                 file.write(payload)
         timestamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
-        (replacement / MANIFEST).write_bytes(prefix + timestamp.encode("ascii") + b"\n")
+        manifest_bytes = prefix + timestamp.encode("ascii") + b"\n"
+        (replacement / MANIFEST).write_bytes(manifest_bytes)
+        write_archive(replacement, archive_replacement)
+        if not archive_matches(archive_replacement, contents, manifest_bytes):
+            raise RuntimeError("O ZIP temporário não corresponde à pasta de exportação.")
         existing_export(root, destination, head)
+        validate_existing_archive(archive)
         if current_revision(root) != (head, branch):
             raise RuntimeError("O HEAD ou a branch mudou durante a exportação. Execute novamente.")
-        published = False
+        published_directory = False
+        published_archive = False
         try:
-            if destination.exists():
+            if file_kind(destination.parent) is None:
+                destination.parent.mkdir()
+            if file_kind(destination) is not None:
                 destination.rename(backup)
+            if file_kind(archive) is not None:
+                archive.rename(archive_backup)
             replacement.rename(destination)
-            published = True
+            published_directory = True
+            archive_replacement.rename(archive)
+            published_archive = True
             if current_revision(root) != (head, branch):
                 raise RuntimeError("O HEAD ou a branch mudou durante a exportação. Execute novamente.")
         except BaseException:
             try:
-                if published:
+                if published_archive:
+                    archive.rename(archive_replacement)
+                if archive_backup.exists():
+                    archive_backup.rename(archive)
+                if published_directory:
                     destination.rename(replacement)
                 if backup.exists():
                     backup.rename(destination)
@@ -289,7 +378,7 @@ def main():
         print(f"Exportação falhou: {error}", file=sys.stderr)
         return 1
     state = "atualizada" if changed else "já atualizada"
-    print(f"{DESTINATION}/ {state} para {head}. Documentos: {count}.")
+    print(f"{DESTINATION}/ e {ARCHIVE} {state} para {head}. Documentos: {count}.")
     return 0
 
 

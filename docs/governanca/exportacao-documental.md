@@ -2,7 +2,7 @@
 
 ## Fonte e destino
 
-Após cada commit local, a pasta `Ultimos_Documentos/` da raiz acompanha exclusivamente o **HEAD** da branch em uso. Os documentos originais continuam nos diretórios versionados. A pasta de compartilhamento é ignorada pelo Git. O ZIP legado `docs/Ultimos_Documentos.zip` foi preservado como artefato local da Fase 1 e não participa da política.
+Após cada commit local, `docs/Ultimos_Documentos/` e `docs/Ultimos_Documentos.zip` acompanham exclusivamente o **HEAD** da branch em uso. O ZIP espelha os arquivos da pasta com os mesmos caminhos internos. Ambos são ignorados pelo Git e ficam fora da seleção de documentos.
 
 O exportador compara o HEAD com o primeiro pai. Em um commit inicial, a referência é uma árvore vazia. Em cada execução, usa os blobs do próprio HEAD para copiar integralmente documentos novos, modificados ou renomeados, com seus caminhos relativos. Uma exclusão aparece só no manifesto. Uma renomeação que sai do escopo registra a origem e o destino, além da remoção do documento da cópia. A detecção de renomeações segue a similaridade do Git, que pode reportar uma renomeação com reescrita extensa como adição e exclusão.
 
@@ -14,13 +14,13 @@ Com Git e Python disponíveis no Windows, execute na raiz após cada commit:
 
 ```powershell
 python scripts/exportar_documentos.py
-Get-Content -LiteralPath 'Ultimos_Documentos/COMMIT.md'
+Get-Content -LiteralPath 'docs/Ultimos_Documentos/COMMIT.md'
 git status --short --branch
 ```
 
-Confira o hash de `git rev-parse HEAD` no manifesto e a relação de documentos. O manifesto informa projeto, branch, HEAD, primeiro pai, data e mensagem do commit, listas por tipo de alteração, contagem exportada e data de exportação em UTC. Um commit sem mudanças documentais produz apenas `COMMIT.md`. Uma repetição com a mesma branch, HEAD e conteúdo conserva a data da exportação anterior.
+Confira o hash de `git rev-parse HEAD` no manifesto e a relação de documentos. O manifesto informa projeto, branch, HEAD, primeiro pai, data e mensagem do commit, listas por tipo de alteração, contagem exportada e data de exportação em UTC. Um commit sem mudanças documentais produz apenas `COMMIT.md` na pasta e no ZIP. Uma repetição com a mesma branch, HEAD e conteúdo conserva o par e a data da exportação anterior.
 
-O script valida a raiz Git e o destino fixo. Recusa caminhos que colidam no Windows, conteúdo rastreado no destino, links, junctions e diretórios ocupados sem manifesto reconhecido. O bloqueio local serializa exportações. O script prepara a cópia antes da troca e tenta restaurar a exportação anterior se a troca falhar ou a referência mudar durante a publicação. Alterações no índice e na área de trabalho seguem nos seus arquivos originais. Se o erro indicar mudança da branch ou do HEAD, execute de novo após estabilizar a referência.
+O script valida a raiz Git e os dois destinos fixos. Recusa colisões de caminhos no Windows, conteúdo rastreado nos destinos, links, junctions e artefatos existentes sem manifesto reconhecido. Um bloqueio local serializa as execuções. O script prepara a pasta e o ZIP separadamente e verifica a igualdade antes da troca. Em erro capturável, tenta restaurar o par anterior. A troca exige renomeações distintas no sistema de arquivos. Após um encerramento abrupto entre elas, confira os destinos e a pasta de preparação com prefixo `.exportacao-docs-` na raiz antes de repetir a exportação. Se o erro indicar mudança da branch ou do HEAD, execute novamente após estabilizar a referência.
 
 ## Hook Git avaliado
 
@@ -28,4 +28,4 @@ Um `post-commit` permitiria disparar o mesmo comando para commits manuais. O Git
 
 ## Testes
 
-Execute `python -m unittest discover -s tests -v`. A suíte usa repositórios Git temporários e cobre criação, modificação, renomeação, exclusão, commit sem documentação, idempotência, caminhos com espaços e Unicode, substituição de export antigo, destino ocupado sem manifesto reconhecido, arquivos fora do escopo e conteúdo local divergente do HEAD.
+Execute `python -m unittest discover -s tests -v`. A suíte usa repositórios Git temporários e cobre o novo destino, igualdade da pasta e do ZIP, substituição do par, concorrência, falha de compactação, commit sem documentação, exclusão dos próprios artefatos, caminhos com espaços e Unicode, recusa de destino ocupado sem manifesto e uso exclusivo do conteúdo do HEAD.

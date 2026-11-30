@@ -1,0 +1,3202 @@
+{
+  "schema_version": 1,
+  "data_perfil": "2026-11-29",
+  "metodo_sobreposicao": "Interseção de conjuntos de SHA-256 transitórios da sequência completa de valores de cada linha CSV, após decodificação, em pares com cabeçalhos posicionais idênticos. A interseção conta linhas distintas, sem alterar os arquivos ou a contagem de registros.",
+  "sobreposicoes_observadas": [
+    {
+      "lotes": [
+        "2025-10",
+        "2025-11"
+      ],
+      "resource_ids": [
+        "31f38113-8528-4b63-b17e-22dc57c44810",
+        "90cb9da0-b39c-4740-87b8-ce911afc99c0"
+      ],
+      "linhas_distintas_iguais": 205
+    },
+    {
+      "lotes": [
+        "2025-11",
+        "2025-12"
+      ],
+      "resource_ids": [
+        "90cb9da0-b39c-4740-87b8-ce911afc99c0",
+        "d57dfbe5-207f-4d0f-8d9c-977f42957cd0"
+      ],
+      "linhas_distintas_iguais": 0
+    },
+    {
+      "lotes": [
+        "2025-12",
+        "2026-01"
+      ],
+      "resource_ids": [
+        "d57dfbe5-207f-4d0f-8d9c-977f42957cd0",
+        "54313c6d-80bf-4946-a546-60843d611832"
+      ],
+      "linhas_distintas_iguais": 0
+    },
+    {
+      "lotes": [
+        "2026-08",
+        "2026-09"
+      ],
+      "resource_ids": [
+        "a180debf-6457-4f2d-83ef-4f26d55a4691",
+        "21f036a2-90e9-42de-bda5-3d43fdb97766"
+      ],
+      "linhas_distintas_iguais": 191
+    }
+  ],
+  "perfis": [
+    {
+      "resource_id": "a70217d9-e0dd-44c1-beb0-bab06e60294b",
+      "url": "https://armazenamento-dadosabertos.s3.sa-east-1.amazonaws.com/PDA_2023_2025/Grupos_de_dados/Comunica%C3%A7%C3%B5es+de+Acidente+de+Trabalho+%E2%80%93+CAT/CATS+EMITIDAS_JULHO+A+DEZEMBRO_2012.xlsx",
+      "http_last_modified_coleta": "Tue, 02 Jun 2026 17:59:17 GMT",
+      "modo_coleta": "download_seletivo",
+      "layout_observado": "XLSX-40-2012",
+      "cobertura_emissao": "aparentemente_parcial",
+      "arquivo": "2012-S2-a.xlsx",
+      "bytes_fonte": 55386180,
+      "sha256": "8fc441ceb55ec93aacfe9435dca30ea89504ff96d8dc6700c0df0ba5ebf5ef48",
+      "formato": "XLSX",
+      "folha": "xl/worksheets/sheet1.xml",
+      "linha_cabecalho": 2,
+      "cabecalhos": [
+        "Competência de Emissão da CAT",
+        "Agente  Causador  Acidente",
+        "Data Acidente",
+        "CBO",
+        "CBO",
+        "CID-10",
+        "CID-10",
+        "CNAE2.0 Empregador",
+        "CNAE2.0 Empregador",
+        "Emitente CAT",
+        "Espécie do benefício",
+        "Filiação Segurado",
+        "Indica Óbito Acidente",
+        "Indica Afastamento",
+        "Indica acidente",
+        "Indica óbito",
+        "Munic Empr",
+        "Munic Seg",
+        "CNPJ/CEI Empregador",
+        "Area Atividade Segurado",
+        "Estado Civil Segurado",
+        "Local Acidente",
+        "Natureza da Lesão",
+        "Origem de Cadastramento CAT",
+        "Parte Corpo Atingida",
+        "Sexo",
+        "Ramo de Atividade",
+        "Situação Geradora do Acidente",
+        "Tipo da CAT",
+        "Tipo do Acidente",
+        "Tipo Local Acidente",
+        "UF  Munic.  Acidente",
+        "UF Munic. Empregador",
+        "UF Munic. Segurado",
+        "Data  Afastamento",
+        "Data Despacho Benefício",
+        "Data Nascimento",
+        "Data Emissão CAT",
+        "Data Óbito Segurado",
+        "Valor Remuneração Segurado"
+      ],
+      "colunas": 40,
+      "linhas": 238318,
+      "linhas_malformadas": 0,
+      "excedentes_exatos": 7,
+      "campos": [
+        {
+          "posicao": 2,
+          "cabecalho": "Agente  Causador  Acidente",
+          "vazios": 0,
+          "marcadores": 80
+        },
+        {
+          "posicao": 3,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 238318,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2012-01-01",
+            "maximo": "2019-12-13",
+            "valores_distintos": 353,
+            "por_mes": {
+              "2012-01": 342,
+              "2012-02": 475,
+              "2012-03": 654,
+              "2012-04": 942,
+              "2012-05": 1966,
+              "2012-06": 10029,
+              "2012-07": 46814,
+              "2012-08": 51031,
+              "2012-09": 44236,
+              "2012-10": 47381,
+              "2012-11": 34100,
+              "2012-12": 347,
+              "2019-12": 1
+            }
+          }
+        },
+        {
+          "posicao": 4,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 63
+        },
+        {
+          "posicao": 5,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 10583
+        },
+        {
+          "posicao": 6,
+          "cabecalho": "CID-10",
+          "vazios": 121,
+          "marcadores": 0
+        },
+        {
+          "posicao": 7,
+          "cabecalho": "CID-10",
+          "vazios": 0,
+          "marcadores": 159
+        },
+        {
+          "posicao": 8,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 8
+        },
+        {
+          "posicao": 9,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 983
+        },
+        {
+          "posicao": 13,
+          "cabecalho": "Indica Óbito Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 15,
+          "cabecalho": "Indica acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 16,
+          "cabecalho": "Indica óbito",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 17,
+          "cabecalho": "Munic Empr",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 18,
+          "cabecalho": "Munic Seg",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 22,
+          "cabecalho": "Local Acidente",
+          "vazios": 0,
+          "marcadores": 19
+        },
+        {
+          "posicao": 23,
+          "cabecalho": "Natureza da Lesão",
+          "vazios": 0,
+          "marcadores": 100
+        },
+        {
+          "posicao": 25,
+          "cabecalho": "Parte Corpo Atingida",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 26,
+          "cabecalho": "Sexo",
+          "vazios": 0,
+          "marcadores": 5
+        },
+        {
+          "posicao": 29,
+          "cabecalho": "Tipo da CAT",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 30,
+          "cabecalho": "Tipo do Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 32,
+          "cabecalho": "UF  Munic.  Acidente",
+          "vazios": 0,
+          "marcadores": 66764
+        },
+        {
+          "posicao": 33,
+          "cabecalho": "UF Munic. Empregador",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 34,
+          "cabecalho": "UF Munic. Segurado",
+          "vazios": 0,
+          "marcadores": 5886
+        },
+        {
+          "posicao": 35,
+          "cabecalho": "Data  Afastamento",
+          "vazios": 0,
+          "marcadores": 47797
+        },
+        {
+          "posicao": 36,
+          "cabecalho": "Data Despacho Benefício",
+          "vazios": 0,
+          "marcadores": 187835
+        },
+        {
+          "posicao": 37,
+          "cabecalho": "Data Nascimento",
+          "vazios": 0,
+          "marcadores": 17
+        },
+        {
+          "posicao": 38,
+          "cabecalho": "Data Emissão CAT",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 238318,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2012-07-01",
+            "maximo": "2012-12-28",
+            "valores_distintos": 177,
+            "por_mes": {
+              "2012-07": 46562,
+              "2012-08": 53188,
+              "2012-09": 44211,
+              "2012-10": 50134,
+              "2012-11": 42974,
+              "2012-12": 1249
+            },
+            "por_dia": {
+              "2012-07-01": 94,
+              "2012-07-02": 2147,
+              "2012-07-03": 2158,
+              "2012-07-04": 2085,
+              "2012-07-05": 2092,
+              "2012-07-06": 1989,
+              "2012-07-07": 105,
+              "2012-07-08": 53,
+              "2012-07-09": 1547,
+              "2012-07-10": 2166,
+              "2012-07-11": 2266,
+              "2012-07-12": 2187,
+              "2012-07-13": 2130,
+              "2012-07-14": 176,
+              "2012-07-15": 57,
+              "2012-07-16": 1987,
+              "2012-07-17": 2184,
+              "2012-07-18": 1694,
+              "2012-07-19": 2357,
+              "2012-07-20": 1933,
+              "2012-07-21": 125,
+              "2012-07-22": 59,
+              "2012-07-23": 2403,
+              "2012-07-24": 2241,
+              "2012-07-25": 1860,
+              "2012-07-26": 2445,
+              "2012-07-27": 1748,
+              "2012-07-28": 245,
+              "2012-07-29": 72,
+              "2012-07-30": 2130,
+              "2012-07-31": 1827,
+              "2012-08-01": 2547,
+              "2012-08-02": 1980,
+              "2012-08-03": 2170,
+              "2012-08-04": 139,
+              "2012-08-05": 52,
+              "2012-08-06": 2231,
+              "2012-08-07": 2209,
+              "2012-08-08": 2051,
+              "2012-08-09": 2349,
+              "2012-08-10": 2360,
+              "2012-08-11": 120,
+              "2012-08-12": 43,
+              "2012-08-13": 2582,
+              "2012-08-14": 2444,
+              "2012-08-15": 2065,
+              "2012-08-16": 2216,
+              "2012-08-17": 2001,
+              "2012-08-18": 110,
+              "2012-08-19": 49,
+              "2012-08-20": 2545,
+              "2012-08-21": 2352,
+              "2012-08-22": 2500,
+              "2012-08-23": 2348,
+              "2012-08-24": 2225,
+              "2012-08-25": 110,
+              "2012-08-26": 55,
+              "2012-08-27": 2352,
+              "2012-08-28": 2364,
+              "2012-08-29": 2306,
+              "2012-08-30": 2081,
+              "2012-08-31": 2232,
+              "2012-09-01": 256,
+              "2012-09-02": 74,
+              "2012-09-03": 2387,
+              "2012-09-04": 2094,
+              "2012-09-05": 2180,
+              "2012-09-06": 2350,
+              "2012-09-07": 120,
+              "2012-09-08": 80,
+              "2012-09-09": 77,
+              "2012-09-10": 2352,
+              "2012-09-11": 2387,
+              "2012-09-12": 2312,
+              "2012-09-13": 2221,
+              "2012-09-14": 2147,
+              "2012-09-15": 235,
+              "2012-09-16": 64,
+              "2012-09-17": 2334,
+              "2012-09-18": 2290,
+              "2012-09-19": 2218,
+              "2012-09-20": 2203,
+              "2012-09-21": 2206,
+              "2012-09-22": 148,
+              "2012-09-23": 59,
+              "2012-09-24": 2358,
+              "2012-09-25": 2361,
+              "2012-09-26": 2238,
+              "2012-09-27": 2091,
+              "2012-09-28": 2019,
+              "2012-09-29": 265,
+              "2012-09-30": 85,
+              "2012-10-01": 2284,
+              "2012-10-02": 2250,
+              "2012-10-03": 2112,
+              "2012-10-04": 2134,
+              "2012-10-05": 2038,
+              "2012-10-06": 261,
+              "2012-10-07": 49,
+              "2012-10-08": 2221,
+              "2012-10-09": 2070,
+              "2012-10-10": 2248,
+              "2012-10-11": 2312,
+              "2012-10-12": 145,
+              "2012-10-13": 99,
+              "2012-10-14": 65,
+              "2012-10-15": 2150,
+              "2012-10-16": 2265,
+              "2012-10-17": 2265,
+              "2012-10-18": 2115,
+              "2012-10-19": 2239,
+              "2012-10-20": 261,
+              "2012-10-21": 75,
+              "2012-10-22": 2322,
+              "2012-10-23": 2276,
+              "2012-10-24": 2155,
+              "2012-10-25": 2246,
+              "2012-10-26": 2210,
+              "2012-10-27": 257,
+              "2012-10-28": 95,
+              "2012-10-29": 2360,
+              "2012-10-30": 2343,
+              "2012-10-31": 2212,
+              "2012-11-01": 2193,
+              "2012-11-02": 65,
+              "2012-11-03": 62,
+              "2012-11-04": 46,
+              "2012-11-05": 2304,
+              "2012-11-06": 2153,
+              "2012-11-07": 2185,
+              "2012-11-08": 2106,
+              "2012-11-09": 2118,
+              "2012-11-10": 267,
+              "2012-11-11": 64,
+              "2012-11-12": 2235,
+              "2012-11-13": 2207,
+              "2012-11-14": 2318,
+              "2012-11-15": 105,
+              "2012-11-16": 1410,
+              "2012-11-17": 195,
+              "2012-11-18": 47,
+              "2012-11-19": 1889,
+              "2012-11-20": 1673,
+              "2012-11-21": 2261,
+              "2012-11-22": 2102,
+              "2012-11-23": 2274,
+              "2012-11-24": 228,
+              "2012-11-25": 58,
+              "2012-11-26": 2311,
+              "2012-11-27": 2083,
+              "2012-11-28": 1987,
+              "2012-11-29": 1872,
+              "2012-11-30": 2156,
+              "2012-12-01": 10,
+              "2012-12-02": 2,
+              "2012-12-03": 136,
+              "2012-12-04": 140,
+              "2012-12-05": 129,
+              "2012-12-06": 100,
+              "2012-12-07": 90,
+              "2012-12-08": 5,
+              "2012-12-09": 4,
+              "2012-12-10": 102,
+              "2012-12-11": 76,
+              "2012-12-12": 95,
+              "2012-12-13": 76,
+              "2012-12-14": 59,
+              "2012-12-15": 1,
+              "2012-12-17": 54,
+              "2012-12-18": 40,
+              "2012-12-19": 39,
+              "2012-12-20": 32,
+              "2012-12-21": 22,
+              "2012-12-22": 1,
+              "2012-12-26": 16,
+              "2012-12-27": 10,
+              "2012-12-28": 10
+            }
+          }
+        }
+      ],
+      "parte_corpo": {
+        "rotulos_distintos": 44,
+        "largura_maxima_apos_aparar": 45
+      },
+      "tipos_de_acidente": {
+        "tipico": 186100,
+        "doenca": 6766,
+        "trajeto": 45452
+      },
+      "geografia": {
+        "ambas_ufs_no_dominio": 171279,
+        "ufs_iguais": 6,
+        "municipio_com_prefixo_ibge": 238318,
+        "prefixo_e_uf_empregador_validos": 238318,
+        "prefixo_igual_uf_empregador": 238318,
+        "prefixo_e_uf_acidente_validos": 171279,
+        "prefixo_igual_uf_acidente": 6
+      },
+      "pares_uf_frequentes": [
+        {
+          "uf_empregador": "sao paulo",
+          "uf_acidente": "maranhao",
+          "linhas": 90056
+        },
+        {
+          "uf_empregador": "minas gerais",
+          "uf_acidente": "rondonia",
+          "linhas": 24250
+        },
+        {
+          "uf_empregador": "rio de janeiro",
+          "uf_acidente": "tocantins",
+          "linhas": 18152
+        },
+        {
+          "uf_empregador": "parana",
+          "uf_acidente": "roraima",
+          "linhas": 17216
+        },
+        {
+          "uf_empregador": "pernambuco",
+          "uf_acidente": "para",
+          "linhas": 5405
+        }
+      ],
+      "recurso_hash_identico": {
+        "resource_id": "e420c35a-3611-4e5b-9850-17194db38a45",
+        "url": "https://armazenamento-dadosabertos.s3.sa-east-1.amazonaws.com/PDA_2023_2025/Grupos_de_dados/Comunica%C3%A7%C3%B5es+de+Acidente+de+Trabalho+%E2%80%93+CAT/CATS+EMITIDAS_JULHO+A+DEZEMBRO_2012.xlsx",
+        "sha256": "8fc441ceb55ec93aacfe9435dca30ea89504ff96d8dc6700c0df0ba5ebf5ef48",
+        "bytes": 55386180
+      }
+    },
+    {
+      "resource_id": "78866511-1969-4b14-aad3-4293a3b55d32",
+      "url": "https://armazenamento-dadosabertos.s3.sa-east-1.amazonaws.com/Plano+2016_2018_Grupos+de+dados/INSS+-+Comunica%C3%A7%C3%A3o+de+Acidente+de+Trabalho+-+CAT/cat2018-comp01-02-03-2019.csv",
+      "http_last_modified_coleta": "Wed, 18 Aug 2021 12:04:03 GMT",
+      "modo_coleta": "download_seletivo",
+      "layout_observado": "CSV-25-2019",
+      "cobertura_emissao": "aparentemente_consistente",
+      "arquivo": "2019-Q1.csv",
+      "bytes_fonte": 45759975,
+      "sha256": "e75d2c2303fc99823a37ce160e2533b3e340878c835f66898c2cc5d6512a5207",
+      "formato": "CSV",
+      "membro": "2019-Q1.csv",
+      "bytes_csv": 45759975,
+      "codificacao": "Windows-1252",
+      "delimitador": ";",
+      "cabecalhos": [
+        "Agente  Causador  Acidente",
+        "Data Acidente",
+        "CBO",
+        "CBO",
+        "CID-10",
+        "CID-10",
+        "CNAE2.0 Empregador",
+        "CNAE2.0 Empregador",
+        "Emitente CAT",
+        "Espécie do benefício",
+        "Filiação Segurado",
+        "Indica acidente",
+        "Munic Empr",
+        "Natureza da Lesão",
+        "Origem de Cadastramento CAT",
+        "Parte Corpo Atingida",
+        "Sexo",
+        "Tipo do Acidente",
+        "UF  Munic.  Acidente",
+        "UF Munic. Empregador",
+        "Data  Afastamento",
+        "Data Despacho Benefício",
+        "Data Acidente",
+        "Data Nascimento",
+        "Data Emissão CAT"
+      ],
+      "colunas": 25,
+      "linhas": 110798,
+      "linhas_malformadas": 0,
+      "excedentes_exatos": 5,
+      "campos": [
+        {
+          "posicao": 1,
+          "cabecalho": "Agente  Causador  Acidente",
+          "vazios": 0,
+          "marcadores": 116
+        },
+        {
+          "posicao": 2,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 0,
+            "registros_mes": 110798,
+            "invalidas": 0,
+            "minimo": "2019-01",
+            "maximo": "2019-03",
+            "valores_distintos": 3,
+            "por_mes": {
+              "2019-01": 40725,
+              "2019-02": 38448,
+              "2019-03": 31625
+            }
+          }
+        },
+        {
+          "posicao": 3,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 4,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 7886
+        },
+        {
+          "posicao": 5,
+          "cabecalho": "CID-10",
+          "vazios": 44,
+          "marcadores": 0
+        },
+        {
+          "posicao": 6,
+          "cabecalho": "CID-10",
+          "vazios": 0,
+          "marcadores": 71
+        },
+        {
+          "posicao": 7,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 6
+        },
+        {
+          "posicao": 8,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 601
+        },
+        {
+          "posicao": 12,
+          "cabecalho": "Indica acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 13,
+          "cabecalho": "Munic Empr",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 14,
+          "cabecalho": "Natureza da Lesão",
+          "vazios": 0,
+          "marcadores": 44
+        },
+        {
+          "posicao": 16,
+          "cabecalho": "Parte Corpo Atingida",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 17,
+          "cabecalho": "Sexo",
+          "vazios": 0,
+          "marcadores": 4
+        },
+        {
+          "posicao": 18,
+          "cabecalho": "Tipo do Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 19,
+          "cabecalho": "UF  Munic.  Acidente",
+          "vazios": 0,
+          "marcadores": 33898
+        },
+        {
+          "posicao": 20,
+          "cabecalho": "UF Munic. Empregador",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 21,
+          "cabecalho": "Data  Afastamento",
+          "vazios": 0,
+          "marcadores": 22434
+        },
+        {
+          "posicao": 22,
+          "cabecalho": "Data Despacho Benefício",
+          "vazios": 0,
+          "marcadores": 109072
+        },
+        {
+          "posicao": 23,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 110798,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2019-01-01",
+            "maximo": "2019-03-31",
+            "valores_distintos": 90,
+            "por_mes": {
+              "2019-01": 40725,
+              "2019-02": 38448,
+              "2019-03": 31625
+            }
+          }
+        },
+        {
+          "posicao": 24,
+          "cabecalho": "Data Nascimento",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 25,
+          "cabecalho": "Data Emissão CAT",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 110798,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2019-01-01",
+            "maximo": "2019-03-31",
+            "valores_distintos": 90,
+            "por_mes": {
+              "2019-01": 34209,
+              "2019-02": 39024,
+              "2019-03": 37565
+            },
+            "por_dia": {
+              "2019-01-01": 12,
+              "2019-01-02": 264,
+              "2019-01-03": 718,
+              "2019-01-04": 1016,
+              "2019-01-05": 154,
+              "2019-01-06": 31,
+              "2019-01-07": 1197,
+              "2019-01-08": 1281,
+              "2019-01-09": 1423,
+              "2019-01-10": 1410,
+              "2019-01-11": 1583,
+              "2019-01-12": 159,
+              "2019-01-13": 32,
+              "2019-01-14": 1516,
+              "2019-01-15": 1696,
+              "2019-01-16": 960,
+              "2019-01-17": 2064,
+              "2019-01-18": 1914,
+              "2019-01-19": 158,
+              "2019-01-20": 43,
+              "2019-01-21": 1865,
+              "2019-01-22": 1344,
+              "2019-01-23": 2204,
+              "2019-01-24": 1867,
+              "2019-01-25": 1760,
+              "2019-01-26": 150,
+              "2019-01-27": 42,
+              "2019-01-28": 908,
+              "2019-01-29": 2885,
+              "2019-01-30": 1849,
+              "2019-01-31": 1704,
+              "2019-02-01": 2087,
+              "2019-02-02": 222,
+              "2019-02-03": 38,
+              "2019-02-04": 1749,
+              "2019-02-05": 1874,
+              "2019-02-06": 1591,
+              "2019-02-07": 484,
+              "2019-02-08": 3026,
+              "2019-02-09": 218,
+              "2019-02-10": 28,
+              "2019-02-11": 2011,
+              "2019-02-12": 2085,
+              "2019-02-13": 1983,
+              "2019-02-14": 1790,
+              "2019-02-15": 1872,
+              "2019-02-16": 194,
+              "2019-02-17": 46,
+              "2019-02-18": 2048,
+              "2019-02-19": 2009,
+              "2019-02-20": 1855,
+              "2019-02-21": 1940,
+              "2019-02-22": 335,
+              "2019-02-23": 447,
+              "2019-02-24": 58,
+              "2019-02-25": 3009,
+              "2019-02-26": 2186,
+              "2019-02-27": 1908,
+              "2019-02-28": 1931,
+              "2019-03-01": 1936,
+              "2019-03-02": 54,
+              "2019-03-03": 20,
+              "2019-03-04": 131,
+              "2019-03-05": 386,
+              "2019-03-06": 1721,
+              "2019-03-07": 1149,
+              "2019-03-08": 2427,
+              "2019-03-09": 201,
+              "2019-03-10": 43,
+              "2019-03-11": 2108,
+              "2019-03-12": 2014,
+              "2019-03-13": 1980,
+              "2019-03-14": 1896,
+              "2019-03-15": 2044,
+              "2019-03-16": 91,
+              "2019-03-17": 50,
+              "2019-03-18": 2140,
+              "2019-03-19": 1859,
+              "2019-03-20": 2045,
+              "2019-03-21": 1827,
+              "2019-03-22": 1811,
+              "2019-03-23": 184,
+              "2019-03-24": 43,
+              "2019-03-25": 1832,
+              "2019-03-26": 1963,
+              "2019-03-27": 1755,
+              "2019-03-28": 1888,
+              "2019-03-29": 1768,
+              "2019-03-30": 160,
+              "2019-03-31": 39
+            }
+          }
+        }
+      ],
+      "parte_corpo": {
+        "rotulos_distintos": 41,
+        "largura_maxima_apos_aparar": 20
+      },
+      "tipos_de_acidente": {
+        "tipico": 84971,
+        "trajeto": 24337,
+        "doenca": 1490
+      },
+      "geografia": {
+        "municipio_com_prefixo_ibge": 110798,
+        "prefixo_e_uf_empregador_validos": 110798,
+        "prefixo_igual_uf_empregador": 110798,
+        "ambas_ufs_no_dominio": 76792,
+        "ufs_iguais": 9,
+        "prefixo_e_uf_acidente_validos": 76792,
+        "prefixo_igual_uf_acidente": 9
+      },
+      "pares_uf_frequentes": [
+        {
+          "uf_empregador": "sao paulo",
+          "uf_acidente": "maranhao",
+          "linhas": 40630
+        },
+        {
+          "uf_empregador": "minas gerais",
+          "uf_acidente": "rondonia",
+          "linhas": 11055
+        },
+        {
+          "uf_empregador": "parana",
+          "uf_acidente": "roraima",
+          "linhas": 8594
+        },
+        {
+          "uf_empregador": "rio de janeiro",
+          "uf_acidente": "tocantins",
+          "linhas": 7418
+        },
+        {
+          "uf_empregador": "pernambuco",
+          "uf_acidente": "para",
+          "linhas": 2126
+        }
+      ]
+    },
+    {
+      "resource_id": "85ec613f-5acd-4637-b20f-0eeb95087cca",
+      "url": "https://armazenamento-dadosabertos.s3.sa-east-1.amazonaws.com/Plano+2016_2018_Grupos+de+dados/INSS+-+Comunica%C3%A7%C3%A3o+de+Acidente+de+Trabalho+-+CAT/D.SDA.PDA.005.CAT.202305.ZIP",
+      "http_last_modified_coleta": "Fri, 23 Jun 2023 16:54:37 GMT",
+      "modo_coleta": "reuso_fase_1",
+      "layout_observado": "CSV-24-2023-05",
+      "cobertura_emissao": "aparentemente_consistente",
+      "arquivo": "2023-05.zip",
+      "bytes_fonte": 14742997,
+      "sha256": "0cc93f1e0be780c4dc3157fdd7aa87c97d1128604c89b620626d39c4d9201ad6",
+      "formato": "CSV",
+      "membro": "D.SDA.PDA.005.CAT.202305.csv",
+      "bytes_csv": 33637327,
+      "codificacao": "Windows-1252",
+      "delimitador": ";",
+      "cabecalhos": [
+        "Agente  Causador  Acidente",
+        "Data Acidente",
+        "CBO",
+        "CID-10",
+        "CNAE2.0 Empregador",
+        "CNAE2.0 Empregador",
+        "Emitente CAT",
+        "Espécie do benefício",
+        "Filiação Segurado",
+        "Indica Óbito Acidente",
+        "Munic Empr",
+        "Natureza da Lesão",
+        "Origem de Cadastramento CAT",
+        "Parte Corpo Atingida",
+        "Sexo",
+        "Tipo do Acidente",
+        "UF  Munic.  Acidente",
+        "UF Munic. Empregador",
+        "Data Acidente",
+        "Data Despacho Benefício",
+        "Data Acidente",
+        "Data Nascimento",
+        "Data Emissão CAT",
+        "CNPJ/CEI Empregador"
+      ],
+      "colunas": 24,
+      "linhas": 57499,
+      "linhas_malformadas": 0,
+      "excedentes_exatos": 4,
+      "campos": [
+        {
+          "posicao": 1,
+          "cabecalho": "Agente  Causador  Acidente",
+          "vazios": 0,
+          "marcadores": 2705
+        },
+        {
+          "posicao": 2,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 0,
+            "registros_mes": 57499,
+            "invalidas": 0,
+            "minimo": "2023-01",
+            "maximo": "2023-05",
+            "valores_distintos": 5,
+            "por_mes": {
+              "2023-01": 304,
+              "2023-02": 451,
+              "2023-03": 1188,
+              "2023-04": 8270,
+              "2023-05": 47286
+            }
+          }
+        },
+        {
+          "posicao": 3,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 6209
+        },
+        {
+          "posicao": 4,
+          "cabecalho": "CID-10",
+          "vazios": 0,
+          "marcadores": 2774
+        },
+        {
+          "posicao": 5,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 1643
+        },
+        {
+          "posicao": 6,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 1712
+        },
+        {
+          "posicao": 10,
+          "cabecalho": "Indica Óbito Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 11,
+          "cabecalho": "Munic Empr",
+          "vazios": 0,
+          "marcadores": 6
+        },
+        {
+          "posicao": 12,
+          "cabecalho": "Natureza da Lesão",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 14,
+          "cabecalho": "Parte Corpo Atingida",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 15,
+          "cabecalho": "Sexo",
+          "vazios": 0,
+          "marcadores": 578
+        },
+        {
+          "posicao": 16,
+          "cabecalho": "Tipo do Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 17,
+          "cabecalho": "UF  Munic.  Acidente",
+          "vazios": 0,
+          "marcadores": 20364
+        },
+        {
+          "posicao": 18,
+          "cabecalho": "UF Munic. Empregador",
+          "vazios": 0,
+          "marcadores": 2580
+        },
+        {
+          "posicao": 19,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 0,
+            "registros_mes": 57499,
+            "invalidas": 0,
+            "minimo": "2023-01",
+            "maximo": "2023-05",
+            "valores_distintos": 5,
+            "por_mes": {
+              "2023-01": 304,
+              "2023-02": 451,
+              "2023-03": 1188,
+              "2023-04": 8270,
+              "2023-05": 47286
+            }
+          }
+        },
+        {
+          "posicao": 20,
+          "cabecalho": "Data Despacho Benefício",
+          "vazios": 0,
+          "marcadores": 57497
+        },
+        {
+          "posicao": 21,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 57499,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2023-01-01",
+            "maximo": "2023-05-31",
+            "valores_distintos": 151,
+            "por_mes": {
+              "2023-01": 304,
+              "2023-02": 451,
+              "2023-03": 1188,
+              "2023-04": 8270,
+              "2023-05": 47286
+            }
+          }
+        },
+        {
+          "posicao": 22,
+          "cabecalho": "Data Nascimento",
+          "vazios": 0,
+          "marcadores": 286
+        },
+        {
+          "posicao": 23,
+          "cabecalho": "Data Emissão CAT",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 57499,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2023-05-01",
+            "maximo": "2023-05-31",
+            "valores_distintos": 31,
+            "por_mes": {
+              "2023-05": 57499
+            },
+            "por_dia": {
+              "2023-05-01": 74,
+              "2023-05-02": 2324,
+              "2023-05-03": 2636,
+              "2023-05-04": 2425,
+              "2023-05-05": 2506,
+              "2023-05-06": 223,
+              "2023-05-07": 57,
+              "2023-05-08": 2433,
+              "2023-05-09": 2665,
+              "2023-05-10": 2460,
+              "2023-05-11": 2632,
+              "2023-05-12": 2456,
+              "2023-05-13": 189,
+              "2023-05-14": 43,
+              "2023-05-15": 2535,
+              "2023-05-16": 2542,
+              "2023-05-17": 2542,
+              "2023-05-18": 2547,
+              "2023-05-19": 2591,
+              "2023-05-20": 152,
+              "2023-05-21": 28,
+              "2023-05-22": 2744,
+              "2023-05-23": 2705,
+              "2023-05-24": 2585,
+              "2023-05-25": 2609,
+              "2023-05-26": 2586,
+              "2023-05-27": 165,
+              "2023-05-28": 41,
+              "2023-05-29": 2633,
+              "2023-05-30": 2750,
+              "2023-05-31": 2621
+            }
+          }
+        }
+      ],
+      "parte_corpo": {
+        "rotulos_distintos": 45,
+        "largura_maxima_apos_aparar": 45
+      },
+      "tipos_de_acidente": {
+        "tipico": 42493,
+        "trajeto": 13789,
+        "doenca": 1217
+      },
+      "geografia": {
+        "ambas_ufs_no_dominio": 37070,
+        "ufs_iguais": 0,
+        "municipio_com_prefixo_ibge": 54911,
+        "prefixo_e_uf_empregador_validos": 54911,
+        "prefixo_igual_uf_empregador": 54911,
+        "prefixo_e_uf_acidente_validos": 37068,
+        "prefixo_igual_uf_acidente": 0
+      },
+      "pares_uf_frequentes": [
+        {
+          "uf_empregador": "sao paulo",
+          "uf_acidente": "maranhao",
+          "linhas": 19674
+        },
+        {
+          "uf_empregador": "minas gerais",
+          "uf_acidente": "rondonia",
+          "linhas": 5278
+        },
+        {
+          "uf_empregador": "parana",
+          "uf_acidente": "roraima",
+          "linhas": 4665
+        },
+        {
+          "uf_empregador": "rio de janeiro",
+          "uf_acidente": "tocantins",
+          "linhas": 3550
+        },
+        {
+          "uf_empregador": "pernambuco",
+          "uf_acidente": "para",
+          "linhas": 990
+        }
+      ]
+    },
+    {
+      "resource_id": "1821c92b-cb8d-4807-9df4-0216a8a378de",
+      "url": "https://armazenamento-dadosabertos.s3.sa-east-1.amazonaws.com/PDA_2023_2025/Grupos_de_dados/Comunica%C3%A7%C3%B5es+de+Acidente+de+Trabalho+%E2%80%93+CAT/D.SDA.PDA.005.CAT.202306.ZIP",
+      "http_last_modified_coleta": "Fri, 21 Jul 2023 17:36:03 GMT",
+      "modo_coleta": "download_seletivo",
+      "layout_observado": "CSV-24-2023-06",
+      "cobertura_emissao": "indeterminada",
+      "arquivo": "2023-06.zip",
+      "bytes_fonte": 11237791,
+      "sha256": "404edaf92a329dec8397bfb9b5c0347dac04fcd4a266e9249a64a2576e4affc3",
+      "formato": "CSV",
+      "membro": "D.SDA.PDA.005.CAT.202306.csv",
+      "bytes_csv": 21713921,
+      "codificacao": "Windows-1252",
+      "delimitador": ";",
+      "cabecalhos": [
+        "Agente  Causador  Acidente",
+        "Data Acidente",
+        "CBO",
+        "CBO",
+        "CID-10",
+        "CID-10",
+        "CNAE2.0 Empregador",
+        "CNAE2.0 Empregador",
+        "Emitente CAT",
+        "Espécie do benefício",
+        "Filiação Segurado",
+        "Indica Óbito Acidente",
+        "Munic Empr",
+        "Natureza da Lesão",
+        "Origem de Cadastramento CAT",
+        "Parte Corpo Atingida",
+        "Sexo",
+        "Tipo do Acidente",
+        "UF  Munic.  Acidente",
+        "UF Munic. Empregador",
+        "Data  Afastamento",
+        "Data Acidente",
+        "Data Nascimento",
+        "Data Acidente"
+      ],
+      "colunas": 24,
+      "linhas": 52831,
+      "linhas_malformadas": 0,
+      "excedentes_exatos": 5,
+      "campos": [
+        {
+          "posicao": 1,
+          "cabecalho": "Agente  Causador  Acidente",
+          "vazios": 0,
+          "marcadores": 2550
+        },
+        {
+          "posicao": 2,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 52831,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2023-01-01",
+            "maximo": "2023-06-30",
+            "valores_distintos": 180,
+            "por_mes": {
+              "2023-01": 212,
+              "2023-02": 204,
+              "2023-03": 402,
+              "2023-04": 769,
+              "2023-05": 8444,
+              "2023-06": 42800
+            }
+          }
+        },
+        {
+          "posicao": 3,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 4,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 6000
+        },
+        {
+          "posicao": 5,
+          "cabecalho": "CID-10",
+          "vazios": 3,
+          "marcadores": 0
+        },
+        {
+          "posicao": 6,
+          "cabecalho": "CID-10",
+          "vazios": 0,
+          "marcadores": 2527
+        },
+        {
+          "posicao": 7,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 1512
+        },
+        {
+          "posicao": 8,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 1585
+        },
+        {
+          "posicao": 12,
+          "cabecalho": "Indica Óbito Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 13,
+          "cabecalho": "Munic Empr",
+          "vazios": 0,
+          "marcadores": 8
+        },
+        {
+          "posicao": 14,
+          "cabecalho": "Natureza da Lesão",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 16,
+          "cabecalho": "Parte Corpo Atingida",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 17,
+          "cabecalho": "Sexo",
+          "vazios": 0,
+          "marcadores": 417
+        },
+        {
+          "posicao": 18,
+          "cabecalho": "Tipo do Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 19,
+          "cabecalho": "UF  Munic.  Acidente",
+          "vazios": 0,
+          "marcadores": 18552
+        },
+        {
+          "posicao": 20,
+          "cabecalho": "UF Munic. Empregador",
+          "vazios": 0,
+          "marcadores": 2474
+        },
+        {
+          "posicao": 21,
+          "cabecalho": "Data  Afastamento",
+          "vazios": 0,
+          "marcadores": 51011
+        },
+        {
+          "posicao": 22,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 52831,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2023-01-01",
+            "maximo": "2023-06-30",
+            "valores_distintos": 180,
+            "por_mes": {
+              "2023-01": 212,
+              "2023-02": 204,
+              "2023-03": 402,
+              "2023-04": 769,
+              "2023-05": 8444,
+              "2023-06": 42800
+            }
+          }
+        },
+        {
+          "posicao": 23,
+          "cabecalho": "Data Nascimento",
+          "vazios": 0,
+          "marcadores": 181
+        },
+        {
+          "posicao": 24,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 52831,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2023-01-01",
+            "maximo": "2023-06-30",
+            "valores_distintos": 180,
+            "por_mes": {
+              "2023-01": 212,
+              "2023-02": 204,
+              "2023-03": 402,
+              "2023-04": 769,
+              "2023-05": 8444,
+              "2023-06": 42800
+            }
+          }
+        }
+      ],
+      "parte_corpo": {
+        "rotulos_distintos": 42,
+        "largura_maxima_apos_aparar": 20
+      },
+      "tipos_de_acidente": {
+        "tipico": 38608,
+        "trajeto": 13119,
+        "doenca": 1104
+      },
+      "geografia": {
+        "ambas_ufs_no_dominio": 34221,
+        "ufs_iguais": 0,
+        "municipio_com_prefixo_ibge": 50346,
+        "prefixo_e_uf_empregador_validos": 50346,
+        "prefixo_igual_uf_empregador": 50346,
+        "prefixo_e_uf_acidente_validos": 34219,
+        "prefixo_igual_uf_acidente": 0
+      },
+      "pares_uf_frequentes": [
+        {
+          "uf_empregador": "sao paulo",
+          "uf_acidente": "maranhao",
+          "linhas": 17848
+        },
+        {
+          "uf_empregador": "minas gerais",
+          "uf_acidente": "rondonia",
+          "linhas": 4956
+        },
+        {
+          "uf_empregador": "parana",
+          "uf_acidente": "roraima",
+          "linhas": 4160
+        },
+        {
+          "uf_empregador": "rio de janeiro",
+          "uf_acidente": "tocantins",
+          "linhas": 3432
+        },
+        {
+          "uf_empregador": "pernambuco",
+          "uf_acidente": "para",
+          "linhas": 1025
+        }
+      ]
+    },
+    {
+      "resource_id": "31f38113-8528-4b63-b17e-22dc57c44810",
+      "url": "https://armazenamento-dadosabertos.s3.sa-east-1.amazonaws.com/PDA_2025_2027/Grupos_de_dados/Comunica%C3%A7%C3%B5es+de+Acidente+de+Trabalho+%E2%80%93+CAT/D.SDA.PDA.005.CAT.202510.ZIP",
+      "http_last_modified_coleta": "Sat, 29 Nov 2025 22:06:18 GMT",
+      "modo_coleta": "download_seletivo",
+      "layout_observado": "CSV-27-2025-2026",
+      "cobertura_emissao": "aparentemente_consistente",
+      "arquivo": "2025-10.zip",
+      "bytes_fonte": 22032045,
+      "sha256": "275587cb944d32f9b9568d146e8a4f89c0c25b8dc513a047d5456eca56353c8f",
+      "formato": "CSV",
+      "membro": "D.SDA.PDA.005.CAT.202510.csv",
+      "bytes_csv": 37512478,
+      "codificacao": "Windows-1252",
+      "delimitador": ";",
+      "cabecalhos": [
+        "Agente  Causador  Acidente",
+        "Data Acidente",
+        "CBO",
+        "CBO",
+        "CID-10",
+        "CID-10",
+        "CNAE2.0 Empregador",
+        "CNAE2.0 Empregador",
+        "Emitente CAT",
+        "Espécie do benefício",
+        "Filiação Segurado",
+        "Indica Óbito Acidente",
+        "Munic Empr",
+        "Natureza da Lesão",
+        "Origem de Cadastramento CAT",
+        "Parte Corpo Atingida",
+        "Sexo",
+        "Tipo do Acidente",
+        "UF  Munic.  Acidente",
+        "UF Munic. Empregador",
+        "Data  Afastamento",
+        "Data Despacho Benefício",
+        "Data Acidente",
+        "Data Nascimento",
+        "Data Emissão CAT",
+        "Tipo de Empregador",
+        "CNPJ/CEI Empregador"
+      ],
+      "colunas": 27,
+      "linhas": 81904,
+      "linhas_malformadas": 0,
+      "excedentes_exatos": 20,
+      "campos": [
+        {
+          "posicao": 1,
+          "cabecalho": "Agente  Causador  Acidente",
+          "vazios": 0,
+          "marcadores": 561
+        },
+        {
+          "posicao": 2,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 81904,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2025-01-01",
+            "maximo": "2025-11-01",
+            "valores_distintos": 301,
+            "por_mes": {
+              "2025-01": 171,
+              "2025-02": 152,
+              "2025-03": 174,
+              "2025-04": 217,
+              "2025-05": 317,
+              "2025-06": 363,
+              "2025-07": 662,
+              "2025-08": 1318,
+              "2025-09": 13209,
+              "2025-10": 65311,
+              "2025-11": 10
+            }
+          }
+        },
+        {
+          "posicao": 3,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 4,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 10541
+        },
+        {
+          "posicao": 5,
+          "cabecalho": "CID-10",
+          "vazios": 3,
+          "marcadores": 0
+        },
+        {
+          "posicao": 6,
+          "cabecalho": "CID-10",
+          "vazios": 0,
+          "marcadores": 186
+        },
+        {
+          "posicao": 7,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 2887
+        },
+        {
+          "posicao": 8,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 2939
+        },
+        {
+          "posicao": 12,
+          "cabecalho": "Indica Óbito Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 13,
+          "cabecalho": "Munic Empr",
+          "vazios": 0,
+          "marcadores": 21
+        },
+        {
+          "posicao": 14,
+          "cabecalho": "Natureza da Lesão",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 16,
+          "cabecalho": "Parte Corpo Atingida",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 17,
+          "cabecalho": "Sexo",
+          "vazios": 0,
+          "marcadores": 17
+        },
+        {
+          "posicao": 18,
+          "cabecalho": "Tipo do Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 19,
+          "cabecalho": "UF  Munic.  Acidente",
+          "vazios": 0,
+          "marcadores": 26365
+        },
+        {
+          "posicao": 20,
+          "cabecalho": "UF Munic. Empregador",
+          "vazios": 0,
+          "marcadores": 2962
+        },
+        {
+          "posicao": 21,
+          "cabecalho": "Data  Afastamento",
+          "vazios": 0,
+          "marcadores": 557
+        },
+        {
+          "posicao": 22,
+          "cabecalho": "Data Despacho Benefício",
+          "vazios": 0,
+          "marcadores": 81904
+        },
+        {
+          "posicao": 23,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 81904,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2025-01-01",
+            "maximo": "2025-11-01",
+            "valores_distintos": 301,
+            "por_mes": {
+              "2025-01": 171,
+              "2025-02": 152,
+              "2025-03": 174,
+              "2025-04": 217,
+              "2025-05": 317,
+              "2025-06": 363,
+              "2025-07": 662,
+              "2025-08": 1318,
+              "2025-09": 13209,
+              "2025-10": 65311,
+              "2025-11": 10
+            }
+          }
+        },
+        {
+          "posicao": 24,
+          "cabecalho": "Data Nascimento",
+          "vazios": 0,
+          "marcadores": 16
+        },
+        {
+          "posicao": 25,
+          "cabecalho": "Data Emissão CAT",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 81904,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2025-10-01",
+            "maximo": "2025-11-01",
+            "valores_distintos": 32,
+            "por_mes": {
+              "2025-10": 81699,
+              "2025-11": 205
+            },
+            "por_dia": {
+              "2025-10-01": 3364,
+              "2025-10-02": 3371,
+              "2025-10-03": 3459,
+              "2025-10-04": 293,
+              "2025-10-05": 82,
+              "2025-10-06": 3438,
+              "2025-10-07": 3493,
+              "2025-10-08": 3573,
+              "2025-10-09": 3504,
+              "2025-10-10": 3526,
+              "2025-10-11": 232,
+              "2025-10-12": 51,
+              "2025-10-13": 3548,
+              "2025-10-14": 3567,
+              "2025-10-15": 3475,
+              "2025-10-16": 3412,
+              "2025-10-17": 3584,
+              "2025-10-18": 211,
+              "2025-10-19": 70,
+              "2025-10-20": 3481,
+              "2025-10-21": 3654,
+              "2025-10-22": 3385,
+              "2025-10-23": 3629,
+              "2025-10-24": 3589,
+              "2025-10-25": 188,
+              "2025-10-26": 79,
+              "2025-10-27": 3499,
+              "2025-10-28": 3675,
+              "2025-10-29": 3633,
+              "2025-10-30": 3036,
+              "2025-10-31": 3598,
+              "2025-11-01": 205
+            }
+          }
+        }
+      ],
+      "parte_corpo": {
+        "rotulos_distintos": 42,
+        "largura_maxima_apos_aparar": 20
+      },
+      "tipos_de_acidente": {
+        "tipico": 58951,
+        "trajeto": 20617,
+        "doenca": 2336
+      },
+      "geografia": {
+        "ambas_ufs_no_dominio": 53761,
+        "ufs_iguais": 4,
+        "municipio_com_prefixo_ibge": 78921,
+        "prefixo_e_uf_empregador_validos": 78921,
+        "prefixo_igual_uf_empregador": 78921,
+        "prefixo_e_uf_acidente_validos": 53759,
+        "prefixo_igual_uf_acidente": 4
+      },
+      "pares_uf_frequentes": [
+        {
+          "uf_empregador": "sao paulo",
+          "uf_acidente": "maranhao",
+          "linhas": 27583
+        },
+        {
+          "uf_empregador": "minas gerais",
+          "uf_acidente": "rondonia",
+          "linhas": 7411
+        },
+        {
+          "uf_empregador": "parana",
+          "uf_acidente": "roraima",
+          "linhas": 6062
+        },
+        {
+          "uf_empregador": "rio de janeiro",
+          "uf_acidente": "tocantins",
+          "linhas": 5366
+        },
+        {
+          "uf_empregador": "pernambuco",
+          "uf_acidente": "para",
+          "linhas": 1685
+        }
+      ]
+    },
+    {
+      "resource_id": "90cb9da0-b39c-4740-87b8-ce911afc99c0",
+      "url": "https://armazenamento-dadosabertos.s3.sa-east-1.amazonaws.com/PDA_2025_2027/Grupos_de_dados/Comunica%C3%A7%C3%B5es+de+Acidente+de+Trabalho+%E2%80%93+CAT/D.SDA.PDA.005.CAT.202511.ZIP",
+      "http_last_modified_coleta": "Fri, 26 Dec 2025 22:46:51 GMT",
+      "modo_coleta": "download_seletivo",
+      "layout_observado": "CSV-27-2025-2026",
+      "cobertura_emissao": "aparentemente_parcial",
+      "arquivo": "2025-11.zip",
+      "bytes_fonte": 56191,
+      "sha256": "d1a67999e59fb123e604b67cdf0639138f2b01ed59380d597150f7c0175fb64e",
+      "formato": "CSV",
+      "membro": "D.SDA.PDA.005.CAT.202511.csv",
+      "bytes_csv": 94336,
+      "codificacao": "Windows-1252",
+      "delimitador": ";",
+      "cabecalhos": [
+        "Agente  Causador  Acidente",
+        "Data Acidente",
+        "CBO",
+        "CBO",
+        "CID-10",
+        "CID-10",
+        "CNAE2.0 Empregador",
+        "CNAE2.0 Empregador",
+        "Emitente CAT",
+        "Espécie do benefício",
+        "Filiação Segurado",
+        "Indica Óbito Acidente",
+        "Munic Empr",
+        "Natureza da Lesão",
+        "Origem de Cadastramento CAT",
+        "Parte Corpo Atingida",
+        "Sexo",
+        "Tipo do Acidente",
+        "UF  Munic.  Acidente",
+        "UF Munic. Empregador",
+        "Data  Afastamento",
+        "Data Despacho Benefício",
+        "Data Acidente",
+        "Data Nascimento",
+        "Data Emissão CAT",
+        "Tipo de Empregador",
+        "CNPJ/CEI Empregador"
+      ],
+      "colunas": 27,
+      "linhas": 205,
+      "linhas_malformadas": 0,
+      "excedentes_exatos": 0,
+      "campos": [
+        {
+          "posicao": 1,
+          "cabecalho": "Agente  Causador  Acidente",
+          "vazios": 0,
+          "marcadores": 1
+        },
+        {
+          "posicao": 2,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 205,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2025-03-19",
+            "maximo": "2025-11-01",
+            "valores_distintos": 36,
+            "por_mes": {
+              "2025-03": 1,
+              "2025-05": 2,
+              "2025-06": 5,
+              "2025-08": 2,
+              "2025-09": 5,
+              "2025-10": 180,
+              "2025-11": 10
+            }
+          }
+        },
+        {
+          "posicao": 3,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 4,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 30
+        },
+        {
+          "posicao": 5,
+          "cabecalho": "CID-10",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 6,
+          "cabecalho": "CID-10",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 7,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 9
+        },
+        {
+          "posicao": 8,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 9
+        },
+        {
+          "posicao": 12,
+          "cabecalho": "Indica Óbito Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 13,
+          "cabecalho": "Munic Empr",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 14,
+          "cabecalho": "Natureza da Lesão",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 16,
+          "cabecalho": "Parte Corpo Atingida",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 17,
+          "cabecalho": "Sexo",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 18,
+          "cabecalho": "Tipo do Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 19,
+          "cabecalho": "UF  Munic.  Acidente",
+          "vazios": 0,
+          "marcadores": 52
+        },
+        {
+          "posicao": 20,
+          "cabecalho": "UF Munic. Empregador",
+          "vazios": 0,
+          "marcadores": 9
+        },
+        {
+          "posicao": 21,
+          "cabecalho": "Data  Afastamento",
+          "vazios": 0,
+          "marcadores": 4
+        },
+        {
+          "posicao": 22,
+          "cabecalho": "Data Despacho Benefício",
+          "vazios": 0,
+          "marcadores": 205
+        },
+        {
+          "posicao": 23,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 205,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2025-03-19",
+            "maximo": "2025-11-01",
+            "valores_distintos": 36,
+            "por_mes": {
+              "2025-03": 1,
+              "2025-05": 2,
+              "2025-06": 5,
+              "2025-08": 2,
+              "2025-09": 5,
+              "2025-10": 180,
+              "2025-11": 10
+            }
+          }
+        },
+        {
+          "posicao": 24,
+          "cabecalho": "Data Nascimento",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 25,
+          "cabecalho": "Data Emissão CAT",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 205,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2025-11-01",
+            "maximo": "2025-11-01",
+            "valores_distintos": 1,
+            "por_mes": {
+              "2025-11": 205
+            },
+            "por_dia": {
+              "2025-11-01": 205
+            }
+          }
+        }
+      ],
+      "parte_corpo": {
+        "rotulos_distintos": 29,
+        "largura_maxima_apos_aparar": 20
+      },
+      "tipos_de_acidente": {
+        "tipico": 138,
+        "trajeto": 58,
+        "doenca": 9
+      },
+      "geografia": {
+        "municipio_com_prefixo_ibge": 196,
+        "prefixo_e_uf_empregador_validos": 196,
+        "prefixo_igual_uf_empregador": 196,
+        "ambas_ufs_no_dominio": 144,
+        "ufs_iguais": 0,
+        "prefixo_e_uf_acidente_validos": 144,
+        "prefixo_igual_uf_acidente": 0
+      },
+      "pares_uf_frequentes": [
+        {
+          "uf_empregador": "sao paulo",
+          "uf_acidente": "maranhao",
+          "linhas": 58
+        },
+        {
+          "uf_empregador": "parana",
+          "uf_acidente": "roraima",
+          "linhas": 19
+        },
+        {
+          "uf_empregador": "minas gerais",
+          "uf_acidente": "rondonia",
+          "linhas": 16
+        },
+        {
+          "uf_empregador": "rio de janeiro",
+          "uf_acidente": "tocantins",
+          "linhas": 15
+        },
+        {
+          "uf_empregador": "para",
+          "uf_acidente": "acre",
+          "linhas": 10
+        }
+      ]
+    },
+    {
+      "resource_id": "d57dfbe5-207f-4d0f-8d9c-977f42957cd0",
+      "url": "https://armazenamento-dadosabertos.s3.sa-east-1.amazonaws.com/PDA_2025_2027/Grupos_de_dados/Comunica%C3%A7%C3%B5es+de+Acidente+de+Trabalho+%E2%80%93+CAT/D.SDA.PDA.005.CAT.202512.ZIP",
+      "http_last_modified_coleta": "Wed, 28 Jan 2026 17:42:37 GMT",
+      "modo_coleta": "reuso_fase_1",
+      "layout_observado": "CSV-27-2025-2026",
+      "cobertura_emissao": "aparentemente_parcial",
+      "arquivo": "2025-12.zip",
+      "bytes_fonte": 36902,
+      "sha256": "00bc4b649e3a4fe859d325ef21a2457b092a1dab3dba9c8b70e69ce24a7cf12d",
+      "formato": "CSV",
+      "membro": "D.SDA.PDA.005.CAT.202512.csv",
+      "bytes_csv": 58154,
+      "codificacao": "Windows-1252",
+      "delimitador": ";",
+      "cabecalhos": [
+        "Agente  Causador  Acidente",
+        "Data Acidente",
+        "CBO",
+        "CBO",
+        "CID-10",
+        "CID-10",
+        "CNAE2.0 Empregador",
+        "CNAE2.0 Empregador",
+        "Emitente CAT",
+        "Espécie do benefício",
+        "Filiação Segurado",
+        "Indica Óbito Acidente",
+        "Munic Empr",
+        "Natureza da Lesão",
+        "Origem de Cadastramento CAT",
+        "Parte Corpo Atingida",
+        "Sexo",
+        "Tipo do Acidente",
+        "UF  Munic.  Acidente",
+        "UF Munic. Empregador",
+        "Data  Afastamento",
+        "Data Despacho Benefício",
+        "Data Acidente",
+        "Data Nascimento",
+        "Data Emissão CAT",
+        "Tipo de Empregador",
+        "CNPJ/CEI Empregador"
+      ],
+      "colunas": 27,
+      "linhas": 126,
+      "linhas_malformadas": 0,
+      "excedentes_exatos": 0,
+      "campos": [
+        {
+          "posicao": 1,
+          "cabecalho": "Agente  Causador  Acidente",
+          "vazios": 0,
+          "marcadores": 13
+        },
+        {
+          "posicao": 2,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 126,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2025-01-02",
+            "maximo": "2025-12-01",
+            "valores_distintos": 63,
+            "por_mes": {
+              "2025-01": 2,
+              "2025-02": 2,
+              "2025-05": 3,
+              "2025-06": 2,
+              "2025-07": 2,
+              "2025-08": 6,
+              "2025-09": 10,
+              "2025-10": 18,
+              "2025-11": 69,
+              "2025-12": 12
+            }
+          }
+        },
+        {
+          "posicao": 3,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 4,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 12
+        },
+        {
+          "posicao": 5,
+          "cabecalho": "CID-10",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 6,
+          "cabecalho": "CID-10",
+          "vazios": 0,
+          "marcadores": 1
+        },
+        {
+          "posicao": 7,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 2
+        },
+        {
+          "posicao": 8,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 2
+        },
+        {
+          "posicao": 12,
+          "cabecalho": "Indica Óbito Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 13,
+          "cabecalho": "Munic Empr",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 14,
+          "cabecalho": "Natureza da Lesão",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 16,
+          "cabecalho": "Parte Corpo Atingida",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 17,
+          "cabecalho": "Sexo",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 18,
+          "cabecalho": "Tipo do Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 19,
+          "cabecalho": "UF  Munic.  Acidente",
+          "vazios": 0,
+          "marcadores": 23
+        },
+        {
+          "posicao": 20,
+          "cabecalho": "UF Munic. Empregador",
+          "vazios": 0,
+          "marcadores": 2
+        },
+        {
+          "posicao": 21,
+          "cabecalho": "Data  Afastamento",
+          "vazios": 0,
+          "marcadores": 29
+        },
+        {
+          "posicao": 22,
+          "cabecalho": "Data Despacho Benefício",
+          "vazios": 0,
+          "marcadores": 126
+        },
+        {
+          "posicao": 23,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 126,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2025-01-02",
+            "maximo": "2025-12-01",
+            "valores_distintos": 63,
+            "por_mes": {
+              "2025-01": 2,
+              "2025-02": 2,
+              "2025-05": 3,
+              "2025-06": 2,
+              "2025-07": 2,
+              "2025-08": 6,
+              "2025-09": 10,
+              "2025-10": 18,
+              "2025-11": 69,
+              "2025-12": 12
+            }
+          }
+        },
+        {
+          "posicao": 24,
+          "cabecalho": "Data Nascimento",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 25,
+          "cabecalho": "Data Emissão CAT",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 126,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2025-12-01",
+            "maximo": "2025-12-01",
+            "valores_distintos": 1,
+            "por_mes": {
+              "2025-12": 126
+            },
+            "por_dia": {
+              "2025-12-01": 126
+            }
+          }
+        }
+      ],
+      "parte_corpo": {
+        "rotulos_distintos": 27,
+        "largura_maxima_apos_aparar": 20
+      },
+      "tipos_de_acidente": {
+        "doenca": 59,
+        "trajeto": 27,
+        "tipico": 40
+      },
+      "geografia": {
+        "ambas_ufs_no_dominio": 102,
+        "ufs_iguais": 0,
+        "municipio_com_prefixo_ibge": 124,
+        "prefixo_e_uf_empregador_validos": 124,
+        "prefixo_igual_uf_empregador": 124,
+        "prefixo_e_uf_acidente_validos": 102,
+        "prefixo_igual_uf_acidente": 0
+      },
+      "pares_uf_frequentes": [
+        {
+          "uf_empregador": "sao paulo",
+          "uf_acidente": "maranhao",
+          "linhas": 40
+        },
+        {
+          "uf_empregador": "rio de janeiro",
+          "uf_acidente": "tocantins",
+          "linhas": 20
+        },
+        {
+          "uf_empregador": "minas gerais",
+          "uf_acidente": "rondonia",
+          "linhas": 17
+        }
+      ],
+      "reconsulta": {
+        "sha256": "00bc4b649e3a4fe859d325ef21a2457b092a1dab3dba9c8b70e69ce24a7cf12d",
+        "http_last_modified": "Wed, 28 Jan 2026 17:42:37 GMT",
+        "bytes": 36902
+      }
+    },
+    {
+      "resource_id": "54313c6d-80bf-4946-a546-60843d611832",
+      "url": "https://armazenamento-dadosabertos.s3.sa-east-1.amazonaws.com/PDA_2025_2027/Grupos_de_dados/Comunica%C3%A7%C3%B5es+de+Acidente+de+Trabalho+%E2%80%93+CAT/D.SDA.PDA.005.CAT.202601.ZIP",
+      "http_last_modified_coleta": "Tue, 10 Mar 2026 17:09:35 GMT",
+      "modo_coleta": "download_seletivo",
+      "layout_observado": "CSV-27-2025-2026",
+      "cobertura_emissao": "aparentemente_consistente",
+      "arquivo": "2026-01.zip",
+      "bytes_fonte": 14203548,
+      "sha256": "fff41a794203d080c748d865ee4967494625b13c74fcf0c1cd712e73ddeb2ed2",
+      "formato": "CSV",
+      "membro": "D.SDA.PDA.005.CAT.202601.csv",
+      "bytes_csv": 24546956,
+      "codificacao": "Windows-1252",
+      "delimitador": ";",
+      "cabecalhos": [
+        "Agente  Causador  Acidente",
+        "Data Acidente",
+        "CBO",
+        "CBO",
+        "CID-10",
+        "CID-10",
+        "CNAE2.0 Empregador",
+        "CNAE2.0 Empregador",
+        "Emitente CAT",
+        "Espécie do benefício",
+        "Filiação Segurado",
+        "Indica Óbito Acidente",
+        "Munic Empr",
+        "Natureza da Lesão",
+        "Origem de Cadastramento CAT",
+        "Parte Corpo Atingida",
+        "Sexo",
+        "Tipo do Acidente",
+        "UF  Munic.  Acidente",
+        "UF Munic. Empregador",
+        "Data  Afastamento",
+        "Data Despacho Benefício",
+        "Data Acidente",
+        "Data Nascimento",
+        "Data Emissão CAT",
+        "Tipo de Empregador",
+        "CNPJ/CEI Empregador"
+      ],
+      "colunas": 27,
+      "linhas": 53595,
+      "linhas_malformadas": 0,
+      "excedentes_exatos": 8,
+      "campos": [
+        {
+          "posicao": 1,
+          "cabecalho": "Agente  Causador  Acidente",
+          "vazios": 0,
+          "marcadores": 166
+        },
+        {
+          "posicao": 2,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 53595,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2026-01-01",
+            "maximo": "2026-01-31",
+            "valores_distintos": 31,
+            "por_mes": {
+              "2026-01": 53595
+            }
+          }
+        },
+        {
+          "posicao": 3,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 4,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 6965
+        },
+        {
+          "posicao": 5,
+          "cabecalho": "CID-10",
+          "vazios": 3,
+          "marcadores": 0
+        },
+        {
+          "posicao": 6,
+          "cabecalho": "CID-10",
+          "vazios": 0,
+          "marcadores": 188
+        },
+        {
+          "posicao": 7,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 1863
+        },
+        {
+          "posicao": 8,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 1889
+        },
+        {
+          "posicao": 12,
+          "cabecalho": "Indica Óbito Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 13,
+          "cabecalho": "Munic Empr",
+          "vazios": 0,
+          "marcadores": 32
+        },
+        {
+          "posicao": 14,
+          "cabecalho": "Natureza da Lesão",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 16,
+          "cabecalho": "Parte Corpo Atingida",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 17,
+          "cabecalho": "Sexo",
+          "vazios": 0,
+          "marcadores": 9
+        },
+        {
+          "posicao": 18,
+          "cabecalho": "Tipo do Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 19,
+          "cabecalho": "UF  Munic.  Acidente",
+          "vazios": 0,
+          "marcadores": 17223
+        },
+        {
+          "posicao": 20,
+          "cabecalho": "UF Munic. Empregador",
+          "vazios": 0,
+          "marcadores": 1909
+        },
+        {
+          "posicao": 21,
+          "cabecalho": "Data  Afastamento",
+          "vazios": 0,
+          "marcadores": 248
+        },
+        {
+          "posicao": 22,
+          "cabecalho": "Data Despacho Benefício",
+          "vazios": 0,
+          "marcadores": 53595
+        },
+        {
+          "posicao": 23,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 53595,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2026-01-01",
+            "maximo": "2026-01-31",
+            "valores_distintos": 31,
+            "por_mes": {
+              "2026-01": 53595
+            }
+          }
+        },
+        {
+          "posicao": 24,
+          "cabecalho": "Data Nascimento",
+          "vazios": 0,
+          "marcadores": 9
+        },
+        {
+          "posicao": 25,
+          "cabecalho": "Data Emissão CAT",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 53595,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2026-01-01",
+            "maximo": "2026-02-01",
+            "valores_distintos": 32,
+            "por_mes": {
+              "2026-01": 53578,
+              "2026-02": 17
+            },
+            "por_dia": {
+              "2026-01-01": 2,
+              "2026-01-02": 180,
+              "2026-01-03": 49,
+              "2026-01-04": 17,
+              "2026-01-05": 997,
+              "2026-01-06": 1443,
+              "2026-01-07": 1635,
+              "2026-01-08": 1874,
+              "2026-01-09": 2325,
+              "2026-01-10": 132,
+              "2026-01-11": 42,
+              "2026-01-12": 2477,
+              "2026-01-13": 2617,
+              "2026-01-14": 2567,
+              "2026-01-15": 2405,
+              "2026-01-16": 2978,
+              "2026-01-17": 186,
+              "2026-01-18": 43,
+              "2026-01-19": 2964,
+              "2026-01-20": 2909,
+              "2026-01-21": 2914,
+              "2026-01-22": 3035,
+              "2026-01-23": 3146,
+              "2026-01-24": 233,
+              "2026-01-25": 88,
+              "2026-01-26": 3174,
+              "2026-01-27": 3138,
+              "2026-01-28": 3132,
+              "2026-01-29": 3248,
+              "2026-01-30": 3383,
+              "2026-01-31": 245,
+              "2026-02-01": 17
+            }
+          }
+        }
+      ],
+      "parte_corpo": {
+        "rotulos_distintos": 42,
+        "largura_maxima_apos_aparar": 20
+      },
+      "tipos_de_acidente": {
+        "tipico": 40071,
+        "trajeto": 12805,
+        "doenca": 719
+      },
+      "geografia": {
+        "ambas_ufs_no_dominio": 35228,
+        "ufs_iguais": 1,
+        "municipio_com_prefixo_ibge": 51654,
+        "prefixo_e_uf_empregador_validos": 51654,
+        "prefixo_igual_uf_empregador": 51654,
+        "prefixo_e_uf_acidente_validos": 35227,
+        "prefixo_igual_uf_acidente": 1
+      },
+      "pares_uf_frequentes": [
+        {
+          "uf_empregador": "sao paulo",
+          "uf_acidente": "maranhao",
+          "linhas": 17975
+        },
+        {
+          "uf_empregador": "minas gerais",
+          "uf_acidente": "rondonia",
+          "linhas": 4852
+        },
+        {
+          "uf_empregador": "parana",
+          "uf_acidente": "roraima",
+          "linhas": 4113
+        },
+        {
+          "uf_empregador": "rio de janeiro",
+          "uf_acidente": "tocantins",
+          "linhas": 3620
+        },
+        {
+          "uf_empregador": "pernambuco",
+          "uf_acidente": "para",
+          "linhas": 1040
+        }
+      ]
+    },
+    {
+      "resource_id": "a180debf-6457-4f2d-83ef-4f26d55a4691",
+      "url": "https://armazenamento-dadosabertos.s3.sa-east-1.amazonaws.com/PDA_2025_2027/Grupos_de_dados/Comunica%C3%A7%C3%B5es+de+Acidente+de+Trabalho+%E2%80%93+CAT/D.SDA.PDA.005.CAT.202608.ZIP",
+      "http_last_modified_coleta": "Thu, 01 Oct 2026 12:47:25 GMT",
+      "modo_coleta": "reuso_fase_1",
+      "layout_observado": "CSV-27-2025-2026",
+      "cobertura_emissao": "aparentemente_consistente",
+      "arquivo": "2026-08.zip",
+      "bytes_fonte": 16123022,
+      "sha256": "f514263e65f319c49cb49687308d2387d55aa7c8862b6d7b85b56a36b3d3d5f0",
+      "formato": "CSV",
+      "membro": "D.SDA.PDA.005.CAT.202608.csv",
+      "bytes_csv": 30953460,
+      "codificacao": "Windows-1252",
+      "delimitador": ";",
+      "cabecalhos": [
+        "Agente  Causador  Acidente",
+        "Data Acidente",
+        "CBO",
+        "CBO",
+        "CID-10",
+        "CID-10",
+        "CNAE2.0 Empregador",
+        "CNAE2.0 Empregador",
+        "Emitente CAT",
+        "Espécie do benefício",
+        "Filiação Segurado",
+        "Indica Óbito Acidente",
+        "Munic Empr",
+        "Natureza da Lesão",
+        "Origem de Cadastramento CAT",
+        "Parte Corpo Atingida",
+        "Sexo",
+        "Tipo do Acidente",
+        "UF  Munic.  Acidente",
+        "UF Munic. Empregador",
+        "Data  Afastamento",
+        "Data Despacho Benefício",
+        "Data Acidente",
+        "Data Nascimento",
+        "Data Emissão CAT",
+        "Tipo de Empregador",
+        "CNPJ/CEI Empregador"
+      ],
+      "colunas": 27,
+      "linhas": 67583,
+      "linhas_malformadas": 0,
+      "excedentes_exatos": 22,
+      "campos": [
+        {
+          "posicao": 1,
+          "cabecalho": "Agente  Causador  Acidente",
+          "vazios": 0,
+          "marcadores": 586
+        },
+        {
+          "posicao": 2,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 67583,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2026-01-01",
+            "maximo": "2026-09-01",
+            "valores_distintos": 242,
+            "por_mes": {
+              "2026-01": 185,
+              "2026-02": 234,
+              "2026-03": 326,
+              "2026-04": 392,
+              "2026-05": 604,
+              "2026-06": 1375,
+              "2026-07": 12584,
+              "2026-08": 51872,
+              "2026-09": 11
+            }
+          }
+        },
+        {
+          "posicao": 3,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 4,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 9119
+        },
+        {
+          "posicao": 5,
+          "cabecalho": "CID-10",
+          "vazios": 67583,
+          "marcadores": 0
+        },
+        {
+          "posicao": 6,
+          "cabecalho": "CID-10",
+          "vazios": 0,
+          "marcadores": 67583
+        },
+        {
+          "posicao": 7,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 2469
+        },
+        {
+          "posicao": 8,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 2507
+        },
+        {
+          "posicao": 12,
+          "cabecalho": "Indica Óbito Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 13,
+          "cabecalho": "Munic Empr",
+          "vazios": 0,
+          "marcadores": 23
+        },
+        {
+          "posicao": 14,
+          "cabecalho": "Natureza da Lesão",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 16,
+          "cabecalho": "Parte Corpo Atingida",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 17,
+          "cabecalho": "Sexo",
+          "vazios": 0,
+          "marcadores": 3788
+        },
+        {
+          "posicao": 18,
+          "cabecalho": "Tipo do Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 19,
+          "cabecalho": "UF  Munic.  Acidente",
+          "vazios": 0,
+          "marcadores": 21855
+        },
+        {
+          "posicao": 20,
+          "cabecalho": "UF Munic. Empregador",
+          "vazios": 0,
+          "marcadores": 2537
+        },
+        {
+          "posicao": 21,
+          "cabecalho": "Data  Afastamento",
+          "vazios": 0,
+          "marcadores": 626
+        },
+        {
+          "posicao": 22,
+          "cabecalho": "Data Despacho Benefício",
+          "vazios": 0,
+          "marcadores": 67583
+        },
+        {
+          "posicao": 23,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 67583,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2026-01-01",
+            "maximo": "2026-09-01",
+            "valores_distintos": 242,
+            "por_mes": {
+              "2026-01": 185,
+              "2026-02": 234,
+              "2026-03": 326,
+              "2026-04": 392,
+              "2026-05": 604,
+              "2026-06": 1375,
+              "2026-07": 12584,
+              "2026-08": 51872,
+              "2026-09": 11
+            }
+          }
+        },
+        {
+          "posicao": 24,
+          "cabecalho": "Data Nascimento",
+          "vazios": 0,
+          "marcadores": 3788
+        },
+        {
+          "posicao": 25,
+          "cabecalho": "Data Emissão CAT",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 67583,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2026-08-01",
+            "maximo": "2026-09-01",
+            "valores_distintos": 32,
+            "por_mes": {
+              "2026-08": 67383,
+              "2026-09": 200
+            },
+            "por_dia": {
+              "2026-08-01": 204,
+              "2026-08-02": 102,
+              "2026-08-03": 3650,
+              "2026-08-04": 3589,
+              "2026-08-05": 3516,
+              "2026-08-06": 3510,
+              "2026-08-07": 3757,
+              "2026-08-08": 224,
+              "2026-08-09": 72,
+              "2026-08-10": 3695,
+              "2026-08-11": 3857,
+              "2026-08-12": 3576,
+              "2026-08-13": 3787,
+              "2026-08-14": 3878,
+              "2026-08-15": 218,
+              "2026-08-16": 78,
+              "2026-08-17": 3784,
+              "2026-08-18": 3888,
+              "2026-08-19": 3679,
+              "2026-08-20": 3971,
+              "2026-08-21": 4062,
+              "2026-08-22": 229,
+              "2026-08-23": 87,
+              "2026-08-24": 4049,
+              "2026-08-25": 3979,
+              "2026-08-26": 1324,
+              "2026-08-27": 191,
+              "2026-08-28": 167,
+              "2026-08-29": 35,
+              "2026-08-30": 41,
+              "2026-08-31": 184,
+              "2026-09-01": 200
+            }
+          }
+        }
+      ],
+      "parte_corpo": {
+        "rotulos_distintos": 42,
+        "largura_maxima_apos_aparar": 20
+      },
+      "tipos_de_acidente": {
+        "tipico": 47477,
+        "trajeto": 17706,
+        "doenca": 2400
+      },
+      "geografia": {
+        "ambas_ufs_no_dominio": 44161,
+        "ufs_iguais": 3,
+        "municipio_com_prefixo_ibge": 65023,
+        "prefixo_e_uf_empregador_validos": 65023,
+        "prefixo_igual_uf_empregador": 65023,
+        "prefixo_e_uf_acidente_validos": 44158,
+        "prefixo_igual_uf_acidente": 3
+      },
+      "pares_uf_frequentes": [
+        {
+          "uf_empregador": "sao paulo",
+          "uf_acidente": "maranhao",
+          "linhas": 21847
+        },
+        {
+          "uf_empregador": "minas gerais",
+          "uf_acidente": "rondonia",
+          "linhas": 6173
+        },
+        {
+          "uf_empregador": "parana",
+          "uf_acidente": "roraima",
+          "linhas": 5438
+        },
+        {
+          "uf_empregador": "rio de janeiro",
+          "uf_acidente": "tocantins",
+          "linhas": 4597
+        },
+        {
+          "uf_empregador": "pernambuco",
+          "uf_acidente": "para",
+          "linhas": 1328
+        }
+      ]
+    },
+    {
+      "resource_id": "21f036a2-90e9-42de-bda5-3d43fdb97766",
+      "url": "https://armazenamento-dadosabertos.s3.sa-east-1.amazonaws.com/PDA_2025_2027/Grupos_de_dados/Comunica%C3%A7%C3%B5es+de+Acidente+de+Trabalho+%E2%80%93+CAT/D.SDA.PDA.005.CAT.202609.ZIP",
+      "http_last_modified_coleta": "Thu, 22 Oct 2026 20:37:33 GMT",
+      "modo_coleta": "download_seletivo",
+      "layout_observado": "CSV-27-2025-2026",
+      "cobertura_emissao": "aparentemente_consistente",
+      "arquivo": "2026-09.zip",
+      "bytes_fonte": 18159859,
+      "sha256": "1768ff164f6c83d91ec05c1fcd4a845ec70ae921c4eeb43a19d287cc905cb016",
+      "formato": "CSV",
+      "membro": "D.SDA.PDA.005.CAT.202609.csv",
+      "bytes_csv": 35549948,
+      "codificacao": "Windows-1252",
+      "delimitador": ";",
+      "cabecalhos": [
+        "Agente  Causador  Acidente",
+        "Data Acidente",
+        "CBO",
+        "CBO",
+        "CID-10",
+        "CID-10",
+        "CNAE2.0 Empregador",
+        "CNAE2.0 Empregador",
+        "Emitente CAT",
+        "Espécie do benefício",
+        "Filiação Segurado",
+        "Indica Óbito Acidente",
+        "Munic Empr",
+        "Natureza da Lesão",
+        "Origem de Cadastramento CAT",
+        "Parte Corpo Atingida",
+        "Sexo",
+        "Tipo do Acidente",
+        "UF  Munic.  Acidente",
+        "UF Munic. Empregador",
+        "Data  Afastamento",
+        "Data Despacho Benefício",
+        "Data Acidente",
+        "Data Nascimento",
+        "Data Emissão CAT",
+        "Tipo de Empregador",
+        "CNPJ/CEI Empregador"
+      ],
+      "colunas": 27,
+      "linhas": 77619,
+      "linhas_malformadas": 0,
+      "excedentes_exatos": 97,
+      "campos": [
+        {
+          "posicao": 1,
+          "cabecalho": "Agente  Causador  Acidente",
+          "vazios": 0,
+          "marcadores": 625
+        },
+        {
+          "posicao": 2,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 77619,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2026-01-01",
+            "maximo": "2026-10-01",
+            "valores_distintos": 274,
+            "por_mes": {
+              "2026-01": 220,
+              "2026-02": 239,
+              "2026-03": 338,
+              "2026-04": 346,
+              "2026-05": 430,
+              "2026-06": 739,
+              "2026-07": 1641,
+              "2026-08": 15137,
+              "2026-09": 58520,
+              "2026-10": 9
+            }
+          }
+        },
+        {
+          "posicao": 3,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 4,
+          "cabecalho": "CBO",
+          "vazios": 0,
+          "marcadores": 10516
+        },
+        {
+          "posicao": 5,
+          "cabecalho": "CID-10",
+          "vazios": 77619,
+          "marcadores": 0
+        },
+        {
+          "posicao": 6,
+          "cabecalho": "CID-10",
+          "vazios": 0,
+          "marcadores": 77619
+        },
+        {
+          "posicao": 7,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 2721
+        },
+        {
+          "posicao": 8,
+          "cabecalho": "CNAE2.0 Empregador",
+          "vazios": 0,
+          "marcadores": 2769
+        },
+        {
+          "posicao": 12,
+          "cabecalho": "Indica Óbito Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 13,
+          "cabecalho": "Munic Empr",
+          "vazios": 0,
+          "marcadores": 24
+        },
+        {
+          "posicao": 14,
+          "cabecalho": "Natureza da Lesão",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 16,
+          "cabecalho": "Parte Corpo Atingida",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 17,
+          "cabecalho": "Sexo",
+          "vazios": 0,
+          "marcadores": 34002
+        },
+        {
+          "posicao": 18,
+          "cabecalho": "Tipo do Acidente",
+          "vazios": 0,
+          "marcadores": 0
+        },
+        {
+          "posicao": 19,
+          "cabecalho": "UF  Munic.  Acidente",
+          "vazios": 0,
+          "marcadores": 25044
+        },
+        {
+          "posicao": 20,
+          "cabecalho": "UF Munic. Empregador",
+          "vazios": 0,
+          "marcadores": 2808
+        },
+        {
+          "posicao": 21,
+          "cabecalho": "Data  Afastamento",
+          "vazios": 0,
+          "marcadores": 681
+        },
+        {
+          "posicao": 22,
+          "cabecalho": "Data Despacho Benefício",
+          "vazios": 0,
+          "marcadores": 77619
+        },
+        {
+          "posicao": 23,
+          "cabecalho": "Data Acidente",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 77619,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2026-01-01",
+            "maximo": "2026-10-01",
+            "valores_distintos": 274,
+            "por_mes": {
+              "2026-01": 220,
+              "2026-02": 239,
+              "2026-03": 338,
+              "2026-04": 346,
+              "2026-05": 430,
+              "2026-06": 739,
+              "2026-07": 1641,
+              "2026-08": 15137,
+              "2026-09": 58520,
+              "2026-10": 9
+            }
+          }
+        },
+        {
+          "posicao": 24,
+          "cabecalho": "Data Nascimento",
+          "vazios": 0,
+          "marcadores": 34002
+        },
+        {
+          "posicao": 25,
+          "cabecalho": "Data Emissão CAT",
+          "vazios": 0,
+          "marcadores": 0,
+          "datas": {
+            "registros_dia": 77619,
+            "registros_mes": 0,
+            "invalidas": 0,
+            "minimo": "2026-09-01",
+            "maximo": "2026-10-01",
+            "valores_distintos": 31,
+            "por_mes": {
+              "2026-09": 77420,
+              "2026-10": 199
+            },
+            "por_dia": {
+              "2026-09-01": 4010,
+              "2026-09-02": 3726,
+              "2026-09-03": 3794,
+              "2026-09-04": 3955,
+              "2026-09-05": 224,
+              "2026-09-06": 68,
+              "2026-09-07": 137,
+              "2026-09-08": 3606,
+              "2026-09-09": 3953,
+              "2026-09-10": 4240,
+              "2026-09-11": 3794,
+              "2026-09-12": 233,
+              "2026-09-13": 79,
+              "2026-09-14": 3884,
+              "2026-09-15": 3992,
+              "2026-09-16": 3949,
+              "2026-09-17": 3815,
+              "2026-09-18": 3864,
+              "2026-09-19": 234,
+              "2026-09-20": 95,
+              "2026-09-21": 3944,
+              "2026-09-22": 4097,
+              "2026-09-23": 4008,
+              "2026-09-24": 3945,
+              "2026-09-25": 4017,
+              "2026-09-26": 269,
+              "2026-09-27": 89,
+              "2026-09-28": 4004,
+              "2026-09-29": 1165,
+              "2026-09-30": 230,
+              "2026-10-01": 199
+            }
+          }
+        }
+      ],
+      "parte_corpo": {
+        "rotulos_distintos": 42,
+        "largura_maxima_apos_aparar": 20
+      },
+      "tipos_de_acidente": {
+        "tipico": 54139,
+        "trajeto": 20897,
+        "doenca": 2583
+      },
+      "geografia": {
+        "municipio_com_prefixo_ibge": 74787,
+        "prefixo_e_uf_empregador_validos": 74787,
+        "prefixo_igual_uf_empregador": 74787,
+        "ambas_ufs_no_dominio": 50843,
+        "ufs_iguais": 4,
+        "prefixo_e_uf_acidente_validos": 50842,
+        "prefixo_igual_uf_acidente": 4
+      },
+      "pares_uf_frequentes": [
+        {
+          "uf_empregador": "sao paulo",
+          "uf_acidente": "maranhao",
+          "linhas": 25394
+        },
+        {
+          "uf_empregador": "minas gerais",
+          "uf_acidente": "rondonia",
+          "linhas": 7284
+        },
+        {
+          "uf_empregador": "parana",
+          "uf_acidente": "roraima",
+          "linhas": 6116
+        },
+        {
+          "uf_empregador": "rio de janeiro",
+          "uf_acidente": "tocantins",
+          "linhas": 5135
+        },
+        {
+          "uf_empregador": "pernambuco",
+          "uf_acidente": "para",
+          "linhas": 1519
+        }
+      ]
+    }
+  ]
+}

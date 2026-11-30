@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -14,7 +15,8 @@ from unittest import mock
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = PROJECT_ROOT / "scripts" / "exportar_documentos.py"
-DESTINATION = "Ultimos_Documentos"
+DESTINATION = "docs/Ultimos_Documentos"
+ARCHIVE = "docs/Ultimos_Documentos.zip"
 MANIFEST = "COMMIT.md"
 
 
@@ -26,9 +28,10 @@ class ExportarDocumentosTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / "repo com espaço"
         (self.root / "scripts").mkdir(parents=True)
+        (self.root / "docs").mkdir()
         shutil.copy2(SCRIPT, self.root / "scripts" / SCRIPT.name)
         (self.root / ".gitignore").write_text(
-            "/Ultimos_Documentos/\n", encoding="utf-8"
+            "/docs/Ultimos_Documentos/\n/docs/Ultimos_Documentos.zip\n", encoding="utf-8"
         )
         self.git("init", "-q")
         self.git("config", "user.name", "Testes")
@@ -70,7 +73,11 @@ class ExportarDocumentosTests(unittest.TestCase):
 
     @property
     def destination(self) -> Path:
-        return self.root / DESTINATION
+        return self.root / Path(DESTINATION)
+
+    @property
+    def archive(self) -> Path:
+        return self.root / Path(ARCHIVE)
 
     @property
     def manifest_path(self) -> Path:
@@ -127,6 +134,7 @@ class ExportarDocumentosTests(unittest.TestCase):
         )
         self.assertFalse((self.destination / "docs" / "antigo.md").exists())
         self.assertFalse((self.destination / "docs" / "removido.md").exists())
+        self.assert_archive_matches_folder()
 
     def test_nao_exporta_dados_pbip_ou_configuracao_de_scripts(self) -> None:
         self.put("data/amostra.csv", "id,valor\n1,antes\n")
@@ -147,11 +155,13 @@ class ExportarDocumentosTests(unittest.TestCase):
                 self.assertFalse((self.destination / path).exists())
 
     def test_commit_sem_documentos_nao_exporta_arquivos_de_dados(self) -> None:
+        (self.root / "docs").rmdir()
         self.put("data/valores.csv", "valor\n1\n")
         self.put("README.md", "visão geral\n")
         self.commit("base")
         self.put("data/valores.csv", "valor\n2\n")
         commit_hash = self.commit("somente dados")
+        self.assertFalse((self.root / "docs").exists())
 
         result = self.run_cli()
         self.assert_cli_ok(result)
@@ -162,6 +172,8 @@ class ExportarDocumentosTests(unittest.TestCase):
             commit_hash in manifest or commit_hash[:12] in manifest,
             "o manifesto deve identificar o commit processado pelo hash",
         )
+        with zipfile.ZipFile(self.archive) as zipped:
+            self.assertEqual(zipped.namelist(), [MANIFEST])
 
     def test_execucao_sem_alteracoes_e_idempotente_para_arquivos_e_manifesto(self) -> None:
         self.put("docs/guia.md", "guia atual\n")
@@ -172,6 +184,9 @@ class ExportarDocumentosTests(unittest.TestCase):
         second = self.run_cli()
         self.assert_cli_ok(second)
         self.assertEqual(self._output_snapshot(), first_tree)
+        first_archive = self.archive.read_bytes()
+        self.assert_cli_ok(self.run_cli())
+        self.assertEqual(self.archive.read_bytes(), first_archive)
 
     def test_caminho_unicode_com_espacos_e_copiado_e_listado(self) -> None:
         relative = "docs/Notas da revisão/ação e segurança.md"
@@ -188,6 +203,7 @@ class ExportarDocumentosTests(unittest.TestCase):
             content + "Atualizado.\n",
         )
         self.assertIn(relative, self.manifest_text())
+        self.assert_archive_matches_folder()
 
     def test_remove_export_antigo_que_nao_pertence_ao_conjunto_atual(self) -> None:
         self.put("docs/atual.md", "atual\n")
@@ -235,10 +251,10 @@ class ExportarDocumentosTests(unittest.TestCase):
     def test_preserva_alias_minusculo_rastreado_no_git(self) -> None:
         self.put("docs/arquivo.md", "documento\n")
         self.put(
-            "ultimos_documentos/COMMIT.md",
+            "docs/ultimos_documentos/COMMIT.md",
             "# Exportação documental por commit\n\nmanifesto anterior\n",
         )
-        sentinel = self.put("ultimos_documentos/protegido.txt", "não remover\n")
+        sentinel = self.put("docs/ultimos_documentos/protegido.txt", "não remover\n")
         self.commit("base com alias de destino rastreado")
 
         result = self.run_cli()
@@ -249,7 +265,7 @@ class ExportarDocumentosTests(unittest.TestCase):
             "não remover\n",
         )
         self.assertEqual(
-            (self.root / "ultimos_documentos" / MANIFEST).read_text(encoding="utf-8"),
+            (self.root / "docs" / "ultimos_documentos" / MANIFEST).read_text(encoding="utf-8"),
             "# Exportação documental por commit\n\nmanifesto anterior\n",
         )
 
@@ -281,10 +297,12 @@ class ExportarDocumentosTests(unittest.TestCase):
         module = self.load_exporter()
         current = module.current_revision(self.root)
         changed = ("0" * len(current[0]), current[1])
+        previous_archive = self.archive.read_bytes()
         with mock.patch.object(module, "current_revision", side_effect=[current, current, changed]):
             with self.assertRaisesRegex(RuntimeError, "HEAD ou a branch mudou"):
                 module.export(self.root)
         self.assertEqual(self._output_snapshot(), previous)
+        self.assertEqual(self.archive.read_bytes(), previous_archive)
         self.assertFalse(list(self.root.glob(".exportacao-docs-*")))
 
     def test_rejeita_colisao_de_caixa_em_diretorios_do_git(self) -> None:
@@ -295,6 +313,56 @@ class ExportarDocumentosTests(unittest.TestCase):
         ]
         with self.assertRaisesRegex(ValueError, "mesma grafia no Windows"):
             module.collect(changes)
+
+    def test_substitui_exportacao_anterior_e_zip_sem_acumular_arquivos(self) -> None:
+        self.put("docs/antigo.md", "versão anterior\n")
+        self.commit("anterior")
+        self.assert_cli_ok(self.run_cli())
+        self.put("docs/novo.md", "versão atual\n")
+        (self.root / "docs" / "antigo.md").unlink()
+        self.commit("atual")
+        self.assert_cli_ok(self.run_cli())
+        self.assertFalse((self.destination / "docs" / "antigo.md").exists())
+        self.assertFalse((self.destination / "docs" / "novo nome.md").exists())
+        self.assert_archive_matches_folder()
+
+    def test_falha_na_compactacao_preserva_pasta_e_zip_anteriores(self) -> None:
+        self.put("docs/arquivo.md", "versão anterior\n")
+        self.commit("anterior")
+        self.assert_cli_ok(self.run_cli())
+        before_folder = self._output_snapshot()
+        before_archive = self.archive.read_bytes()
+        self.put("docs/arquivo.md", "versão nova\n")
+        self.commit("novo")
+        module = self.load_exporter()
+        with mock.patch.object(module, "write_archive", side_effect=OSError("zip indisponível")):
+            with self.assertRaisesRegex(OSError, "zip indisponível"):
+                module.export(self.root)
+        self.assertEqual(self._output_snapshot(), before_folder)
+        self.assertEqual(self.archive.read_bytes(), before_archive)
+        self.assertFalse(list(self.root.glob(".exportacao-docs-*")))
+
+    def test_execucoes_concorrentes_publicam_pasta_e_zip_validos(self) -> None:
+        self.put("docs/arquivo.md", "documento concorrente\n")
+        self.commit("documentação")
+        results = []
+
+        def run() -> None:
+            results.append(self.run_cli())
+
+        threads = [__import__("threading").Thread(target=run) for _ in range(2)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        for result in results:
+            self.assert_cli_ok(result)
+        self.assert_archive_matches_folder()
+
+    def test_artefatos_de_exportacao_nunca_sao_documentos_de_entrada(self) -> None:
+        module = self.load_exporter()
+        self.assertFalse(module.is_document("docs/Ultimos_Documentos/docs/arquivo.md"))
+        self.assertFalse(module.is_document("docs/Ultimos_Documentos.zip"))
 
     def load_exporter(self):
         spec = importlib.util.spec_from_file_location(
@@ -314,6 +382,17 @@ class ExportarDocumentosTests(unittest.TestCase):
             for path in sorted(self.destination.rglob("*"))
             if path.is_file()
         }
+
+    def assert_archive_matches_folder(self) -> None:
+        self.assertTrue(self.archive.is_file(), "ZIP de exportação não foi criado")
+        expected = {
+            path.relative_to(self.destination).as_posix(): path.read_bytes()
+            for path in self.destination.rglob("*")
+            if path.is_file()
+        }
+        with zipfile.ZipFile(self.archive) as zipped:
+            self.assertEqual(set(zipped.namelist()), set(expected))
+            self.assertEqual({name: zipped.read(name) for name in zipped.namelist()}, expected)
 
 
 if __name__ == "__main__":
