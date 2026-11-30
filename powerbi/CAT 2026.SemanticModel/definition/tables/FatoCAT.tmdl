@@ -1,0 +1,87 @@
+table FatoCAT
+
+	measure 'Registros de CAT' = COUNTROWS(FatoCAT)
+		formatString: #,0
+
+	measure 'Total da publicação homologada' = CALCULATE([Registros de CAT], REMOVEFILTERS())
+		formatString: #,0
+
+	measure 'Registros elegíveis à silhueta' = CALCULATE([Registros de CAT], KEEPFILTERS(DimAnatomia[regiao_visualizavel] = TRUE()))
+		formatString: #,0
+
+	measure 'Registros não elegíveis à silhueta' = CALCULATE([Registros de CAT], KEEPFILTERS(DimAnatomia[regiao_visualizavel] = FALSE()))
+		formatString: #,0
+
+	column data_acidente
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: data_acidente
+
+	column data_emissao_cat
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: data_emissao_cat
+
+	column indicador_obito_acidente
+		dataType: string
+		summarizeBy: none
+		sourceColumn: indicador_obito_acidente
+
+	column arquivo_origem
+		dataType: string
+		summarizeBy: none
+		sourceColumn: arquivo_origem
+		isHidden
+
+	column chave_anatomica
+		dataType: string
+		summarizeBy: none
+		sourceColumn: chave_anatomica
+		isHidden
+
+	column tipo_acidente_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tipo_acidente_key
+		isHidden
+
+	column cnae_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cnae_key
+		isHidden
+
+	column cbo_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cbo_key
+		isHidden
+
+	column sexo_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sexo_key
+		isHidden
+
+	column faixa_etaria_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: faixa_etaria_key
+		isHidden
+
+	column natureza_lesao_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: natureza_lesao_key
+		isHidden
+
+	column agente_causador_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: agente_causador_key
+		isHidden
+
+	partition FatoCAT = m
+		mode: import
+		source =
+				#"FatoCATFonte"

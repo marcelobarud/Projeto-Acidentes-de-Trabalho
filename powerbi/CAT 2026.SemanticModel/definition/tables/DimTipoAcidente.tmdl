@@ -1,0 +1,21 @@
+table DimTipoAcidente
+
+	column Chave
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Chave
+
+	column Rotulo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Rotulo
+
+	column tipo_acidente_original
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tipo_acidente_original
+
+	partition DimTipoAcidente = m
+		mode: import
+		source =
+				#"DimTipoAcidenteFonte"

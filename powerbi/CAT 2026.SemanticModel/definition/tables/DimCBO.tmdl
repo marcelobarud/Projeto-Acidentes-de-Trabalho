@@ -1,0 +1,26 @@
+table DimCBO
+
+	column Chave
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Chave
+
+	column Rotulo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Rotulo
+
+	column SituacaoCodigo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SituacaoCodigo
+
+	column cbo_codigo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cbo_codigo
+
+	partition DimCBO = m
+		mode: import
+		source =
+				#"DimCBOFonte"

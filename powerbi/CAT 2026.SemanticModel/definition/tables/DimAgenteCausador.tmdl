@@ -1,0 +1,21 @@
+table DimAgenteCausador
+
+	column Chave
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Chave
+
+	column Rotulo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Rotulo
+
+	column agente_causador_original
+		dataType: string
+		summarizeBy: none
+		sourceColumn: agente_causador_original
+
+	partition DimAgenteCausador = m
+		mode: import
+		source =
+				#"DimAgenteCausadorFonte"

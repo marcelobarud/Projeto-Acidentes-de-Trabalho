@@ -1,0 +1,21 @@
+table DimSexo
+
+	column Chave
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Chave
+
+	column Rotulo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Rotulo
+
+	column sexo_original
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sexo_original
+
+	partition DimSexo = m
+		mode: import
+		source =
+				#"DimSexoFonte"

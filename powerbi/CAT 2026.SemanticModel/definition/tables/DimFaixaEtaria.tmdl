@@ -1,0 +1,21 @@
+table DimFaixaEtaria
+
+	column Chave
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Chave
+
+	column Rotulo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Rotulo
+
+	column faixa_etaria_na_ocorrencia
+		dataType: string
+		summarizeBy: none
+		sourceColumn: faixa_etaria_na_ocorrencia
+
+	partition DimFaixaEtaria = m
+		mode: import
+		source =
+				#"DimFaixaEtariaFonte"

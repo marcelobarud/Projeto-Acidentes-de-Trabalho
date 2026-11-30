@@ -1,0 +1,21 @@
+table DimNaturezaLesao
+
+	column Chave
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Chave
+
+	column Rotulo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Rotulo
+
+	column natureza_lesao_original
+		dataType: string
+		summarizeBy: none
+		sourceColumn: natureza_lesao_original
+
+	partition DimNaturezaLesao = m
+		mode: import
+		source =
+				#"DimNaturezaLesaoFonte"

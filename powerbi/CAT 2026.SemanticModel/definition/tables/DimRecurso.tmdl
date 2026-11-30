@@ -1,0 +1,31 @@
+table DimRecurso
+
+	column arquivo_origem
+		dataType: string
+		summarizeBy: none
+		sourceColumn: arquivo_origem
+
+	column recurso_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: recurso_id
+
+	column competencia_nominal
+		dataType: string
+		summarizeBy: none
+		sourceColumn: competencia_nominal
+
+	column sha256_arquivo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sha256_arquivo
+
+	column registros_manifesto
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: registros_manifesto
+
+	partition DimRecurso = m
+		mode: import
+		source =
+				#"DimRecursoFonte"

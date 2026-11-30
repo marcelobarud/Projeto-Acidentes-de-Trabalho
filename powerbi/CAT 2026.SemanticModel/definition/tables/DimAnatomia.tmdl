@@ -1,0 +1,49 @@
+table DimAnatomia
+
+	column Chave
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Chave
+		isHidden
+
+	column parte_corpo_original
+		dataType: string
+		summarizeBy: none
+		sourceColumn: parte_corpo_original
+
+	column grupo_anatomico
+		dataType: string
+		summarizeBy: none
+		sourceColumn: grupo_anatomico
+		sortByColumn: DimAnatomia.OrdemAnatomica
+
+	column subregiao_anatomica
+		dataType: string
+		summarizeBy: none
+		sourceColumn: subregiao_anatomica
+
+	column status_mapeamento_anatomico
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status_mapeamento_anatomico
+
+	column regiao_visualizavel
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: regiao_visualizavel
+
+	column CategoriaExclusao
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CategoriaExclusao
+
+	column OrdemAnatomica
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: OrdemAnatomica
+		isHidden
+
+	partition DimAnatomia = m
+		mode: import
+		source =
+				#"DimAnatomiaFonte"

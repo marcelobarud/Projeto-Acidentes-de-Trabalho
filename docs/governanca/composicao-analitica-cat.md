@@ -1,6 +1,6 @@
 # Composição analítica da CAT de 2026
 
-O escopo aprovado para a primeira versão do dashboard é **2026**, com insumos nominais de janeiro a setembro já homologados. A composição a seguir é uma proposta submetida à aprovação. A abrangência dos lotes e o ano de ocorrência são atributos independentes.
+O escopo aprovado para a primeira versão do dashboard é **2026**, com insumos nominais de janeiro a setembro já homologados. O usuário aprovou provisoriamente a composição B para a Fase 3.1, preservando os 845 excedentes residuais. A abrangência dos lotes e o ano de ocorrência são atributos independentes. [Fase 3.1](../relatorios/fases/fase-3-1.md)
 
 ## Camadas e unidade de contagem
 

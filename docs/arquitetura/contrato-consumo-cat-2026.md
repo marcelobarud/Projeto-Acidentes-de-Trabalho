@@ -1,6 +1,6 @@
 # Proposta de consumo da CAT 2026 no Power BI
 
-Proposta documental baseada na publicação local homologada. A implementação depende da aprovação da composição, dos filtros de cobertura e dos indicadores anatômicos. A primeira versão do dashboard será dedicada a ocorrências de 2026. [Composição e cobertura propostas](../governanca/composicao-analitica-cat.md)
+Contrato de consumo baseado na composição B, aprovada provisoriamente para a Fase 3.1. O recorte padrão é de ocorrências de janeiro a setembro de 2026. A cauda parcial de outubro está disponível separadamente e os dois denominadores anatômicos foram aprovados. [Composição e cobertura](../governanca/composicao-analitica-cat.md) · [Fase 3.1](../relatorios/fases/fase-3-1.md)
 
 ## Publicação e esquema de importação
 

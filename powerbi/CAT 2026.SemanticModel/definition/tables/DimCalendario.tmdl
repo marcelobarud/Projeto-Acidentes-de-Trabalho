@@ -1,0 +1,36 @@
+table DimCalendario
+
+	column Data
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Data
+
+	column Ano
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column Trimestre
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	column MesNumero
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: MesNumero
+
+	column Mes
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Mes
+
+	column AnoMes
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AnoMes
+
+	partition DimCalendario = m
+		mode: import
+		source =
+				#"DimCalendarioFonte"

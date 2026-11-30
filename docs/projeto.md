@@ -36,6 +36,8 @@ O usuário aprovou a homologação da Fase 2.3.1 e definiu 2026 como foco da pri
 
 ## Roadmap
 
+Na Fase 3.1, o usuário autorizou a adoção provisória do cenário B, o recorte principal de ocorrências jan–set/2026, outubro como cauda parcial e os dois denominadores anatômicos. A consulta ao INSS foi protocolada pelo usuário via Informa.BR e aguarda resposta. O desenvolvimento segue autorizado. A metodologia de sobreposição permanece documentada. No relatório, identificar fonte, cobertura e unidade em registros de CAT. [Fase 3.1](relatorios/fases/fase-3-1.md) · [Diretrizes visuais](../DESIGN.md)
+
 1. Aprovar a composição analítica, a política de cobertura e os denominadores. A decisão de limpeza é independente da escolha de composição. O usuário pode encaminhar a consulta metodológica ao INSS.
 2. Na Fase 3, criar a publicação analítica aprovada, implementar o contrato de consumo e validar o Power BI com recorte de 2026. Manter visível que janeiro a setembro são as competências homologadas. Acrescentar outros recursos de 2026 somente após validação e autorização.
 3. Tratar 2011–2025 como evolução futura. O inventário e os estudos históricos permanecem disponíveis e a arquitetura conserva os vínculos por layout, versão e competência. [Inventário da CAT](dados/inventario-cat.json) · [Estudo de cobertura histórica](pesquisas/cobertura-historica-cat.md)

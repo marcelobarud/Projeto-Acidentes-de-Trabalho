@@ -1,0 +1,21 @@
+table DimCNAE
+
+	column Chave
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Chave
+
+	column Rotulo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Rotulo
+
+	column cnae_codigo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cnae_codigo
+
+	partition DimCNAE = m
+		mode: import
+		source =
+				#"DimCNAEFonte"
