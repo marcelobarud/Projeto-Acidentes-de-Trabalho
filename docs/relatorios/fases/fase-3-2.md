@@ -1,5 +1,7 @@
 # Fase 3.2 — Indicadores e medidas DAX
 
+Complemento de diagnóstico, testes e situação atual: [Fase 3.2.1](fase-3-2-1.md).
+
 **Estado: em andamento; homologação completa pendente.** Uma cópia isolada do PBIP foi carregada no Desktop e consultada no motor DAX. As verificações descritas abaixo são parciais; interações entre visuais e alguns contextos solicitados continuam pendentes.
 
 ## Escopo e evidências

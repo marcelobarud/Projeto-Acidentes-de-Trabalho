@@ -54,7 +54,9 @@ Na Fase 3.1, o usuário autorizou a adoção provisória do cenário B, o recort
 
 ## Pipeline e modelo
 
-- **Fase 3.2 em andamento.** As medidas e seus contextos estão no [catálogo DAX](arquitetura/catalogo-medidas-cat-2026.md). A validação Python reproduziu referências do snapshot e consultas DAX foram executadas em uma cópia carregada no Desktop. A homologação completa de contextos e interações permanece pendente. [Relatório e evidências](relatorios/fases/fase-3-2.md)
+- **Fase 3.2.1 homologada tecnicamente nos contextos documentados.** O parâmetro vazio foi corrigido localmente; o PBIP principal foi salvo, reaberto e atualizado, com reconciliação DAX. As interações entre visuais seguem para a Fase 4.2. [Relatório complementar](relatorios/fases/fase-3-2-1.md) · [Configuração e atualização](arquitetura/modelo-dimensional-cat-2026.md#atualizar-em-outro-computador)
+
+- **Fase 3.2.** As medidas e seus contextos estão no [catálogo DAX](arquitetura/catalogo-medidas-cat-2026.md). O [relatório original](relatorios/fases/fase-3-2.md) registra a situação ao fim da fase; a homologação técnica foi complementada na Fase 3.2.1, mantendo as interações visuais para a Fase 4.2.
 
 - **Diretriz de desempenho integrada.** A engenharia Python entrega fato, dimensões, chaves e validações. O Power Query importa o snapshot e aplica esquema e tipos, com o calendário como exceção gerada no Power BI. O modelo semântico administra estrutura e propagação. DAX calcula medidas dependentes do contexto. Compare tempo, memória e armazenamento de ponta a ponta a cada otimização. [Contrato dimensional](arquitetura/contrato-dimensional-cat-2026.md) · [Fase 3.1.1](relatorios/fases/fase-3-1-1.md)
 

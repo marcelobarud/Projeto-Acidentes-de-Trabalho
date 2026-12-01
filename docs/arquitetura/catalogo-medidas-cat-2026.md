@@ -16,9 +16,9 @@
 
 ## Evidências e estado de homologação
 
-A instância final executou as **47 medidas**. Consultas agregadas e de ranking foram executadas; refresh observado: 26529.2 ms. Tempos das consultas desta rodada variaram de 15.6 a 250.9 ms. São medições locais de uma execução, sem controle de cache nem repetição estatística.
+A instância final executou as **47 medidas**. Consultas agregadas e de ranking foram executadas; refresh observado: 26,5 s. Tempos das consultas desta rodada variaram de 15,6 a 250,9 ms. São medições locais de uma execução, sem controle de cache nem repetição estatística.
 
-A referência Python independente confirma os recortes principais, elegibilidade e filtros de referência (integral 624.852; elegíveis 525.070; fora 99.782; ocorrência jan–set 624.843; outubro 9; emissão jan–set 624.653; Mãos 174.701; CNAE 8610 56.402; CBO 322205 39.898; Feminino 225.233; CNAE ausente 21.897). Outros resultados abaixo foram observados em DAX; a reconciliação Python específica continua pendente salvo quando identificada expressamente.
+A referência Python independente confirma os recortes principais, elegibilidade e filtros de referência (integral 624.852; elegíveis 525.070; fora 99.782; ocorrência jan–set 624.843; outubro 9; emissão jan–set 624.653; Mãos 174.701; CNAE 8610 56.402; CBO 322205 39.898; Feminino 225.233; CNAE ausente 21.897). No contexto integral também foram reconciliados: CNAE informado/ausente 602.955/21.897; CBO informado/marcador 624.846/6, sem ausência observada; sexo útil 585.907, Não Informado 37.856 e Indeterminado 1.089; faixa etária informada/ausente 586.996/37.856; natureza informada/ausente 624.846/6; agente informado/ausente 620.722/4.130; indicação de óbito Sim/Não 2.699/622.153. As participações de tipo e preenchimento foram recalculadas dessas contagens. Outros resultados abaixo foram observados em DAX; a reconciliação Python específica continua pendente salvo quando identificada expressamente.
 
 Os tempos acima não são um benchmark comparável. O refresh desta cópia foi aproximadamente 26,5 s; a fase anterior mediu outro conjunto e método. Evitar concluir que uma medida isolada causa o tempo do refresh.
 
@@ -28,7 +28,7 @@ Os tempos acima não são um benchmark comparável. O refresh desta cópia foi a
 
 #### `Registros de CAT`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta as linhas da fato no contexto aplicado, preservando o grão de um registro da publicação.
 - **Formato:** `#,0`
 - **Dependências:** Nenhuma medida explícita.
 - **Contexto de filtro:** Preserva os filtros recebidos, salvo alterações expressas na fórmula.
@@ -45,7 +45,7 @@ COUNTROWS(FatoCAT)
 
 #### `% do contexto selecionado`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Divide os registros da categoria pelos registros mantidos por ALLSELECTED no contexto da consulta.
 - **Formato:** `0.0%;-0.0%;-`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Preserva os filtros recebidos, salvo alterações expressas na fórmula.
@@ -54,7 +54,7 @@ COUNTROWS(FatoCAT)
 - **Exemplo de uso:** Usar em cartão ou visual com a categoria dimensional pertinente.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** Participação por tipo: Típico 71,13%; Trajeto 26,06%; Doença 2,82%.
-- **Homologação:** Resultado por categoria observado no motor; reconciliação independente dos percentuais e interações finais pendente.
+- **Homologação:** Contagens Python e DAX coincidem: Típico 444.426, Trajeto 162.818 e Doença 17.608. As participações recalculadas das contagens são 71,13%, 26,06% e 2,82%; interações visuais pendentes.
 
 ```DAX
 DIVIDE([Registros de CAT], CALCULATE([Registros de CAT], ALLSELECTED()))
@@ -64,7 +64,7 @@ DIVIDE([Registros de CAT], CALCULATE([Registros de CAT], ALLSELECTED()))
 
 #### `Total da publicação homologada`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Mostra o total técnico da publicação carregada, removendo todos os filtros do modelo.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Remove todos os filtros do modelo.
@@ -83,7 +83,7 @@ CALCULATE([Registros de CAT], REMOVEFILTERS())
 
 #### `Registros elegíveis à silhueta`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta os registros cuja categoria anatômica foi marcada como representável na silhueta.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Contexto anatômico aplicado ao numerador; denominadores das medidas percentuais removem a dimensão anatômica e mantêm filtros não anatômicos.
@@ -100,7 +100,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimAnatomia[regiao_visualizavel] = TRU
 
 #### `Registros não elegíveis à silhueta`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta os registros classificados fora da silhueta, mantendo seus grupos de exclusão.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Contexto anatômico aplicado ao numerador; denominadores das medidas percentuais removem a dimensão anatômica e mantêm filtros não anatômicos.
@@ -117,7 +117,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimAnatomia[regiao_visualizavel] = FAL
 
 #### `Registros no contexto sem filtro anatômico`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta registros após remover todos os filtros de DimAnatomia e preservar os demais filtros.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Contexto anatômico aplicado ao numerador; denominadores das medidas percentuais removem a dimensão anatômica e mantêm filtros não anatômicos.
@@ -126,7 +126,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimAnatomia[regiao_visualizavel] = FAL
 - **Exemplo de uso:** Usar junto a região/grupo anatômico e ao recorte temporal ou demográfico escolhido.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** Denominador geral sob Mãos: 624.852; sob Mãos + Feminino: 225.233. No contexto combinado Mãos + Pés, CNAE 8610 e Feminino, total 21.874 e denominador geral 42.844; DAX = Python.
-- **Homologação:** A contagem base integral e sexo Feminino têm referência independente; combinações e interações entre visuais ainda precisam de validação.
+- **Homologação:** A Python independente e o DAX coincidem no contexto combinado Mãos + Pés, CNAE 8610 e Feminino: 21.874 registros e denominador geral 42.844; seleção anatômica ainda exige teste de interação visual.
 
 ```DAX
 CALCULATE([Registros de CAT], REMOVEFILTERS(DimAnatomia))
@@ -134,7 +134,7 @@ CALCULATE([Registros de CAT], REMOVEFILTERS(DimAnatomia))
 
 #### `% da região no contexto geral`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Calcula a participação da categoria anatômica em todos os registros do contexto não anatômico.
 - **Formato:** `0.0%;-0.0%;-`
 - **Dependências:** `[Registros de CAT]`, `[Registros no contexto sem filtro anatômico]`
 - **Contexto de filtro:** Contexto anatômico aplicado ao numerador; denominadores das medidas percentuais removem a dimensão anatômica e mantêm filtros não anatômicos.
@@ -142,8 +142,8 @@ CALCULATE([Registros de CAT], REMOVEFILTERS(DimAnatomia))
 - **Limitações:** Filtros anatômicos deliberados e cruzados não podem ser distinguidos pela medida; validar interações. Categorias não representáveis permanecem fora da silhueta.
 - **Exemplo de uso:** Usar junto a região/grupo anatômico e ao recorte temporal ou demográfico escolhido.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
-- **Resultado/contexto observado:** Mãos: 27,96% geral; Mãos + Feminino: 26,08%. No contexto combinado Mãos + Pés, CNAE 8610 e Feminino: 21.874/42.844 (51,06% recalculado a partir das contagens).
-- **Homologação:** DAX executado nos dois contextos. Recalcular percentuais e validar a origem de filtros deliberados na prototipação.
+- **Resultado/contexto observado:** Mãos: 27,96% geral; Mãos + Feminino: 26,08%. No contexto Mãos + Pés, CNAE 8610 e Feminino: DAX e Python 21.874/42.844 = 51,05%, arredondado a duas casas.
+- **Homologação:** DAX e Python coincidem nas contagens do contexto combinado e o percentual calculado é 51,05%. Testar origem dos filtros anatômicos na prototipação.
 
 ```DAX
 DIVIDE([Registros de CAT], [Registros no contexto sem filtro anatômico])
@@ -151,7 +151,7 @@ DIVIDE([Registros de CAT], [Registros no contexto sem filtro anatômico])
 
 #### `Elegíveis no contexto sem filtro anatômico`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta registros elegíveis após remover DimAnatomia e preservar os filtros restantes.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros elegíveis à silhueta]`
 - **Contexto de filtro:** Contexto anatômico aplicado ao numerador; denominadores das medidas percentuais removem a dimensão anatômica e mantêm filtros não anatômicos.
@@ -160,7 +160,7 @@ DIVIDE([Registros de CAT], [Registros no contexto sem filtro anatômico])
 - **Exemplo de uso:** Usar junto a região/grupo anatômico e ao recorte temporal ou demográfico escolhido.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** Denominador elegível sob Mãos: 525.070; sob Mãos + Feminino: 185.246. No contexto Mãos + Pés, CNAE 8610 e Feminino, o denominador elegível é 37.161; DAX = Python.
-- **Homologação:** DAX executado nos dois contextos; população-base elegível integral validada independentemente.
+- **Homologação:** Python e DAX coincidem no contexto combinado Mãos + Pés, CNAE 8610 e Feminino: denominador elegível 37.161.
 
 ```DAX
 CALCULATE([Registros elegíveis à silhueta], REMOVEFILTERS(DimAnatomia))
@@ -168,7 +168,7 @@ CALCULATE([Registros elegíveis à silhueta], REMOVEFILTERS(DimAnatomia))
 
 #### `% da região entre elegíveis`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Calcula a participação da região entre os registros elegíveis no contexto não anatômico.
 - **Formato:** `0.0%;-0.0%;-`
 - **Dependências:** `[Registros elegíveis à silhueta]`, `[Elegíveis no contexto sem filtro anatômico]`
 - **Contexto de filtro:** Contexto anatômico aplicado ao numerador; denominadores das medidas percentuais removem a dimensão anatômica e mantêm filtros não anatômicos.
@@ -176,8 +176,8 @@ CALCULATE([Registros elegíveis à silhueta], REMOVEFILTERS(DimAnatomia))
 - **Limitações:** Filtros anatômicos deliberados e cruzados não podem ser distinguidos pela medida; validar interações. Categorias não representáveis permanecem fora da silhueta.
 - **Exemplo de uso:** Usar junto a região/grupo anatômico e ao recorte temporal ou demográfico escolhido.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
-- **Resultado/contexto observado:** Mãos: 33,27% entre elegíveis; Mãos + Feminino: 31,70%. No contexto Mãos + Pés, CNAE 8610 e Feminino: 21.874/37.161 (58,86% recalculado a partir das contagens).
-- **Homologação:** DAX executado nos dois contextos. Recalcular percentuais e validar a origem de filtros deliberados na prototipação.
+- **Resultado/contexto observado:** Mãos: 33,27% entre elegíveis; Mãos + Feminino: 31,70%. No contexto Mãos + Pés, CNAE 8610 e Feminino: DAX e Python 21.874/37.161 = 58,86%, arredondado a duas casas.
+- **Homologação:** DAX e Python coincidem nas contagens do contexto combinado e o percentual calculado é 58,86%. Testar origem dos filtros anatômicos na prototipação.
 
 ```DAX
 DIVIDE([Registros elegíveis à silhueta], [Elegíveis no contexto sem filtro anatômico])
@@ -185,7 +185,7 @@ DIVIDE([Registros elegíveis à silhueta], [Elegíveis no contexto sem filtro an
 
 #### `Cobertura da silhueta`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Calcula a parcela de registros elegíveis entre todos os registros do contexto não anatômico.
 - **Formato:** `0.0%;-0.0%;-`
 - **Dependências:** `[Elegíveis no contexto sem filtro anatômico]`, `[Registros no contexto sem filtro anatômico]`
 - **Contexto de filtro:** Contexto anatômico aplicado ao numerador; denominadores das medidas percentuais removem a dimensão anatômica e mantêm filtros não anatômicos.
@@ -194,7 +194,7 @@ DIVIDE([Registros elegíveis à silhueta], [Elegíveis no contexto sem filtro an
 - **Exemplo de uso:** Usar junto a região/grupo anatômico e ao recorte temporal ou demográfico escolhido.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 84,03% integral; contexto sem registros retorna BLANK.
-- **Homologação:** Contagens elegível e total têm reconciliação independente; o percentual foi observado no motor.
+- **Homologação:** Contagens do numerador e denominador reconciliadas independentemente; o percentual integral de 84,03% foi observado no motor. Contexto sem registros retorna BLANK.
 
 ```DAX
 DIVIDE([Elegíveis no contexto sem filtro anatômico], [Registros no contexto sem filtro anatômico])
@@ -202,7 +202,7 @@ DIVIDE([Elegíveis no contexto sem filtro anatômico], [Registros no contexto se
 
 #### `Regiões anatômicas representadas`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta grupos anatômicos elegíveis com pelo menos um registro no contexto e seleção atuais.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros elegíveis à silhueta]`
 - **Contexto de filtro:** Contexto anatômico aplicado ao numerador; denominadores das medidas percentuais removem a dimensão anatômica e mantêm filtros não anatômicos.
@@ -219,16 +219,16 @@ COUNTROWS(FILTER(ALLSELECTED(DimAnatomia[grupo_anatomico]), CALCULATE([Registros
 
 #### `Ranking anatômico por registros`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Classifica grupos anatômicos ou descrições visíveis pela contagem de registros, com empates densos.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Contexto anatômico aplicado ao numerador; denominadores das medidas percentuais removem a dimensão anatômica e mantêm filtros não anatômicos.
 - **Denominador:** Não se aplica.
-- **Limitações:** Filtros anatômicos deliberados e cruzados não podem ser distinguidos pela medida; validar interações. Categorias não representáveis permanecem fora da silhueta. A primeira captura agregada mostrou empate artificial (posição 1); após ajuste, validação independente confirmou Mãos 1, Pés 2, Braços 3 e Cabeça 4; reconciliar/atualizar a evidência antiga antes de encerrar a fase.
+- **Limitações:** Filtros anatômicos deliberados e cruzados podem mudar os candidatos e não são diferenciados pela medida. Ranking por descrição em hierarquia de grupos ainda requer validação visual. A captura preliminar com posição 1 para todos é obsoleta; resultado corrigido foi reproduzido e revisado.
 - **Exemplo de uso:** Usar junto a região/grupo anatômico e ao recorte temporal ou demográfico escolhido.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
-- **Resultado/contexto observado:** A rodada preliminar no JSON registrou posição 1 para todos os grupos sob grupo+ordem. Após a correção da ordenação, a consulta independente na instância final confirmou Mãos 1, Pés 2, Braços 3 e Cabeça 4. Ranking por descrição também executou, com Dedo 1.
-- **Homologação:** Correção validada para os grupos e posições citados. Há divergência com a captura preliminar preservada; atualizar evidência/relatório e ampliar validação de demais grupos e interações.
+- **Resultado/contexto observado:** Consulta corrigida por grupo e ordem confirmou os 17 grupos, com Mãos 1 (174.701), Pés 2 (79.038), Braços 3 (64.846) e Cabeça 4 (64.639); Python confirma as contagens. O ranking por descrição também foi executado.
+- **Homologação:** Consulta corrigida e posições dos 17 grupos observadas; revisão independente verificou a relação um a um entre grupo e ordem. Testar o ranking por descrição em hierarquias e com filtros anatômicos externos na Fase 4.2.
 
 ```DAX
 VAR RegistrosAtuais = [Registros de CAT]
@@ -250,7 +250,7 @@ BLANK()
 
 #### `Registros pela data de emissão`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta registros usando a relação inativa entre data de emissão e calendário.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Calendário por data de ocorrência, salvo medida pela emissão. Filtros de calendário seguem a expressão DAX.
@@ -267,7 +267,7 @@ CALCULATE([Registros de CAT], USERELATIONSHIP(FatoCAT[data_emissao_cat], DimCale
 
 #### `Registros no acumulado do ano`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Acumula registros desde 1º de janeiro até a data contextual, limitada à última ocorrência disponível.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Calendário por data de ocorrência, salvo medida pela emissão. Filtros de calendário seguem a expressão DAX.
@@ -299,7 +299,7 @@ DimCalendario[Data] >= DATE(YEAR(DataFinalYTD), 1, 1)
 
 #### `Registros acumulados no período selecionado`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Acumula registros de ocorrência até a data atual dentro das datas selecionadas externamente.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Calendário por data de ocorrência, salvo medida pela emissão. Filtros de calendário seguem a expressão DAX.
@@ -320,7 +320,7 @@ IF(NOT ISBLANK(RegistrosNoContextoAtual), CALCULATE([Registros de CAT], FILTER(D
 
 #### `Registros no período anterior`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Retorna o total do mês calendário anterior para um único mês completo comparável.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Calendário por data de ocorrência, salvo medida pela emissão. Filtros de calendário seguem a expressão DAX.
@@ -364,7 +364,7 @@ IF(NOT ISBLANK(ResultadoAnterior) && ResultadoAnterior > 0, ResultadoAnterior)
 
 #### `Variação absoluta contra período anterior`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Calcula a diferença de registros entre o mês completo atual e o mês anterior disponível.
 - **Formato:** `#,0;-#,0;-`
 - **Dependências:** `[Registros no período anterior]`, `[Registros de CAT]`
 - **Contexto de filtro:** Calendário por data de ocorrência, salvo medida pela emissão. Filtros de calendário seguem a expressão DAX.
@@ -383,7 +383,7 @@ RETURN IF(NOT ISBLANK(Atual) && NOT ISBLANK(Anterior), Atual - Anterior)
 
 #### `Variação percentual contra período anterior`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Divide a variação absoluta pelo total do mês anterior comparável.
 - **Formato:** `0.0%;-0.0%;-`
 - **Dependências:** `[Registros no período anterior]`, `[Registros de CAT]`, `[Variação absoluta contra período anterior]`
 - **Contexto de filtro:** Calendário por data de ocorrência, salvo medida pela emissão. Filtros de calendário seguem a expressão DAX.
@@ -402,7 +402,7 @@ RETURN IF(NOT ISBLANK(Atual) && NOT ISBLANK(Anterior), DIVIDE([Variação absolu
 
 #### `Média mensal em meses completos homologados`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Calcula a média de registros por mês em uma seleção de pelo menos dois meses completos consecutivos da janela homologada.
 - **Formato:** `#,0.0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Calendário por data de ocorrência, salvo medida pela emissão. Filtros de calendário seguem a expressão DAX.
@@ -434,7 +434,7 @@ IF(PeriodoCompleto && JanelaHomologada && MesesNoIntervalo > 1, DIVIDE([Registro
 
 #### `Registros com CNAE informado`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta registros cuja situação do código CNAE está classificada como informada.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** A situação do campo define o numerador; percentuais retiram filtro da dimensão correspondente no denominador.
@@ -443,7 +443,7 @@ IF(PeriodoCompleto && JanelaHomologada && MesesNoIntervalo > 1, DIVIDE([Registro
 - **Exemplo de uso:** Usar com dimensão do campo e período para inspecionar completude observada.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 602.955 no contexto integral.
-- **Homologação:** Valor observado no motor; reconciliação independente de preenchimento pendente.
+- **Homologação:** Python e DAX coincidem: 602.955 registros com CNAE informado no snapshot.
 
 ```DAX
 CALCULATE([Registros de CAT], KEEPFILTERS(DimCNAE[SituacaoCodigo] = "Informado"))
@@ -451,7 +451,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimCNAE[SituacaoCodigo] = "Informado")
 
 #### `Registros sem CNAE informado`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta registros cuja situação do código CNAE é ausência.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** A situação do campo define o numerador; percentuais retiram filtro da dimensão correspondente no denominador.
@@ -460,7 +460,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimCNAE[SituacaoCodigo] = "Informado")
 - **Exemplo de uso:** Usar com dimensão do campo e período para inspecionar completude observada.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 21.897 no contexto integral.
-- **Homologação:** DAX e agregado independente coincidem para CNAE ausente.
+- **Homologação:** Python e DAX coincidem: 602.955 informados e 21.897 ausentes; preenchimento recalculado é 96,4957%.
 
 ```DAX
 CALCULATE([Registros de CAT], KEEPFILTERS(DimCNAE[SituacaoCodigo] = "Ausente"))
@@ -468,7 +468,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimCNAE[SituacaoCodigo] = "Ausente"))
 
 #### `% preenchimento CNAE`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Divide registros com CNAE informado pelo total do contexto sem filtro da dimensão CNAE.
 - **Formato:** `0.0%;-0.0%;-`
 - **Dependências:** `[Registros com CNAE informado]`, `[Registros de CAT]`
 - **Contexto de filtro:** A situação do campo define o numerador; percentuais retiram filtro da dimensão correspondente no denominador.
@@ -477,7 +477,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimCNAE[SituacaoCodigo] = "Ausente"))
 - **Exemplo de uso:** Usar com dimensão do campo e período para inspecionar completude observada.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 96,4957% no contexto integral.
-- **Homologação:** Resultado percentual observado no motor; validação independente específica pendente.
+- **Homologação:** Python (602.955/624.852) e DAX coincidem em 96,4957% no integral.
 
 ```DAX
 DIVIDE([Registros com CNAE informado], CALCULATE([Registros de CAT], REMOVEFILTERS(DimCNAE)))
@@ -485,7 +485,7 @@ DIVIDE([Registros com CNAE informado], CALCULATE([Registros de CAT], REMOVEFILTE
 
 #### `Registros com CBO informado`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta códigos CBO informados, excluindo ausência e o marcador 000000.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** A situação do campo define o numerador; percentuais retiram filtro da dimensão correspondente no denominador.
@@ -494,7 +494,7 @@ DIVIDE([Registros com CNAE informado], CALCULATE([Registros de CAT], REMOVEFILTE
 - **Exemplo de uso:** Usar com dimensão do campo e período para inspecionar completude observada.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 624.846 no contexto integral.
-- **Homologação:** Resultado observado no motor; agregação independente específica de situação CBO pendente.
+- **Homologação:** Python e DAX coincidem em 624.846 códigos informados no integral; os seis códigos 000000 ficam fora desta contagem.
 
 ```DAX
 CALCULATE([Registros de CAT], KEEPFILTERS(DimCBO[SituacaoCodigo] = "Código informado"))
@@ -502,7 +502,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimCBO[SituacaoCodigo] = "Código info
 
 #### `Registros com marcador CBO 000000`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta separadamente os registros com o marcador CBO 000000.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** A situação do campo define o numerador; percentuais retiram filtro da dimensão correspondente no denominador.
@@ -511,7 +511,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimCBO[SituacaoCodigo] = "Código info
 - **Exemplo de uso:** Usar com dimensão do campo e período para inspecionar completude observada.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 6 no contexto integral.
-- **Homologação:** Marcador mantido separado; resultado observado no motor, reconciliação independente específica pendente.
+- **Homologação:** Python e DAX coincidem: seis registros com o marcador 000000, separado de códigos informados e ausências.
 
 ```DAX
 CALCULATE([Registros de CAT], KEEPFILTERS(DimCBO[SituacaoCodigo] = "Marcador 000000"))
@@ -519,7 +519,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimCBO[SituacaoCodigo] = "Marcador 000
 
 #### `Registros sem CBO informado`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta registros com código CBO ausente; não inclui o marcador 000000.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** A situação do campo define o numerador; percentuais retiram filtro da dimensão correspondente no denominador.
@@ -528,7 +528,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimCBO[SituacaoCodigo] = "Marcador 000
 - **Exemplo de uso:** Usar com dimensão do campo e período para inspecionar completude observada.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** A consulta retorna BLANK; não há registros na categoria de código ausente no snapshot.
-- **Homologação:** Estado vazio observado no motor; não confundir ausência da categoria com zero acidentes.
+- **Homologação:** BLANK no motor e nenhuma categoria CBO ausente na publicação verificada; ausência não é observada neste snapshot.
 
 ```DAX
 CALCULATE([Registros de CAT], KEEPFILTERS(DimCBO[SituacaoCodigo] = "Código ausente"))
@@ -536,7 +536,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimCBO[SituacaoCodigo] = "Código ause
 
 #### `% preenchimento CBO`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Divide CBOs preenchidos e diferentes de 000000 pelo total sem filtro da dimensão CBO.
 - **Formato:** `0.0%;-0.0%;-`
 - **Dependências:** `[Registros com CBO informado]`, `[Registros de CAT]`
 - **Contexto de filtro:** A situação do campo define o numerador; percentuais retiram filtro da dimensão correspondente no denominador.
@@ -544,8 +544,8 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimCBO[SituacaoCodigo] = "Código ause
 - **Limitações:** Preenchimento não atesta validade substantiva nem risco. Ausências e marcadores seguem separados.
 - **Exemplo de uso:** Usar com dimensão do campo e período para inspecionar completude observada.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
-- **Resultado/contexto observado:** 99,9990% no contexto integral; marcador 000000 fora do numerador.
-- **Homologação:** Resultado observado no motor; reconciliação independente específica pendente.
+- **Resultado/contexto observado:** 99,9990% no contexto integral; cálculo independente (624.846/624.852), marcador 000000 fora do numerador.
+- **Homologação:** Python e DAX coincidem: 624.846/624.852 = 99,9990%; o marcador 000000 fica fora do numerador.
 
 ```DAX
 DIVIDE([Registros com CBO informado], CALCULATE([Registros de CAT], REMOVEFILTERS(DimCBO)))
@@ -553,7 +553,7 @@ DIVIDE([Registros com CBO informado], CALCULATE([Registros de CAT], REMOVEFILTER
 
 #### `% preenchimento natureza da lesão`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Divide registros com natureza de lesão informada pelo total sem filtro da dimensão correspondente.
 - **Formato:** `0.0%;-0.0%;-`
 - **Dependências:** `[Registros com natureza da lesão informada]`, `[Registros de CAT]`
 - **Contexto de filtro:** A situação do campo define o numerador; percentuais retiram filtro da dimensão correspondente no denominador.
@@ -561,8 +561,8 @@ DIVIDE([Registros com CBO informado], CALCULATE([Registros de CAT], REMOVEFILTER
 - **Limitações:** Preenchimento não atesta validade substantiva nem risco. Ausências e marcadores seguem separados.
 - **Exemplo de uso:** Usar com dimensão do campo e período para inspecionar completude observada.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
-- **Resultado/contexto observado:** 99,9990% no contexto integral.
-- **Homologação:** Resultado observado no motor; reconciliação independente específica pendente.
+- **Resultado/contexto observado:** 99,9990% no contexto integral (624.846/624.852).
+- **Homologação:** Python e DAX coincidem: 624.846/624.852 = 99,9990% no integral.
 
 ```DAX
 DIVIDE([Registros com natureza da lesão informada], CALCULATE([Registros de CAT], REMOVEFILTERS(DimNaturezaLesao)))
@@ -570,7 +570,7 @@ DIVIDE([Registros com natureza da lesão informada], CALCULATE([Registros de CAT
 
 #### `% preenchimento agente causador`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Divide registros com agente informado pelo total sem filtro da dimensão correspondente.
 - **Formato:** `0.0%;-0.0%;-`
 - **Dependências:** `[Registros com agente causador informado]`, `[Registros de CAT]`
 - **Contexto de filtro:** A situação do campo define o numerador; percentuais retiram filtro da dimensão correspondente no denominador.
@@ -578,8 +578,8 @@ DIVIDE([Registros com natureza da lesão informada], CALCULATE([Registros de CAT
 - **Limitações:** Preenchimento não atesta validade substantiva nem risco. Ausências e marcadores seguem separados.
 - **Exemplo de uso:** Usar com dimensão do campo e período para inspecionar completude observada.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
-- **Resultado/contexto observado:** 99,3390% no contexto integral.
-- **Homologação:** Resultado observado no motor; reconciliação independente específica pendente.
+- **Resultado/contexto observado:** 99,3390% no contexto integral (620.722/624.852).
+- **Homologação:** Python e DAX coincidem: 620.722/624.852 = 99,3390% no integral.
 
 ```DAX
 DIVIDE([Registros com agente causador informado], CALCULATE([Registros de CAT], REMOVEFILTERS(DimAgenteCausador)))
@@ -589,7 +589,7 @@ DIVIDE([Registros com agente causador informado], CALCULATE([Registros de CAT], 
 
 #### `Registros com sexo informado`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta somente as categorias Feminino e Masculino, consideradas úteis para este indicador.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Filtros demográficos e não demográficos são mantidos; percentuais removem a dimensão do campo apenas no denominador.
@@ -598,7 +598,7 @@ DIVIDE([Registros com agente causador informado], CALCULATE([Registros de CAT], 
 - **Exemplo de uso:** Exibir contagem útil, categorias sem informação e preenchimento com o período.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 585.907 no contexto integral.
-- **Homologação:** DAX e referência agregada independente coincidem para categorias úteis.
+- **Homologação:** Python e DAX coincidem: Feminino + Masculino = 585.907 registros no integral.
 
 ```DAX
 CALCULATE(
@@ -611,7 +611,7 @@ KEEPFILTERS(DimSexo[Rotulo] <> "Indeterminado")
 
 #### `Registros sem valor de sexo`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta o estado técnico de ausência de valor na dimensão sexo.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Filtros demográficos e não demográficos são mantidos; percentuais removem a dimensão do campo apenas no denominador.
@@ -620,7 +620,7 @@ KEEPFILTERS(DimSexo[Rotulo] <> "Indeterminado")
 - **Exemplo de uso:** Exibir contagem útil, categorias sem informação e preenchimento com o período.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** BLANK; não há registros na categoria técnica “Sem informação” no contexto integral.
-- **Homologação:** Estado vazio observado no motor.
+- **Homologação:** BLANK no motor e ausência técnica não observada no snapshot; “Não Informado” e “Indeterminado” são categorias distintas.
 
 ```DAX
 CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Sem informação"))
@@ -628,7 +628,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Sem informação"))
 
 #### `Registros com sexo Não Informado`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta separadamente a categoria publicada Não Informado.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Filtros demográficos e não demográficos são mantidos; percentuais removem a dimensão do campo apenas no denominador.
@@ -637,7 +637,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Sem informação"))
 - **Exemplo de uso:** Exibir contagem útil, categorias sem informação e preenchimento com o período.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 37.856 no contexto integral.
-- **Homologação:** DAX e referência agregada independente coincidem.
+- **Homologação:** Python e DAX coincidem: 37.856 registros na categoria publicada Não Informado.
 
 ```DAX
 CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Não Informado"))
@@ -645,7 +645,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Não Informado"))
 
 #### `Registros com sexo Indeterminado`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta separadamente a categoria publicada Indeterminado.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Filtros demográficos e não demográficos são mantidos; percentuais removem a dimensão do campo apenas no denominador.
@@ -654,7 +654,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Não Informado"))
 - **Exemplo de uso:** Exibir contagem útil, categorias sem informação e preenchimento com o período.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 1.089 no contexto integral.
-- **Homologação:** DAX e referência agregada independente coincidem.
+- **Homologação:** Python e DAX coincidem: 1.089 registros na categoria publicada Indeterminado.
 
 ```DAX
 CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Indeterminado"))
@@ -662,7 +662,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Indeterminado"))
 
 #### `Registros sem informação útil de sexo`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Agrega a ausência técnica, Não Informado e Indeterminado sem imputar categoria.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros sem valor de sexo]`, `[Registros com sexo Não Informado]`, `[Registros com sexo Indeterminado]`
 - **Contexto de filtro:** Filtros demográficos e não demográficos são mantidos; percentuais removem a dimensão do campo apenas no denominador.
@@ -671,7 +671,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Indeterminado"))
 - **Exemplo de uso:** Exibir contagem útil, categorias sem informação e preenchimento com o período.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 38.945, soma de Sem informação, Não Informado e Indeterminado.
-- **Homologação:** Resultado de soma observado no motor; referência Python reporta Não Informado + Indeterminado = 38.945, sem valor técnico de sexo.
+- **Homologação:** Python e DAX coincidem: 37.856 Não Informado + 1.089 Indeterminado = 38.945; não há ausência técnica observada.
 
 ```DAX
 [Registros sem valor de sexo] + [Registros com sexo Não Informado] + [Registros com sexo Indeterminado]
@@ -679,7 +679,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Indeterminado"))
 
 #### `% preenchimento sexo`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Divide registros nas categorias Feminino e Masculino pelo total sem filtro da dimensão sexo.
 - **Formato:** `0.0%;-0.0%;-`
 - **Dependências:** `[Registros com sexo informado]`, `[Registros de CAT]`
 - **Contexto de filtro:** Filtros demográficos e não demográficos são mantidos; percentuais removem a dimensão do campo apenas no denominador.
@@ -688,7 +688,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Indeterminado"))
 - **Exemplo de uso:** Exibir contagem útil, categorias sem informação e preenchimento com o período.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 93,7673% no contexto integral.
-- **Homologação:** DAX observado no motor; recalcular o percentual e testar recortes temporais para homologar.
+- **Homologação:** Python e DAX coincidem: 585.907/624.852 = 93,7673% no integral; recortes temporais ainda precisam ser comparados.
 
 ```DAX
 DIVIDE([Registros com sexo informado], CALCULATE([Registros de CAT], REMOVEFILTERS(DimSexo)))
@@ -696,7 +696,7 @@ DIVIDE([Registros com sexo informado], CALCULATE([Registros de CAT], REMOVEFILTE
 
 #### `Registros com faixa etária informada`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta registros com faixa etária disponível e calculada no preparo dos dados.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Filtros demográficos e não demográficos são mantidos; percentuais removem a dimensão do campo apenas no denominador.
@@ -705,7 +705,7 @@ DIVIDE([Registros com sexo informado], CALCULATE([Registros de CAT], REMOVEFILTE
 - **Exemplo de uso:** Exibir contagem útil, categorias sem informação e preenchimento com o período.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 586.996 no contexto integral.
-- **Homologação:** Resultado observado no motor; reconciliação independente específica pendente.
+- **Homologação:** Python e DAX coincidem: 586.996 registros com faixa etária calculada.
 
 ```DAX
 CALCULATE([Registros de CAT], KEEPFILTERS(DimFaixaEtaria[Rotulo] <> "Sem informação"))
@@ -713,7 +713,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimFaixaEtaria[Rotulo] <> "Sem informa
 
 #### `Registros sem faixa etária informada`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta registros classificados como Sem informação na dimensão faixa etária.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Filtros demográficos e não demográficos são mantidos; percentuais removem a dimensão do campo apenas no denominador.
@@ -722,7 +722,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimFaixaEtaria[Rotulo] <> "Sem informa
 - **Exemplo de uso:** Exibir contagem útil, categorias sem informação e preenchimento com o período.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 37.856 no contexto integral.
-- **Homologação:** Resultado observado no motor; reconciliação independente específica pendente.
+- **Homologação:** Python e DAX coincidem: 37.856 registros sem faixa etária calculada.
 
 ```DAX
 CALCULATE([Registros de CAT], KEEPFILTERS(DimFaixaEtaria[Rotulo] = "Sem informação"))
@@ -730,7 +730,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimFaixaEtaria[Rotulo] = "Sem informa�
 
 #### `% preenchimento faixa etária`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Divide registros com faixa calculada pelo total sem filtro da dimensão faixa etária.
 - **Formato:** `0.0%;-0.0%;-`
 - **Dependências:** `[Registros com faixa etária informada]`, `[Registros de CAT]`
 - **Contexto de filtro:** Filtros demográficos e não demográficos são mantidos; percentuais removem a dimensão do campo apenas no denominador.
@@ -739,7 +739,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimFaixaEtaria[Rotulo] = "Sem informa�
 - **Exemplo de uso:** Exibir contagem útil, categorias sem informação e preenchimento com o período.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 93,9416% no contexto integral.
-- **Homologação:** Resultado observado no motor; reconciliação independente específica pendente.
+- **Homologação:** Python e DAX coincidem: 586.996/624.852 = 93,9416% no integral.
 
 ```DAX
 DIVIDE([Registros com faixa etária informada], CALCULATE([Registros de CAT], REMOVEFILTERS(DimFaixaEtaria)))
@@ -749,7 +749,7 @@ DIVIDE([Registros com faixa etária informada], CALCULATE([Registros de CAT], RE
 
 #### `Registros com natureza da lesão informada`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta registros com categoria de natureza da lesão diferente do estado de ausência.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Segue filtros dimensionais de natureza da lesão ou agente causador.
@@ -758,7 +758,7 @@ DIVIDE([Registros com faixa etária informada], CALCULATE([Registros de CAT], RE
 - **Exemplo de uso:** Usar com categoria publicada e, se necessário, região, tipo ou período.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 624.846 no contexto integral.
-- **Homologação:** Resultado observado no motor; reconciliação independente específica pendente.
+- **Homologação:** Python e DAX coincidem: 624.846 informados e seis ausentes; preenchimento integral 99,9990%.
 
 ```DAX
 CALCULATE([Registros de CAT], KEEPFILTERS(DimNaturezaLesao[Rotulo] <> "Sem informação"))
@@ -766,16 +766,16 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimNaturezaLesao[Rotulo] <> "Sem infor
 
 #### `Registros com agente causador informado`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta registros com categoria de agente causador diferente do estado de ausência.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Segue filtros dimensionais de natureza da lesão ou agente causador.
 - **Denominador:** Não se aplica.
-- **Limitações:** Contagens e rankings preservam categorias publicadas; não são taxas de risco.
+- **Limitações:** Preenchimento não atesta validade substantiva nem risco. A ausência é um estado publicado; preserve categorias desconhecidas.
 - **Exemplo de uso:** Usar com categoria publicada e, se necessário, região, tipo ou período.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 620.722 no contexto integral.
-- **Homologação:** Resultado observado no motor; reconciliação independente específica pendente.
+- **Homologação:** Python e DAX coincidem: 620.722 registros com agente informado e 4.130 ausentes.
 
 ```DAX
 CALCULATE([Registros de CAT], KEEPFILTERS(DimAgenteCausador[Rotulo] <> "Sem informação"))
@@ -783,7 +783,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimAgenteCausador[Rotulo] <> "Sem info
 
 #### `Ranking natureza da lesão por registros`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Classifica categorias de natureza da lesão pela contagem, respeitando a seleção dimensional.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Segue filtros dimensionais de natureza da lesão ou agente causador.
@@ -791,8 +791,8 @@ CALCULATE([Registros de CAT], KEEPFILTERS(DimAgenteCausador[Rotulo] <> "Sem info
 - **Limitações:** Contagens e rankings preservam categorias publicadas; não são taxas de risco.
 - **Exemplo de uso:** Usar com categoria publicada e, se necessário, região, tipo ou período.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
-- **Resultado/contexto observado:** Lesão Imediata em 1º (103.527); fora do escopo retorna BLANK.
-- **Homologação:** Execução no motor; resultado de ranking sem reconciliação independente.
+- **Resultado/contexto observado:** Lesão Imediata em 1º (103.527); Corte/Laceração em 2º (99.062). Python confirma as contagens; fora do escopo retorna BLANK.
+- **Homologação:** As contagens dos dois primeiros lugares coincidem entre Python e DAX. DENSE, filtros externos e hierarquias adicionais ainda requerem validação visual.
 
 ```DAX
 VAR RegistrosAtuais = [Registros de CAT]
@@ -802,7 +802,7 @@ RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(Di
 
 #### `Ranking agente causador por registros`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Classifica categorias de agente causador pela contagem, respeitando a seleção dimensional.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Segue filtros dimensionais de natureza da lesão ou agente causador.
@@ -810,8 +810,8 @@ RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(Di
 - **Limitações:** Contagens e rankings preservam categorias publicadas; não são taxas de risco.
 - **Exemplo de uso:** Usar com categoria publicada e, se necessário, região, tipo ou período.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
-- **Resultado/contexto observado:** Motocicleta/Motoneta em 1º (53.564); fora do escopo retorna BLANK.
-- **Homologação:** Execução no motor; resultado de ranking sem reconciliação independente.
+- **Resultado/contexto observado:** Motocicleta/Motoneta em 1º (53.564); Via/Rua em 2º (38.955). Python confirma as contagens; fora do escopo retorna BLANK.
+- **Homologação:** As contagens dos dois primeiros lugares coincidem entre Python e DAX. Cinco agentes têm contagem unitária no snapshot; Top N pode incluir empates.
 
 ```DAX
 VAR RegistrosAtuais = [Registros de CAT]
@@ -823,7 +823,7 @@ RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(Di
 
 #### `Ranking CNAE por registros`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Classifica categorias CNAE visíveis pela contagem de registros, sem interpretar a posição como risco.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Segue filtros do modelo e a seleção de rótulo/código CNAE na expressão.
@@ -831,8 +831,8 @@ RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(Di
 - **Limitações:** Ranking por contagens não é risco econômico; empate denso e categoria sem registros requerem interpretação contextual.
 - **Exemplo de uso:** Usar por CNAE ou código com filtros temporais e analíticos.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
-- **Resultado/contexto observado:** 8610 em 1º (56.402); 4711 em 2º (25.419); ausência em 3º (21.897). Seleção de 8610 permitiu comparar 8621 e 8622 em 2º e 3º. Empate mínimo denso: 18 categorias compartilham uma posição. Fora do escopo retorna BLANK.
-- **Homologação:** Execução e contextos de seleção/empate testados no motor; os valores de ranking não têm reconciliação Python independente. O rank de ausência deve ser interpretado como categoria.
+- **Resultado/contexto observado:** 8610 em 1º (56.402); 4711 em 2º (25.419); ausência em 3º (21.897). Sob seleção de 8610, 8621 e 8622 ocupam 2º e 3º. Python confirma as contagens. Há 18 categorias unitárias empatadas; fora do escopo retorna BLANK.
+- **Homologação:** Python e DAX coincidem nas posições e contagens destacadas. Empate mínimo denso de 18 categorias unitárias foi confirmado pelo agregado Python; Top N pode incluir categorias empatadas. Categoria ausente é estado, não risco.
 
 ```DAX
 VAR RegistrosAtuais = [Registros de CAT]
@@ -844,7 +844,7 @@ RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(Di
 
 #### `Ranking CBO por registros`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Classifica categorias CBO visíveis pela contagem de registros, sem interpretar a posição como risco.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Segue filtros do modelo e seleção de rótulo/código CBO na expressão.
@@ -852,8 +852,8 @@ RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(Di
 - **Limitações:** Ranking por contagens não é risco ocupacional; categorias sem dados podem retornar BLANK.
 - **Exemplo de uso:** Usar por código ou rótulo CBO com recorte explícito.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
-- **Resultado/contexto observado:** 322205 em 1º (39.898); fora do escopo retorna BLANK.
-- **Homologação:** Execução no motor; resultado de ranking sem reconciliação independente.
+- **Resultado/contexto observado:** 322205 em 1º (39.898); 784205 em 2º (38.955). Python confirma as contagens; 215 categorias têm contagem unitária e fora do escopo retorna BLANK.
+- **Homologação:** Python e DAX coincidem nas duas maiores contagens destacadas. Empates densos permanecem; 215 categorias unitárias podem ampliar um Top N.
 
 ```DAX
 VAR RegistrosAtuais = [Registros de CAT]
@@ -865,7 +865,7 @@ RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(Di
 
 #### `Registros com indicação de óbito`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta registros de CAT cujo indicador publicado de óbito contém Sim.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Filtros analíticos são mantidos; percentual remove a coluna indicadora no denominador.
@@ -874,7 +874,7 @@ RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(Di
 - **Exemplo de uso:** Usar por período e tipo, rotulando como registros com indicação.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 2.699 com “Sim” no contexto integral.
-- **Homologação:** Resultado observado no motor; conta registros de CAT, não óbitos únicos; reconciliação independente pendente.
+- **Homologação:** Python e DAX coincidem: 2.699 registros com Sim; a unidade é registros de CAT.
 
 ```DAX
 CALCULATE([Registros de CAT], KEEPFILTERS(FatoCAT[indicador_obito_acidente] = "Sim"))
@@ -882,7 +882,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(FatoCAT[indicador_obito_acidente] = "S
 
 #### `Registros sem indicação de óbito`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Conta registros de CAT cujo indicador publicado de óbito contém Não.
 - **Formato:** `#,0`
 - **Dependências:** `[Registros de CAT]`
 - **Contexto de filtro:** Filtros analíticos são mantidos; percentual remove a coluna indicadora no denominador.
@@ -891,7 +891,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(FatoCAT[indicador_obito_acidente] = "S
 - **Exemplo de uso:** Usar por período e tipo, rotulando como registros com indicação.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
 - **Resultado/contexto observado:** 622.153 com “Não” no contexto integral.
-- **Homologação:** Resultado observado no motor; reconciliação independente pendente.
+- **Homologação:** Python e DAX coincidem: 622.153 registros com Não; a medida não conta óbitos únicos.
 
 ```DAX
 CALCULATE([Registros de CAT], KEEPFILTERS(FatoCAT[indicador_obito_acidente] = "Não"))
@@ -899,7 +899,7 @@ CALCULATE([Registros de CAT], KEEPFILTERS(FatoCAT[indicador_obito_acidente] = "N
 
 #### `% de registros com indicação de óbito`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Divide registros com indicação Sim pelo total após remover o filtro do indicador de óbito.
 - **Formato:** `0.0%;-0.0%;-`
 - **Dependências:** `[Registros com indicação de óbito]`, `[Registros de CAT]`
 - **Contexto de filtro:** Filtros analíticos são mantidos; percentual remove a coluna indicadora no denominador.
@@ -907,8 +907,8 @@ CALCULATE([Registros de CAT], KEEPFILTERS(FatoCAT[indicador_obito_acidente] = "N
 - **Limitações:** Indicação publicada em registro de CAT não representa óbito único, mortalidade ou risco.
 - **Exemplo de uso:** Usar por período e tipo, rotulando como registros com indicação.
 - **Execução no motor:** Confirmada na cópia carregada da versão com 47 medidas.
-- **Resultado/contexto observado:** 0,4319% no contexto integral.
-- **Homologação:** Resultado observado no motor; não representa mortalidade, risco ou óbitos únicos; reconciliação independente pendente.
+- **Resultado/contexto observado:** 0,4319% no contexto integral (2.699/624.852).
+- **Homologação:** Python e DAX coincidem: 2.699/624.852 = 0,4319% no integral. Não representa mortalidade, risco ou óbitos únicos.
 
 ```DAX
 DIVIDE([Registros com indicação de óbito], CALCULATE([Registros de CAT], REMOVEFILTERS(FatoCAT[indicador_obito_acidente])))
@@ -918,7 +918,7 @@ DIVIDE([Registros com indicação de óbito], CALCULATE([Registros de CAT], REMO
 
 #### `Unidade de contagem`
 
-- **Finalidade:** Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
+- **Finalidade:** Retorna o rótulo textual da unidade usada pelos indicadores: Registros de CAT.
 - **Formato:** `Não definido`
 - **Dependências:** Nenhuma medida explícita.
 - **Contexto de filtro:** Preserva os filtros recebidos, salvo alterações expressas na fórmula.
@@ -933,12 +933,27 @@ DIVIDE([Registros com indicação de óbito], CALCULATE([Registros de CAT], REMO
 "Registros de CAT"
 ```
 
-## Pendências de homologação
+## Limitações e validações transferidas
 
-- Reconciliar de forma independente os percentuais anatômicos, tipos de acidente, preenchimento, demografia, natureza, agente, óbito e resultados de ranking; os valores DAX observados estão detalhados por medida.
-- Confirmar na evidência atual a divergência entre a saída preliminar do ranking anatômico grupo+ordem (posição 1 para todos) e a consulta independente posterior (Mãos 1, Pés 2, Braços 3, Cabeça 4); substituir ou identificar claramente a captura preliminar após nova reprodução.
-- Testar interações visuais reais, filtros anatômicos deliberados, regiões múltiplas, categorias desconhecidas e filtros combinados na prototipação da Fase 4.2.
-- Executar novas amostras temporais, meses parciais, períodos sem linhas, limites do YTD e seleção descontínua; comparar com séries independentes.
-- Repetir medições de desempenho em condições controladas antes de usar os tempos locais como base de otimização.
+A comparação independente Python reproduz as contagens-base, filtros de referência e agregados de qualidade, demografia, tipo de acidente e indicação de óbito listados acima. O contexto combinado Mãos + Pés, CNAE 8610 e Feminino também foi reconciliado independentemente. Posições selecionadas dos rankings foram comparadas com Python; a reconciliação integral de todas as posições e interações permanece pendente. A captura preliminar de ranking anatômico com posição 1 para todos é obsoleta; o resultado corrigido foi consultado e revisado independentemente.
+
+### Checklist para a Fase 4.2
+
+- Selecionar uma região na silhueta e conferir numerador, participação geral, participação entre elegíveis e cobertura.
+- Selecionar duas ou mais regiões, limpar a seleção e confirmar que os denominadores preservam todos os registros do contexto não anatômico.
+- Comparar filtros anatômicos aplicados diretamente com seleção cruzada de outro visual; definir e verificar quais interações a interface deve manter.
+- Combinar período, tipo de acidente, CNAE, CBO, sexo, faixa etária, natureza e agente, verificando que filtros não anatômicos permanecem nos denominadores.
+- Conferir categorias não representáveis, desconhecidas, ausência e contextos sem registros; verificar BLANK versus zero sem inferir inexistência de acidentes.
+- Testar rankings anatômicos por grupo e descrição em hierarquias, empates, filtros externos e seleção anatômica; testar também dimensões CNAE, CBO, natureza e agente nas colunas efetivamente usadas pelo visual.
+- Verificar os dois denominadores em cartões e visuais cruzados, inclusive ao limpar filtros e ao alternar entre ocorrência e emissão.
+- Testar interação dos cartões com a silhueta e demais visuais, e ausência de dupla contagem quando uma região bilateral aparecer em vistas frontal e dorsal.
+
+Essas validações dependem da página e das interações visuais, que ainda não foram construídas.
+
+### Validações analíticas ainda pendentes
+
+- Reconciliar percentuais anatômicos e rankings com agregados independentes quando a ordenação e as seleções externas estiverem definidas; os totais de preenchimento, demografia, natureza, agente, óbito e tipo já foram comparados ao Python no contexto integral.
+- Comparar acumulados e médias com séries Python em intervalos adicionais e em meses parciais, respeitando a janela homologada e a cauda parcial de outubro.
+- Repetir medições em condições controladas, com cache e execuções identificados, antes de orientar otimização.
 
 A unidade continua **Registros de CAT**. Ausência de registros na publicação não demonstra inexistência de acidentes; rankings e contagens não expressam risco.
