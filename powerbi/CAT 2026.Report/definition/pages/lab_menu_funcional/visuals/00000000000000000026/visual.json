@@ -21,10 +21,10 @@
                   {
                     "value": "CAT 2026",
                     "textStyle": {
-                      "color": "#FFFFFF",
                       "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontSize": "15pt"
+                      "fontSize": "15pt",
+                      "color": "#ffffff"
                     }
                   }
                 ]
@@ -34,10 +34,10 @@
                   {
                     "value": "NAVEGAÇÃO",
                     "textStyle": {
-                      "color": "#E95D28",
                       "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt"
+                      "fontSize": "9pt",
+                      "color": "#e95d28"
                     }
                   }
                 ]
@@ -45,12 +45,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "LAB · MENU ATUAL",
+                    "value": "VISÃO GERAL",
                     "textStyle": {
-                      "color": "#FFFFFF",
                       "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt"
+                      "fontSize": "11pt",
+                      "color": "#ffffff"
                     }
                   }
                 ]
@@ -132,5 +132,6 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  }
+  },
+  "isHidden": true
 }

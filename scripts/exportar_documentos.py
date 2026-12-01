@@ -44,6 +44,8 @@ IMAGE_DOCUMENTS = {
     "docs/design/capturas/menu-recolhido.png",
     "docs/design/capturas/menu-expandido.png",
     "docs/design/capturas/menu-navegacao.png",
+    "docs/design/capturas/visao-geral-recolhido.png",
+    "docs/design/capturas/visao-geral-expandido.png",
     "docs/design/consolidacao/fundo-comum.svg",
     "docs/design/consolidacao/fundo-comum.png",
     "docs/design/consolidacao/icones.svg",

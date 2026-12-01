@@ -16,6 +16,8 @@ As capturas complementares autorizadas são apenas `docs/design/capturas/consoli
 
 Para evidências do menu lateral funcional, também são autorizadas exclusivamente as capturas `docs/design/capturas/menu-recolhido.png`, `docs/design/capturas/menu-expandido.png` e `docs/design/capturas/menu-navegacao.png`. A autorização se limita a esses três caminhos literais; imagens de outros nomes ou locais permanecem fora da exportação.
 
+Para evidências da página consolidada `Visão geral`, também são autorizadas exclusivamente as capturas `docs/design/capturas/visao-geral-recolhido.png` e `docs/design/capturas/visao-geral-expandido.png`. São os únicos novos caminhos autorizados por esta inclusão; preserve as capturas históricas anteriores sem substituí-las. As imagens só entram na exportação a partir dos blobs do HEAD.
+
 Os caminhos estruturados autorizados são `docs/dados/inventario-cat.json`, `docs/dados/amostras-cat.json`, `docs/dados/qualidade-cat-piloto.json` e `docs/dados/qualidade-cat-2026.json`. São metadados públicos e estatísticas agregadas, revisados para compartilhamento. O resumo de 2026 usa a opção `--resumo-publicavel` da auditoria, com supressão de cruzamentos raros. Os arquivos autorizados entram quando adicionados, modificados ou renomeados no último commit. Relatórios operacionais em `data/qualidade/`, outros JSONs, CSVs, dados tratados e microdados ficam fora do escopo.
 
 `docs/dados/cenarios-cat-2026.json` também está na lista de permissão. Contém os totais simulados, as distribuições agregadas e a evidência de rastreabilidade por arquivo, sem chaves de linha ou fingerprints individuais.

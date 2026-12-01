@@ -18,7 +18,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
@@ -31,9 +31,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#25292B'"
+                      "Value": "'#E95D28'"
                     }
                   }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
@@ -166,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Início · vazio (teste)'"
+                  "Value": "'Visão geral'"
                 }
               }
             }
@@ -207,31 +214,10 @@
       "visualLink": [
         {
           "properties": {
-            "type": {
-              "expr": {
-                "Literal": {
-                  "Value": "'PageNavigation'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "tooltip": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Destino experimental vazio: Início (sem visuais)'"
-                }
-              }
-            },
-            "navigationSection": {
-              "expr": {
-                "Literal": {
-                  "Value": "'inicio'"
+                  "Value": "false"
                 }
               }
             }
@@ -241,5 +227,6 @@
     },
     "drillFilterOtherVisuals": true
   },
+  "isHidden": true,
   "howCreated": "InsertVisualButton"
 }

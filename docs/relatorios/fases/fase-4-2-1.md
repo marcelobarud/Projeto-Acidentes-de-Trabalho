@@ -2,12 +2,18 @@
 
 ## Objetivo e situação
 
-Esta fase implementa um laboratório PBIR para avaliar navegação e estados do menu lateral. A implementação está presente no relatório Power BI, mas a homologação funcional completa permanece pendente. A identidade visual continua experimental e aguarda avaliação humana.
+Esta fase implementou e homologou tecnicamente, no escopo aprovado, a consolidação do relatório ativo em uma única página derivada do laboratório do menu, renomeada `Visão geral`. As páginas experimentais anteriores foram retiradas do relatório ativo e permanecem no histórico Git e documental. A revisão independente posterior aos testes no Desktop não encontrou bloqueios para o encerramento técnico. Foco, contraste e avaliação estética permanecem ressalvas para acompanhamento; a identidade visual não está aprovada definitivamente.
+
+## Direcionamento de consolidação aprovado
+
+Manter no relatório ativo apenas a página do menu funcional, renomeá-la `Visão geral` e defini-la como página inicial. Remover do relatório ativo as páginas temporárias e propostas anteriores, preservando seu histórico no Git, nos relatórios e nas capturas documentais. Não reescrever o histórico do Git. Os destinos ainda não construídos devem ser visualmente identificados como indisponíveis e não devem apontar para páginas vazias. Não criar páginas vazias somente para sustentar navegação.
+
+Os próximos componentes serão adicionados progressivamente a `Visão geral`. As páginas analíticas reais e a sincronização de filtros entre elas serão construídas e homologadas na Fase 4.3. Até lá, documentar que o filtro aplicado na página atual permanece local: o teste anterior mostrou que o destino não herdou a seleção, enquanto a página de origem a manteve após o retorno.
 
 ## Implementação encontrada
 
 - A página `LAB · Menu funcional` (`lab_menu_funcional`) contém botões de ação, links de navegação de página e controles para os estados do menu.
-- A página referencia seis recursos SVG de iconografia própria: visão geral, anatomia, tendência, detalhes, menu e filtros. A referência PBIR confirma que os recursos estão vinculados à página; renderização e legibilidade desta página não foram homologadas por esta inspeção.
+- A prancha de iconografia mantém seis desenhos vetoriais próprios: visão geral, anatomia, tendência, detalhes, menu e filtros. O arquivo colorido de recurso SVG foi preservado no projeto, mas o Power BI Desktop removeu seu registro no relatório ao salvar; portanto, sua associação não é considerada ativa ou homologada. A versão consolidada foi aberta, atualizada e renderizada sem erro.
 - Os bookmarks `Expandir menu LAB` e `Recolher menu LAB` controlam a visibilidade de visuais-alvo e declaram `suppressData: true`, evitando que a alternância de visibilidade aplique estado de dados como parte do bookmark.
 - Há páginas de destino do próprio relatório, incluindo `Início` (identificada no botão como teste vazio), `LAB · Consolidada` e as propostas B e C. A página de retorno passou a se chamar `LAB · Destino de retorno experimental` e contém um controle para voltar ao laboratório.
 - As definições examinadas têm evidência estrutural nos arquivos PBIR. Essa inspeção não prova, por si só, que todas as ações renderizam ou funcionam corretamente no Desktop.
@@ -22,38 +28,44 @@ Esta fase implementa um laboratório PBIR para avaliar navegação e estados do 
 | Navegar com o botão de destino selecionado em `Início`, B e C | Cada ação abriu a página correspondente. | Reteste manual confirmado |
 | Navegar para `LAB · Consolidada` e fazer ida/volta experimental | As rotas foram observadas. | Testado manualmente |
 | Exibir tooltip para o destino `LAB · Consolidada` | O tooltip apareceu visualmente. | Observado |
+| Abrir o relatório consolidado no Power BI Desktop | Foi observada uma única página ativa, `Visão geral`; os cartões exibiram 624.843 registros, 84% de cobertura e 99.781 registros não elegíveis. | Observado manualmente |
+| Alternar o menu com `Doença` selecionada | A seleção foi preservada durante recolhimento e expansão. | Testado manualmente |
+| Salvar, fechar, reabrir e atualizar | O PBIP reabriu sem erro, a atualização completa terminou sem erro, os visuais renderizaram e o projeto foi salvo após a atualização. | Concluído; persistência observada |
 
 O comportamento indica que a seleção do filtro é local à página: ela não é propagada ao destino. A seleção original permanece na página de origem quando se retorna. Os cliques aparentes que antes abriram `LAB · Consolidada` e C em lugar de `Início` e B decorreram da automação por coordenadas ter selecionado outro objeto. Com a ação correta selecionada, os retestes abriram os destinos esperados; não há defeito de rota confirmado por esses resultados. A navegação em outros estados e destinos ainda não foi coberta. Filtros fixos configurados na própria página de destino são independentes da seleção local da origem.
 
 ## Capturas e valores observados
 
-Foram produzidas no Power BI Desktop três capturas finais com zoom de 40% e painéis de edição recolhidos:
+As capturas do laboratório abaixo são evidências históricas e permanecem preservadas. Para a consolidação, foram feitas e revisadas duas capturas no Power BI Desktop, ambas a 40% de zoom, uma com o menu recolhido e outra expandido:
 
-- [Menu recolhido](../../design/capturas/menu-recolhido.png)
-- [Menu expandido](../../design/capturas/menu-expandido.png)
-- [Navegação](../../design/capturas/menu-navegacao.png)
+- [Menu recolhido histórico](../../design/capturas/menu-recolhido.png)
+- [Menu expandido histórico](../../design/capturas/menu-expandido.png)
+- [Navegação histórica](../../design/capturas/menu-navegacao.png)
+- [Visão geral — menu recolhido](../../design/capturas/visao-geral-recolhido.png)
+- [Visão geral — menu expandido](../../design/capturas/visao-geral-expandido.png)
 
-Na verificação do snapshot, o total observado foi **624.852**. Os indicadores exibidos foram **624.843 Registros de CAT**, **84% de cobertura** e **99.781 não elegíveis**. Há uma diferença de 9 entre o total do snapshot e o indicador de registros exibido; a causa não foi reconciliada nesta etapa e deve ser investigada antes de declarar a reconciliação dos indicadores.
+### Reconciliação dos indicadores
 
-O PBIP foi salvo e reaberto; depois de ajustes visuais, foi aberto novamente. Não há evidência de um novo salvamento posterior aos últimos ajustes, portanto a persistência dessas alterações visuais não está confirmada.
+A diferença foi reconciliada usando o snapshot local indicado no manifesto (`snapshot-cc577a9d48b9fb090f0d2e7b`). A tabela `FatoCAT` contém 624.852 linhas, e seu hash corresponde ao manifesto. A medida `Registros de CAT` é `COUNTROWS(FatoCAT)`. O filtro fixo da página usa `DimCalendario[AnoMes]` e seleciona janeiro a setembro de 2026. A contagem por `data_acidente` reproduz 624.843 registros nesse período e 9 registros com ocorrência em outubro parcial. Assim, 624.843 + 9 = 624.852.
+
+A classificação anatômica também reconcilia: janeiro a setembro tem 525.062 elegíveis e 99.781 não elegíveis; outubro parcial tem 8 elegíveis e 1 não elegível. No conjunto integral, isso resulta em 525.070 elegíveis e 99.782 não elegíveis. A cobertura exibida como 84% é arredondada; a diferença entre o total integral e o cartão da página decorre de contextos de ocorrência distintos, não de alteração das regras ou deduplicação.
+
+O estado consolidado foi salvo e o Power BI Desktop foi fechado. O PBIP foi reaberto sem erro; a atualização completa terminou sem erros, os visuais renderizaram e o projeto foi salvo após a atualização. A persistência foi confirmada nesse ciclo. A navegação aos destinos indisponíveis ainda apresenta limitações de legibilidade e o foco/acessibilidade não foram homologados integralmente.
 
 ## Verificações realizadas e não realizadas
 
-**Verificado:** inspeção estrutural das páginas de laboratório e dos dois bookmarks; alternância manual de expansão/recolhimento com o filtro `Doença` (17.605); navegação ao destino, ausência da seleção da origem no destino e preservação da seleção após retorno; aparição visual de tooltip para `LAB · Consolidada`; salvamento e reabertura do PBIP, incluindo reabertura posterior aos ajustes visuais; três capturas Desktop a 40% com painéis recolhidos; verificação do total de snapshot e dos indicadores listados acima. A suíte `tests.test_exportar_documentos.py` concluiu 19 testes com sucesso.
+**Verificado anteriormente:** inspeção estrutural das páginas de laboratório e bookmarks; expansão e recolhimento com o filtro `Doença` (17.605); navegação observada para destinos experimentais, incluindo ida e volta; destino sem herdar a seleção da origem e retorno mantendo a seleção local; tooltip de `LAB · Consolidada`; revisão independente do contraste do botão de retorno, remoção da duplicata visual 310 e `tabOrder` distintos; três capturas Desktop do laboratório a 40% com painéis recolhidos; reconciliação do snapshot e do recorte acima. A suíte `tests.test_exportar_documentos.py` concluiu 19 testes com sucesso.
 
-**Não comprovado nesta homologação:** teste de rotas em outros estados e destinos; compartilhamento de filtros entre páginas (não implementado); foco e acessibilidade por teclado; acessibilidade dos nomes dos ícones e validação completa de acessibilidade; navegação por cada ícone; confirmação de que a captura corresponde às alterações visuais mais recentes; persistência dos ajustes visuais após novo salvamento; atualização completa do modelo; regressão abrangente do PBIP; desempenho; conclusão da revisão independente. O Gitleaks passou sobre a versão preparada; deve ser repetido antes do commit sobre o conteúdo definitivo. Não se declara aprovação dos itens ainda não comprovados.
+**Concluído nesta consolidação:** página única, renderização dos visuais e indicadores, toggle do menu com filtro `Doença`, salvamento, fechamento, reabertura e atualização completa; as duas capturas finais foram revisadas. A revisão independente pós-Desktop não apontou bloqueios para o encerramento técnico no escopo de página única.
+
+**Fora do escopo ou ainda não homologado:** rotas para páginas analíticas reais (ainda não construídas); sincronização de filtros entre páginas; foco e acessibilidade integral por teclado; legibilidade de alguns destinos indisponíveis; contraste e avaliação estética definitivos; associação do recurso SVG colorido após o Desktop remover seu registro. As páginas reais e a sincronização de filtros serão definidas e testadas na Fase 4.3. A conclusão técnica desta fase não significa aprovação estética.
 
 ## Pendências e recomendação
 
-- Definir e implementar como a navegação deverá compartilhar os filtros pertinentes, sem alterar os filtros que não devam ser propagados.
-- Testar rotas e estados ainda não cobertos, além de registrar para cada fluxo a seleção de origem, o estado no destino e o estado após retorno.
-- Reconciliar a diferença de 9 registros entre o snapshot verificado e o cartão de registros antes de atestar os indicadores.
-- Confirmar que as capturas foram produzidas após as alterações visuais mais recentes e salvar/fechar/reabrir para comprovar a persistência final.
-- Homologar no Power BI Desktop todos os estados visuais, tooltips e rotas planejadas.
-- Completar a avaliação de acessibilidade e revisar as setas semelhantes para ações diferentes.
-- Revisar os ícones quanto a clareza e acessibilidade e submeter a aparência à avaliação humana.
+- Acompanhar com o usuário a avaliação de foco, contraste e identidade visual; não declarar aprovação estética nesta fase.
+- Na Fase 4.3, criar destinos analíticos apenas quando suas páginas reais estiverem definidas e prontas, conectar então os itens de navegação e homologar o contexto de filtros.
 
-O menu permanece um laboratório; a identidade visual não está definitivamente aprovada. A Fase 4.2.1 não deve ser considerada tecnicamente concluída até que os critérios de navegação e contexto de filtro sejam demonstrados com evidências suficientes.
+O encerramento técnico da Fase 4.2.1 está concluído para a página única `Visão geral`. Permanecem as ressalvas visuais e de acessibilidade descritas acima. A navegação para destinos analíticos e a sincronização de filtros entre páginas serão definidas e homologadas na Fase 4.3, quando essas páginas existirem. A identidade visual continua sujeita à avaliação do usuário.
 
 ## Referências técnicas
 
@@ -65,7 +77,9 @@ O menu permanece um laboratório; a identidade visual não está definitivamente
 
 ### Atualização da revisão independente
 
-A revisão independente considerou adequado o contraste do botão de retorno com fundo preto opaco e texto branco, observados no Desktop. A captura `menu-navegacao.png` foi substituída após esse ajuste, mantendo 40% de escala. A duplicata visual 310 foi removida e os 12 controles receberam valores `tabOrder` distintos. Duas setas para ações diferentes ainda são semelhantes e podem causar ambiguidade.
+A revisão independente pós-homologação no Desktop examinou a consolidação de página única, as duas capturas finais, a atualização e a documentação. Não identificou bloqueios para encerrar tecnicamente o escopo da Fase 4.2.1. Ressalvou que foco/acessibilidade e contraste não foram homologados integralmente e que a avaliação estética permanece com o usuário. A legibilidade de indicações para destinos indisponíveis também merece revisão antes de conectar páginas reais.
+
+Na etapa experimental anterior, a revisão considerou adequado o contraste do botão de retorno com fundo preto opaco e texto branco, observados no Desktop. A captura `menu-navegacao.png` foi substituída após esse ajuste, mantendo 40% de escala. A duplicata visual 310 foi removida e os 12 controles receberam valores `tabOrder` distintos. Duas setas para ações diferentes ainda são semelhantes e podem causar ambiguidade.
 
 Os cliques aparentes que levaram a destinos inesperados decorreram da automação por coordenadas selecionar outro objeto. Com a ação de destino selecionada, os retestes abriram `Início`, B e C corretamente; também foram observadas as rotas para `LAB · Consolidada` e ida/volta experimental. Não há defeito de rota confirmado. As capturas a 40% não mostram filtro ativo nem o tooltip, embora o tooltip de `LAB · Consolidada` tenha sido observado separadamente no Desktop. Ainda falta confirmar que as capturas refletem as alterações mais recentes.
 

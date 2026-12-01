@@ -29,7 +29,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
@@ -45,9 +45,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#25292B'"
+                      "Value": "'#E95D28'"
                     }
                   }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "55D"
                 }
               }
             }
@@ -227,28 +234,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "tooltip": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Destino experimental vazio: Início (sem visuais)'"
-                }
-              }
-            },
-            "type": {
-              "expr": {
-                "Literal": {
-                  "Value": "'PageNavigation'"
-                }
-              }
-            },
-            "navigationSection": {
-              "expr": {
-                "Literal": {
-                  "Value": "'inicio'"
+                  "Value": "false"
                 }
               }
             }
