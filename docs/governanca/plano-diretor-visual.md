@@ -159,6 +159,18 @@ A arquitetura definitiva de todas as páginas não precisa ser estabelecida nest
 - O componente pode ser reutilizado nas próximas páginas.
 - O acabamento visual é submetido à avaliação humana.
 
+### Registro de execução — Fase 4.2.1
+
+Foi montado um laboratório PBIR com a página `LAB · Menu funcional`, botões de navegação para páginas do relatório e bookmarks que alternam a visibilidade dos elementos do menu. A página `LAB · Teste de retorno` serve para verificar a volta à origem. A existência dessas definições foi conferida nos arquivos PBIR; isso é evidência estrutural, não substitui a homologação funcional de cada rota ou estado.
+
+Na navegação manual observada no Power BI Desktop, expansão e recolhimento foram testados com `Doença` selecionada (17.605 registros), e o estado permaneceu na origem após ida e volta. O destino abriu sem receber a seleção da origem: o filtro é local à página, portanto a expectativa de transportar seu contexto não foi atendida. Um tooltip de `LAB · Consolidada` apareceu visualmente. Foram geradas capturas do menu recolhido, expandido e da navegação a 40%, com os painéis de edição recolhidos. O PBIP foi reaberto após salvar e reaberto novamente após ajustes visuais; não está comprovado um salvamento dos últimos ajustes. A identidade visual não foi aprovada definitivamente.
+
+O snapshot foi verificado com 624.852 registros, enquanto o cartão exibiu 624.843, cobertura de 84% e 99.781 não elegíveis. A divergência de 9 registros ainda precisa ser reconciliada. A suíte de exportação documental teve 19 testes aprovados. O Gitleaks passou sobre a versão preparada; deve ser repetido sobre o conteúdo definitivo antes do commit.
+
+Ainda não foram comprovados testes de todas as rotas, propagação dos filtros, todos os tooltips, estados acessíveis, navegação por ícones, comportamento responsivo, acessibilidade, persistência dos ajustes visuais após novo salvamento, reconciliação da divergência ou regressão completa. O Gitleaks precisa ser repetido sobre o conteúdo definitivo antes do commit. O resultado e as pendências estão consolidados em [relatório da Fase 4.2.1](../relatorios/fases/fase-4-2-1.md).
+
+Na revisão independente, o contraste do botão de retorno com fundo preto opaco e texto branco foi aceito e validado no Desktop. A duplicata visual 310 foi removida e os 12 controles receberam `tabOrder` distintos. Retestes com o botão correto selecionado abriram `Início`, B e C; os destinos divergentes registrados antes foram causados pela automação por coordenadas selecionar outro objeto, e não confirmam defeito de rota. Também foram observadas as rotas para `LAB · Consolidada` e ida/volta experimental. Permanecem duas setas semelhantes para ações diferentes. Acessibilidade completa, compartilhamento de filtros, testes das rotas em outros estados e confirmação de captura após os últimos ajustes continuam pendentes.
+
 ## 5. Fase 4.2.2 — Cartões, filtros e componentes analíticos reutilizáveis
 
 ### Objetivo
@@ -597,7 +609,7 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 | Fase | Descrição | Situação inicial |
 |---|---|---|
 | 4.1.1 | Consolidação da direção visual | Encerrada tecnicamente |
-| 4.2.1 | Menu lateral funcional e iconografia | Próxima etapa |
+| 4.2.1 | Menu lateral funcional e iconografia | Parcial; compartilhamento de filtros, acessibilidade completa, demais estados de rotas e confirmação das capturas pendentes; avaliação estética reservada ao usuário |
 | 4.2.2 | Cartões, filtros e componentes | Planejada |
 | 4.2.3 | Representação anatômica interativa | Planejada |
 | 4.2.4 | Design System e backgrounds | Planejada |

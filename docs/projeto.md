@@ -56,6 +56,8 @@ Na Fase 3.1, o usuário autorizou a adoção provisória do cenário B, o recort
 
 ## Pipeline e modelo
 
+- **Fase 4.2.1 — laboratório de menu lateral em validação parcial.** Com o botão de destino selecionado, retestes abriram `Início`, B e C corretamente; os resultados divergentes anteriores decorreram da automação por coordenadas selecionar outro objeto. A duplicata visual 310 foi removida e os 12 controles receberam `tabOrder` distintos. Permanecem pendentes compartilhamento de filtros, acessibilidade completa, rotas em outros estados e confirmação de captura após os últimos ajustes. A identidade visual ainda não foi aprovada. [Relatório](relatorios/fases/fase-4-2-1.md) · [Plano diretor](governanca/plano-diretor-visual.md)
+
 - **Fase 4.1.1 — proposta consolidada para avaliação.** O usuário definiu estilo B com distribuição inspirada em C. O menu é estático; expansão, navegação, tooltips, seleção, bookmarks e contexto de filtros foram transferidos à Fase 4.2. [Relatório](relatorios/fases/fase-4-1-1.md) · [Fundo experimental](design/consolidacao/background.md) · [Iconografia](design/consolidacao/iconografia.md)
 
 - **Fase 4.1 — propostas experimentais disponíveis para escolha humana.** Três páginas comparáveis usam o mesmo modelo, com menus e anatomia conceituais. Nenhuma identidade foi aprovada; legibilidade e interações completas permanecem pendentes. [Relatório](relatorios/fases/fase-4-1.md) · [Comparação e capturas](design/propostas-identidade-visual.md)

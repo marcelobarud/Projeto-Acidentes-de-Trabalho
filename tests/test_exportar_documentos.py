@@ -389,6 +389,9 @@ class ExportarDocumentosTests(unittest.TestCase):
             "docs/design/capturas/consolidada.png",
             "docs/design/capturas/consolidada-menu.png",
             "docs/design/capturas/consolidada-filtros.png",
+            "docs/design/capturas/menu-recolhido.png",
+            "docs/design/capturas/menu-expandido.png",
+            "docs/design/capturas/menu-navegacao.png",
             "docs/design/consolidacao/fundo-comum.svg",
             "docs/design/consolidacao/fundo-comum.png",
             "docs/design/consolidacao/icones.svg",
@@ -425,6 +428,9 @@ class ExportarDocumentosTests(unittest.TestCase):
             "docs/design/capturas/consolidada.png",
             "docs/design/capturas/consolidada-menu.png",
             "docs/design/capturas/consolidada-filtros.png",
+            "docs/design/capturas/menu-recolhido.png",
+            "docs/design/capturas/menu-expandido.png",
+            "docs/design/capturas/menu-navegacao.png",
             "docs/design/consolidacao/fundo-comum.svg",
             "docs/design/consolidacao/fundo-comum.png",
             "docs/design/consolidacao/icones.svg",
@@ -432,6 +438,7 @@ class ExportarDocumentosTests(unittest.TestCase):
         for caminho in autorizadas:
             self.put(caminho, f"captura-{caminho[-5]}.png")
         self.put("docs/design/capturas/outra.png", "arbitraria")
+        self.put("docs/design/capturas/menu-futuro.png", "nao autorizada")
         self.put("docs/design/referencias/referencia-externa.png", "terceiro")
         self.put("powerbi/CAT 2026.Report/preview.png", "interno")
         self.put("powerbi/CAT 2026.pbip", "pbip")

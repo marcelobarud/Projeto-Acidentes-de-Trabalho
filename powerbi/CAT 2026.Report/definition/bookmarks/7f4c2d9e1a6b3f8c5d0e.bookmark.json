@@ -1,0 +1,82 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Recolher menu LAB",
+  "name": "7f4c2d9e1a6b3f8c5d0e",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "00000000000000000026",
+      "00000000000000000031",
+      "00000000000000000032",
+      "00000000000000000033",
+      "00000000000000000034",
+      "00000000000000000035",
+      "00000000000000000036",
+      "00000000000000000042"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "lab_menu_funcional",
+    "sections": {
+      "lab_menu_funcional": {
+        "visualContainers": {
+          "00000000000000000036": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "00000000000000000034": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "00000000000000000033": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "00000000000000000035": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "00000000000000000026": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "00000000000000000032": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "00000000000000000042": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "00000000000000000031": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

@@ -35,6 +35,11 @@
           "name": "cat-visao-geral-20261201.svg",
           "path": "cat-visao-geral-20261201.svg",
           "type": "Image"
+        },
+        {
+          "name": "cat-visao-geral-neutro-20261201.svg",
+          "path": "cat-visao-geral-neutro-20261201.svg",
+          "type": "Image"
         }
       ]
     }
