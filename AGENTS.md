@@ -4,6 +4,7 @@
 
 - Este portfólio analisa acidentes de trabalho no Brasil com fontes públicas oficiais. Python prepara os dados. Power BI em PBIP, com Deneb como opção inicial, é a camada analítica. O projeto é versionado com Git e GitHub.
 - Leia [docs/projeto.md](docs/projeto.md), o relatório da fase e os documentos pertinentes. Inspecione a branch, o HEAD, o índice e as alterações locais antes de editar. Preserve o trabalho do usuário.
+- Consulte o [plano diretor visual](docs/governanca/plano-diretor-visual.md) antes de executar as próximas fases; cada etapa depende de direcionamento do usuário.
 - Trabalhe por incrementos autorizados. Prefira soluções simples, reproduzíveis e justificadas. Registre hipóteses, evidências, recomendações, decisões aprovadas e falhas de validação com estados distintos.
 - O PBIP existente é uma prova de conceito. Preserve a ideia da visualização anatômica e a possibilidade de expandir as análises. Geometria, tecnologia, layout e implementação podem evoluir em fases autorizadas.
 - Consulte o [DESIGN.md](DESIGN.md) em tarefas que envolvam interfaces ou componentes visuais.

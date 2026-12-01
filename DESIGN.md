@@ -2,6 +2,8 @@
 
 Este documento orienta a futura interface do painel de acidentes de trabalho. A silhueta anatômica é o ponto de entrada da análise. Filtros, indicadores e tabelas devem ajudar a interpretar os registros de CAT e a cobertura do recorte. Consulte este guia e as referências locais ao iniciar uma tarefa de interface.
 
+A sequência de desenvolvimento visual e homologação está no [plano diretor](docs/governanca/plano-diretor-visual.md); o início de cada fase depende de direcionamento do usuário.
+
 ## Referências locais
 
 As capturas são de terceiros e ficam em `docs/design/referencias/` para consulta neste workspace. A pasta é ignorada pelo Git enquanto os direitos de redistribuição estiverem pendentes. Os caminhos abaixo seguem a ordem dos anexos e servem para localizar os arquivos nas próximas etapas.
