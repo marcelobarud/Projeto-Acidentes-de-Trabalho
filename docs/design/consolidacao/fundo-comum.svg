@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Fundo comum experimental CAT</title>
+  <desc id="descricao">Superfície marfim clara com área lateral grafite e linha sutil de separação do cabeçalho. Nenhum indicador, filtro ou botão é incorporado.</desc>
+  <rect width="1920" height="1200" fill="#F4F1EB"/>
+  <rect x="0" y="0" width="92" height="1200" fill="#25292B"/>
+  <path d="M120 150 H1892" fill="none" stroke="#DED8CF" stroke-width="1"/>
+</svg>

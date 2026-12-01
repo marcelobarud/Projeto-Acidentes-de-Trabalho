@@ -1,6 +1,45 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
   "themeCollection": {},
-  "resourcePackages": [],
-  "publicCustomVisuals": []
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "cat-anatomia-20261201.svg",
+          "path": "cat-anatomia-20261201.svg",
+          "type": "Image"
+        },
+        {
+          "name": "cat-detalhes-20261201.svg",
+          "path": "cat-detalhes-20261201.svg",
+          "type": "Image"
+        },
+        {
+          "name": "cat-filtros-20261201.svg",
+          "path": "cat-filtros-20261201.svg",
+          "type": "Image"
+        },
+        {
+          "name": "cat-menu-20261201.svg",
+          "path": "cat-menu-20261201.svg",
+          "type": "Image"
+        },
+        {
+          "name": "cat-tendencia-20261201.svg",
+          "path": "cat-tendencia-20261201.svg",
+          "type": "Image"
+        },
+        {
+          "name": "cat-visao-geral-20261201.svg",
+          "path": "cat-visao-geral-20261201.svg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "publicCustomVisuals": [
+    "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+  ]
 }

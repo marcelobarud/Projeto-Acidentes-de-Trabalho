@@ -14,6 +14,14 @@ As capturas são de terceiros e ficam em `docs/design/referencias/` para consult
 
 ## Diretrizes do painel
 
+### Direcionamento aprovado em 1º de dezembro de 2026
+
+O usuário escolheu combinar o estilo e a identidade cromática da proposta B refinada com a distribuição analítica da C refinada. Esta orientação substitui a conclusão das três propostas como alternativas independentes; suas páginas permanecem no histórico. A página consolidada, seus detalhes de espaçamento, menu e aplicação dos tokens permanecem experimentais e sujeitos à avaliação visual.
+
+Em ajuste de escopo posterior, o usuário transferiu para a Fase 4.2 expansão e recolhimento, navegação entre páginas, tooltips, estados de seleção, bookmarks e preservação do contexto de filtros. O menu desta fase é estático; os ícones de expansão e filtro foram ocultados para não sugerir ações disponíveis. Os nomes permanecem agrupados no topo do rail e não estão alinhados individualmente aos ícones, limitação registrada para a evolução. A aprovação estética não foi concedida.
+
+A navegação deve ser compacta e expansível, com iconografia consistente, áreas acessíveis e identificação da página ativa. Estados ou ações ainda não implementados devem ser documentados, sem representação enganosa. A anatomia permanece bidimensional, com aparência tridimensional como objetivo futuro. O conceito de fundo separa estrutura comum de visuais e controles dinâmicos; sua replicação depende de aprovação. Fontes editáveis e documentação estão em `docs/design/consolidacao/`.
+
 - **Requisitos.** Interface limpa com identidade própria, componentes reutilizáveis e navegação funcional nos estados recolhido e expandido. A silhueta permanece central. Validar as propostas definitivas com o usuário.
 - **Preferências.** Aparência de produto digital, página maior que os protótipos anteriores e uso prioritário da área disponível para análise.
 - **Navegação lateral retrátil.** Manter as mesmas rotas e a mesma ordem nos dois estados. No recolhido, usar ícones reconhecíveis, nomes acessíveis e dicas textuais. No expandido, mostrar ícone e rótulo. Destacar a página ativa com mais de um sinal visual e preservar o contexto dos filtros ao alternar o menu.
@@ -23,6 +31,12 @@ As capturas são de terceiros e ficam em `docs/design/referencias/` para consult
 - **Identidade própria.** Usar as capturas como referência de organização e interação. Escolher gráficos, métricas, arranjos e cores com base no objetivo do painel de CAT e nas características dos dados. Criar composições próprias, sem replicar layouts ou paletas das referências.
 
 ## Propostas experimentais da Fase 4.1
+
+### Diagnóstico para o refinamento da Fase 4.1.1
+
+A avaliação do usuário identificou aparência convencional, cartões pouco integrados, navegação simplificada, segmentações dominantes e excesso de tabelas. As referências sugerem uma interface composta por módulos, hierarquia tipográfica forte, navegação reconhecível, cores usadas seletivamente e gráficos variados. O Knowvio reúne navegação agrupada, indicadores compactos e controles junto aos módulos; o Finexy combina rail estreito, cartões de diferentes proporções e um acento pontual; o painel semanal reforça agrupamentos, padrões repetidos e controles contextuais. Esses princípios orientam uma solução original para os dados da CAT, sem copiar os layouts ou valores das referências.
+
+Para as experiências desta fase, considere escala de espaçamento coerente, áreas clicáveis e estados de foco, superfícies e bordas consistentes, além de contexto temporal e denominadores visíveis. A identidade, paleta, tipografia, composição e tecnologia anatômica definitivas continuam pendentes de aprovação humana.
 
 As páginas LAB no relatório `powerbi/CAT 2026.pbip` registram três direções experimentais para comparação, com capturas diretas e teste do filtro de tipo. Nenhuma proposta, token, navegação ou dimensão está aprovada como padrão definitivo. Ver [comparação e limitações](docs/design/propostas-identidade-visual.md).
 

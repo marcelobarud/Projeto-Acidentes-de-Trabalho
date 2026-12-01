@@ -1,5 +1,21 @@
 # Fase 4.1 — propostas experimentais de identidade visual
 
+## Diagnóstico para a Fase 4.1.1
+
+O usuário considerou as versões abaixo excessivamente convencionais: cartões isolados, quatro segmentações tradicionais em linha, menu textual, predomínio de tabelas e integração visual insuficiente. A organização modular e o tamanho das páginas foram aproveitados como pontos de partida, sem aprovação de identidade definitiva.
+
+| Referência local | Características observadas | Oportunidade de refinamento |
+|---|---|---|
+| Knowvio | Menu lateral agrupado, cartões compactos, série temporal e controle junto ao conteúdo. | Agrupar navegação e controles e criar módulos mais coesos. |
+| Finexy | Rail compacto, hierarquia forte, cartões de tamanhos variados e acento cromático pontual. | Variar proporções e hierarquia, sem reproduzir finanças, paleta ou layout. |
+| Relatórios semanais | Navegação identificável, indicadores com pequenos gráficos e variedade de painéis analíticos. | Combinar série, distribuição e ranking com propósito analítico e reduzir tabelas. |
+
+A referência anatômica mostra apenas uma vista frontal neutra, com volume e iluminação difusa; a vista dorsal deve ser concebida e validada separadamente. Nenhuma das imagens de terceiros é redistribuída com o projeto.
+
+### Alternativas tecnológicas consideradas
+
+Segmentações e gráficos nativos oferecem integração e manutenção simples, embora exijam atenção ao acabamento e à legibilidade. [Deneb](https://deneb.guide/enterprise) permite compor gráficos em Vega/Vega-Lite e é distribuído sob licença MIT; sua edição AppSource é certificada, mas uma especificação própria ainda exige manutenção e teste de renderização e interação. SVG é apropriado para geometria bidimensional sem interação automática e depende de validação de suporte e acessibilidade. [HTML Content](https://html-content.com/enterprise) oferece edições com restrições distintas: a Secure sanitiza conteúdo e a Regular tem permissões mais amplas. Não é necessário introduzir dependência paga; tampouco se deve presumir que certificação resolve adequação analítica ou visual. A [Microsoft documenta requisitos e limitações para publicação na Web](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-publish-to-web); a compatibilidade concreta das escolhas deverá ser testada antes de qualquer publicação autorizada.
+
 **Estado:** estrutura PBIR revisada; as três capturas diretas foram geradas e inspecionadas. As identidades seguem experimentais; nenhuma foi aprovada como padrão.
 
 ## Relatório, modelo e conteúdo comparável

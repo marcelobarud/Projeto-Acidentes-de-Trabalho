@@ -380,6 +380,18 @@ class ExportarDocumentosTests(unittest.TestCase):
             "docs/design/capturas/proposta-a.png",
             "docs/design/capturas/proposta-b.png",
             "docs/design/capturas/proposta-c.png",
+            "docs/design/capturas/refinamento-a.png",
+            "docs/design/capturas/refinamento-b.png",
+            "docs/design/capturas/refinamento-c.png",
+            "docs/design/capturas/refinamento-a-detalhe.png",
+            "docs/design/capturas/refinamento-b-detalhe.png",
+            "docs/design/capturas/refinamento-c-detalhe.png",
+            "docs/design/capturas/consolidada.png",
+            "docs/design/capturas/consolidada-menu.png",
+            "docs/design/capturas/consolidada-filtros.png",
+            "docs/design/consolidacao/fundo-comum.svg",
+            "docs/design/consolidacao/fundo-comum.png",
+            "docs/design/consolidacao/icones.svg",
         }
         module = self.load_exporter()
         for caminho in autorizadas:
@@ -389,6 +401,8 @@ class ExportarDocumentosTests(unittest.TestCase):
         recusadas = {
             "docs/design/capturas/outra.png",
             "docs/design/referencias/referencia-externa.png",
+            "docs/design/consolidacao/outro.svg",
+            "docs/design/consolidacao/outro.png",
             "docs/design/proposta-a.png",
             "powerbi/CAT 2026.Report/preview.png",
             "powerbi/CAT 2026.pbip",
@@ -397,11 +411,23 @@ class ExportarDocumentosTests(unittest.TestCase):
             with self.subTest(caminho=caminho):
                 self.assertFalse(module.is_document(caminho))
 
-    def test_exporta_apenas_as_tres_capturas_autorizadas(self) -> None:
+    def test_exporta_apenas_as_capturas_autorizadas(self) -> None:
         autorizadas = (
             "docs/design/capturas/proposta-a.png",
             "docs/design/capturas/proposta-b.png",
             "docs/design/capturas/proposta-c.png",
+            "docs/design/capturas/refinamento-a.png",
+            "docs/design/capturas/refinamento-b.png",
+            "docs/design/capturas/refinamento-c.png",
+            "docs/design/capturas/refinamento-a-detalhe.png",
+            "docs/design/capturas/refinamento-b-detalhe.png",
+            "docs/design/capturas/refinamento-c-detalhe.png",
+            "docs/design/capturas/consolidada.png",
+            "docs/design/capturas/consolidada-menu.png",
+            "docs/design/capturas/consolidada-filtros.png",
+            "docs/design/consolidacao/fundo-comum.svg",
+            "docs/design/consolidacao/fundo-comum.png",
+            "docs/design/consolidacao/icones.svg",
         )
         for caminho in autorizadas:
             self.put(caminho, f"captura-{caminho[-5]}.png")

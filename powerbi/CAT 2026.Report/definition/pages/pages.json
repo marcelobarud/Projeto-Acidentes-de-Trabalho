@@ -4,7 +4,11 @@
     "inicio",
     "lab_proposta_a",
     "lab_proposta_b",
-    "lab_proposta_c"
+    "lab_proposta_c",
+    "refinamento_a",
+    "refinamento_b",
+    "refinamento_c",
+    "lab_consolidada"
   ],
-  "activePageName": "lab_proposta_c"
+  "activePageName": "lab_consolidada"
 }

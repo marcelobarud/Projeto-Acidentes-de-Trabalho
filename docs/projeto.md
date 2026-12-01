@@ -54,6 +54,8 @@ Na Fase 3.1, o usuário autorizou a adoção provisória do cenário B, o recort
 
 ## Pipeline e modelo
 
+- **Fase 4.1.1 — proposta consolidada para avaliação.** O usuário definiu estilo B com distribuição inspirada em C. O menu é estático; expansão, navegação, tooltips, seleção, bookmarks e contexto de filtros foram transferidos à Fase 4.2. [Relatório](relatorios/fases/fase-4-1-1.md) · [Fundo experimental](design/consolidacao/background.md) · [Iconografia](design/consolidacao/iconografia.md)
+
 - **Fase 4.1 — propostas experimentais disponíveis para escolha humana.** Três páginas comparáveis usam o mesmo modelo, com menus e anatomia conceituais. Nenhuma identidade foi aprovada; legibilidade e interações completas permanecem pendentes. [Relatório](relatorios/fases/fase-4-1.md) · [Comparação e capturas](design/propostas-identidade-visual.md)
 
 - **Fase 3.2.1 homologada tecnicamente nos contextos documentados.** O parâmetro vazio foi corrigido localmente; o PBIP principal foi salvo, reaberto e atualizado, com reconciliação DAX. As interações entre visuais seguem para a Fase 4.2. [Relatório complementar](relatorios/fases/fase-3-2-1.md) · [Configuração e atualização](arquitetura/modelo-dimensional-cat-2026.md#atualizar-em-outro-computador)

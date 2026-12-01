@@ -32,6 +32,18 @@ IMAGE_DOCUMENTS = {
     "docs/design/capturas/proposta-a.png",
     "docs/design/capturas/proposta-b.png",
     "docs/design/capturas/proposta-c.png",
+    "docs/design/capturas/refinamento-a.png",
+    "docs/design/capturas/refinamento-b.png",
+    "docs/design/capturas/refinamento-c.png",
+    "docs/design/capturas/refinamento-a-detalhe.png",
+    "docs/design/capturas/refinamento-b-detalhe.png",
+    "docs/design/capturas/refinamento-c-detalhe.png",
+    "docs/design/capturas/consolidada.png",
+    "docs/design/capturas/consolidada-menu.png",
+    "docs/design/capturas/consolidada-filtros.png",
+    "docs/design/consolidacao/fundo-comum.svg",
+    "docs/design/consolidacao/fundo-comum.png",
+    "docs/design/consolidacao/icones.svg",
 }
 ROOT_TEXT_DOCS = {"readme", "agents", "license", "licence", "contributing", "changelog", "security", "code_of_conduct"}
 SENSITIVE_NAMES = {"secret", "secrets", "segredo", "segredos", "credentials", "credenciais", "tokens",
