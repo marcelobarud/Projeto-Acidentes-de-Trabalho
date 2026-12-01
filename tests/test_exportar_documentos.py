@@ -375,6 +375,52 @@ class ExportarDocumentosTests(unittest.TestCase):
         self.assertFalse(module.is_document("docs/Ultimos_Documentos/docs/arquivo.md"))
         self.assertFalse(module.is_document("docs/Ultimos_Documentos.zip"))
 
+    def test_somente_capturas_autorizadas_entram_na_exportacao(self) -> None:
+        autorizadas = {
+            "docs/design/capturas/proposta-a.png",
+            "docs/design/capturas/proposta-b.png",
+            "docs/design/capturas/proposta-c.png",
+        }
+        module = self.load_exporter()
+        for caminho in autorizadas:
+            with self.subTest(caminho=caminho):
+                self.assertTrue(module.is_document(caminho))
+
+        recusadas = {
+            "docs/design/capturas/outra.png",
+            "docs/design/referencias/referencia-externa.png",
+            "docs/design/proposta-a.png",
+            "powerbi/CAT 2026.Report/preview.png",
+            "powerbi/CAT 2026.pbip",
+        }
+        for caminho in recusadas:
+            with self.subTest(caminho=caminho):
+                self.assertFalse(module.is_document(caminho))
+
+    def test_exporta_apenas_as_tres_capturas_autorizadas(self) -> None:
+        autorizadas = (
+            "docs/design/capturas/proposta-a.png",
+            "docs/design/capturas/proposta-b.png",
+            "docs/design/capturas/proposta-c.png",
+        )
+        for caminho in autorizadas:
+            self.put(caminho, f"captura-{caminho[-5]}.png")
+        self.put("docs/design/capturas/outra.png", "arbitraria")
+        self.put("docs/design/referencias/referencia-externa.png", "terceiro")
+        self.put("powerbi/CAT 2026.Report/preview.png", "interno")
+        self.put("powerbi/CAT 2026.pbip", "pbip")
+        self.commit("capturas de propostas")
+
+        self.assert_cli_ok(self.run_cli())
+        expected = set(autorizadas) | {"COMMIT.md"}
+        actual = {
+            path.relative_to(self.destination).as_posix()
+            for path in self.destination.rglob("*")
+            if path.is_file()
+        }
+        self.assertEqual(actual, expected)
+        self.assert_archive_matches_folder()
+
     def load_exporter(self):
         spec = importlib.util.spec_from_file_location(
             "exportar_documentos_under_test", SCRIPT

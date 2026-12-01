@@ -1,5 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
-  "pageOrder": ["inicio"],
-  "activePageName": "inicio"
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "inicio",
+    "lab_proposta_a",
+    "lab_proposta_b",
+    "lab_proposta_c"
+  ],
+  "activePageName": "lab_proposta_c"
 }

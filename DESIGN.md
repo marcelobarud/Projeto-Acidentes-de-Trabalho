@@ -22,7 +22,25 @@ As capturas são de terceiros e ficam em `docs/design/referencias/` para consult
 - **Consistência e limpeza.** Definir padrões de títulos, cartões, filtros, tabelas e estados de seleção, foco, ausência de dados e indisponibilidade. Usar rótulos curtos em português e hierarquia tipográfica discreta. Manter contraste e sinais textuais para estados e seleções.
 - **Identidade própria.** Usar as capturas como referência de organização e interação. Escolher gráficos, métricas, arranjos e cores com base no objetivo do painel de CAT e nas características dos dados. Criar composições próprias, sem replicar layouts ou paletas das referências.
 
-## Propostas para validar depois
+## Propostas experimentais da Fase 4.1
+
+As páginas LAB no relatório `powerbi/CAT 2026.pbip` registram três direções experimentais para comparação, com capturas diretas e teste do filtro de tipo. Nenhuma proposta, token, navegação ou dimensão está aprovada como padrão definitivo. Ver [comparação e limitações](docs/design/propostas-identidade-visual.md).
+
+| Proposta | Direção | Tokens PBIR experimentais | Composição e navegação experimental | Captura Desktop |
+|---|---|---|---|---|
+| A · Editorial contemporânea | Direção editorial, teal e grafite | Canvas `#F2F4F4`; texto `#20282E`; acento `#087E80`; apoio `#59636B`; superfície `#FFFFFF`; borda `#D8DEDF`; ativo `#006A68` | Faixa lateral estática de 64 px; cabeçalho e navegação textual; três cartões; série mensal, espaço anatômico e quatro tabelas analíticas. | [proposta-a.png](docs/design/capturas/proposta-a.png) |
+| B · Segurança industrial | Direção modular, laranja e grafite | Canvas `#F3F1EC`; texto `#202B31`; acento `#F26A21`; apoio `#566168`; superfície `#FFFFFF`; borda `#DED8CF`; destaque `#A84200` | Rail de 64 px e painel textual lateral de 220 px; três cartões; série mensal, espaço anatômico e quatro tabelas analíticas. | [proposta-b.png](docs/design/capturas/proposta-b.png) |
+| C · Observatório analítico | Direção analítica, azul | Canvas `#071A2B`; texto `#EAF2F7`; azul de superfície/menu `#102B42`; acento `#44B4D2`; apoio `#AFC4D2`; tabela/superfície branca; borda `#29485E` | Rail estático de 70 px e navegação textual no cabeçalho; série mensal, espaço anatômico, três cartões e quatro tabelas analíticas. | [proposta-c.png](docs/design/capturas/proposta-c.png) |
+
+As três páginas declaram 1920 × 1200 px e ajuste à largura. Os PBIR definem canvas, preenchimentos, bordas e cores por página/visual. A tipografia registrada inclui títulos de 32–36 pt, textos a partir de 16 pt e cartões 40/18 pt; conferir escala no Desktop, pois sua legibilidade em resoluções usuais ainda é questão aberta. Esses valores descrevem protótipos experimentais, não tokens globais aprovados. Cada página tem três cartões, uma linha mensal, quatro segmentações e quatro tabelas analíticas. A referência anatômica é provisória, tipográfica e composta por glifos; não representa dados nem permite seleção. Menus são caixas de texto estáticas: não navegam, não expandem/recolhem e não preservam filtros por interação.
+
+As três capturas mostram o PBIP com dados: **624.843 Registros de CAT**, **84,0% de cobertura da silhueta** e **99.781 registros não elegíveis**. O teste do filtro de tipo mostrou 17.605 registros com **Doença** selecionada e 624.843 ao limpar o filtro. As capturas foram feitas a 1366 × 720 px, com o relatório em 39% de zoom; textos e tabelas ficam pequenos nessa escala e a legibilidade em resoluções convencionais permanece limitada. Contraste acessível, foco por teclado, nomes acessíveis, tooltips, comportamento responsivo e interação do menu permanecem pendentes. Não inferir conformidade WCAG somente pelos HEX. O projeto foi salvo, fechado e reaberto, e o modelo atualizado por comando TMSL antes dos últimos ajustes textuais das páginas.
+
+### Referência anatômica complementar
+
+A referência enviada pelo usuário está em `docs/design/referencias/04-manequim-anatomico.jpg`, ignorada pelo Git e fora da exportação documental. Ela serve somente para avaliar proporções, volume aparente, iluminação e acabamento neutro. Os direitos de redistribuição não foram verificados. O placeholder das propostas A/B/C é próprio, baseado em texto e glifos; a referência não foi embutida nas páginas.
+
+## Proposta anatômica para validar depois
 
 ### Representação anatômica
 

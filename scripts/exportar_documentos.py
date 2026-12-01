@@ -28,6 +28,11 @@ STRUCTURED_DOCUMENTS = {
     "docs/dados/qualidade-cat-2026.json",
     "docs/dados/cenarios-cat-2026.json",
 }
+IMAGE_DOCUMENTS = {
+    "docs/design/capturas/proposta-a.png",
+    "docs/design/capturas/proposta-b.png",
+    "docs/design/capturas/proposta-c.png",
+}
 ROOT_TEXT_DOCS = {"readme", "agents", "license", "licence", "contributing", "changelog", "security", "code_of_conduct"}
 SENSITIVE_NAMES = {"secret", "secrets", "segredo", "segredos", "credentials", "credenciais", "tokens",
                    "microdados", "brutos", "raw", "temporarios", "tmp", "backup", "backups"}
@@ -80,6 +85,8 @@ def is_document(name):
     if any(part.startswith(".") or part.split(".")[0].casefold() in SENSITIVE_NAMES for part in parts):
         return False
     if name in STRUCTURED_DOCUMENTS:
+        return True
+    if name in IMAGE_DOCUMENTS:
         return True
     if len(parts) == 1:
         if path.stem.casefold() in ROOT_TEXT_DOCS and path.suffix.lower() in DOC_EXTENSIONS | {""}:

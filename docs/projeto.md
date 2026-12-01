@@ -54,6 +54,8 @@ Na Fase 3.1, o usuário autorizou a adoção provisória do cenário B, o recort
 
 ## Pipeline e modelo
 
+- **Fase 4.1 — propostas experimentais disponíveis para escolha humana.** Três páginas comparáveis usam o mesmo modelo, com menus e anatomia conceituais. Nenhuma identidade foi aprovada; legibilidade e interações completas permanecem pendentes. [Relatório](relatorios/fases/fase-4-1.md) · [Comparação e capturas](design/propostas-identidade-visual.md)
+
 - **Fase 3.2.1 homologada tecnicamente nos contextos documentados.** O parâmetro vazio foi corrigido localmente; o PBIP principal foi salvo, reaberto e atualizado, com reconciliação DAX. As interações entre visuais seguem para a Fase 4.2. [Relatório complementar](relatorios/fases/fase-3-2-1.md) · [Configuração e atualização](arquitetura/modelo-dimensional-cat-2026.md#atualizar-em-outro-computador)
 
 - **Fase 3.2.** As medidas e seus contextos estão no [catálogo DAX](arquitetura/catalogo-medidas-cat-2026.md). O [relatório original](relatorios/fases/fase-3-2.md) registra a situação ao fim da fase; a homologação técnica foi complementada na Fase 3.2.1, mantendo as interações visuais para a Fase 4.2.
@@ -94,6 +96,7 @@ Na Fase 3.1, o usuário autorizou a adoção provisória do cenário B, o recort
 | 2026-11-30 | Dedicar a primeira versão do dashboard a ocorrências de 2026, preservar os estudos de 2011–2025 e operar com Python/CSV na infraestrutura existente. | Aprovada pelo usuário na Fase 2.3.2 |
 | 2026-11-30 | Adotar composição B para a camada analítica e dois denominadores para a silhueta. | Aprovada em caráter provisório na Fase 3.1. A política de exclusão local segue pendente |
 | 2026-11-30 | Materializar a estrela no Python e fixar o snapshot dimensional no Power BI. Usar chave inteira estável apenas na dimensão anatômica, onde a redução do CSV foi medida. | Diretriz aprovada e implementada na Fase 3.1.1 |
+| 2026-12-01 | Manter três direções visuais experimentais comparáveis em páginas do mesmo relatório e preservar a escolha e eventual combinação para o usuário. | Implementada para avaliação; identidade definitiva pendente |
 
 Registre novas decisões na tabela com data, impacto e estado. Atualize as regras e os links nas seções correspondentes quando houver mudanças.
 
