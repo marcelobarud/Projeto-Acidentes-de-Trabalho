@@ -1,17 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "00000000000000000003",
   "position": {
     "x": 118,
     "y": 66,
-    "z": 4,
-    "width": 1450,
+    "z": 2000,
     "height": 64,
-    "tabOrder": 4
+    "width": 1450,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -22,10 +21,10 @@
                   {
                     "value": "Acidentes de trabalho",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontSize": "30pt",
-                      "color": "#25292B",
-                      "fontWeight": "bold"
+                      "fontSize": "32pt",
+                      "color": "#25292b"
                     }
                   }
                 ]
@@ -34,6 +33,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

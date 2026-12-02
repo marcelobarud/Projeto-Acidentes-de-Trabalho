@@ -1,21 +1,24 @@
 table DimSexo
+	lineageTag: 860622bb-6cf4-43a2-bda7-db1b16b1a5c4
 
 	column Chave
 		dataType: string
+		lineageTag: 5544164f-9d37-44f7-a25b-fe22a0c4c9d9
 		summarizeBy: none
 		sourceColumn: Chave
 
 	column Rotulo
 		dataType: string
+		lineageTag: dcb272c8-58e1-4d51-8ee5-1f6c05a4ecf2
 		summarizeBy: none
 		sourceColumn: Rotulo
 
 	column sexo_original
 		dataType: string
+		lineageTag: 73489119-c3e5-4a09-b6b0-72e7f4c0d80d
 		summarizeBy: none
 		sourceColumn: sexo_original
 
 	partition DimSexo = m
 		mode: import
-		source =
-				#"DimSexoFonte"
+		source = #"DimSexoFonte"

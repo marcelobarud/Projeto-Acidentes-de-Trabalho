@@ -1,26 +1,30 @@
 table DimCNAE
+	lineageTag: 3285cb59-8cb2-4ce2-b624-fd6662f9ec7f
 
 	column Chave
 		dataType: string
+		lineageTag: 3350a26b-bb41-4eb1-b437-34a5923a8d47
 		summarizeBy: none
 		sourceColumn: Chave
 
 	column Rotulo
 		dataType: string
+		lineageTag: ff2e433c-3f7a-4292-beda-617539897efd
 		summarizeBy: none
 		sourceColumn: Rotulo
 
 	column cnae_codigo
 		dataType: string
+		lineageTag: 492fbdea-1860-4cfb-8f35-976a77c1c023
 		summarizeBy: none
 		sourceColumn: cnae_codigo
 
 	column SituacaoCodigo
 		dataType: string
+		lineageTag: 0f752c07-b5e2-495a-a748-5148ecb6cbff
 		summarizeBy: none
 		sourceColumn: SituacaoCodigo
 
 	partition DimCNAE = m
 		mode: import
-		source =
-				#"DimCNAEFonte"
+		source = #"DimCNAEFonte"

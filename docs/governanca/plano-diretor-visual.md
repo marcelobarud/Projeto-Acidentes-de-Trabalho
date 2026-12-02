@@ -39,7 +39,7 @@ A direção visual escolhida combina:
 - Navegação lateral compacta e expansível.
 - Iconografia vetorial consistente.
 - Backgrounds reutilizáveis.
-- Representação anatômica bidimensional com aparência tridimensional.
+- Representação anatômica original, preservada como base funcional; aparência tridimensional retirada do escopo da Fase 4.2.3.
 
 A direção geral está estabelecida, mas o acabamento definitivo dos componentes permanece em desenvolvimento.
 
@@ -234,79 +234,41 @@ O Performance Analyzer foi executado uma vez: HTML 279–280 ms, linha nativa 33
 
 ## 6. Fase 4.2.3 — Representação anatômica interativa
 
-### Objetivo
+### Direcionamento do usuário
 
-Desenvolver o principal diferencial visual e analítico do projeto: uma representação interativa do corpo humano.
-
-### Diretriz visual
-
-A representação deverá ser bidimensional, com aparência tridimensional obtida por recursos como:
-
-- Volume aparente.
-- Gradientes.
-- Sombreamento.
-- Iluminação.
-- Geometria anatômica.
-- Acabamento neutro.
-
-Não desenvolver um objeto tridimensional real como requisito desta fase.
-
-Utilizar a imagem de referência do manequim fornecida pelo usuário como orientação estética.
+O usuário interrompeu as experimentações de uma nova geometria anatômica, considerou os resultados insatisfatórios e confirmou como aceitável a representação que já existia antes da fase. Essa geometria foi preservada e a exigência tridimensional retirada. Após homologação manual e ajustes feitos pelo usuário diretamente no relatório, o usuário confirmou que o resultado atual está correto. A fase está encerrada tecnicamente; o aceite geral não enumera separadamente todos os cenários de interação nem constitui aprovação da identidade estética global.
 
 ### Escopo
 
-- Representação frontal.
-- Representação dorsal.
-- Segmentação anatômica.
-- Associação entre regiões visuais e categorias da dimensão anatômica.
-- Intensidade cromática orientada pelos dados.
-- Legenda.
-- Tooltips.
-- Seleção de regiões.
-- Limpeza da seleção.
-- Filtragem cruzada.
-- Integração com os demais componentes.
-- Estados de destaque e seleção.
-- Adaptação a diferentes contextos analíticos.
+Inspecionar o visual existente e completar apenas o que estiver pendente, preservando a página única `Visão geral`, o menu funcional, os cartões HTML, os filtros e gráficos, o modelo semântico e a configuração local do snapshot. Não reconstruir componentes que já funcionem corretamente.
 
-Avaliar Deneb, SVG ou soluções híbridas, considerando as possibilidades reais de integração com o Power BI.
+- Vistas anterior e posterior da representação existente.
+- Mapeamento de regiões para categorias anatômicas.
+- Intensidade cromática orientada pelos dados e legenda quantitativa.
+- Seleção de regiões, seleção múltipla quando viável e limpeza da seleção.
+- Tooltips, filtragem cruzada e resposta aos filtros externos.
+- Integração com os demais componentes e aproveitamento da área disponível.
+- Remoção de barras de rolagem internas desnecessárias, preservando a geometria.
+- Verificação de performance e persistência após salvar e reabrir o PBIP.
 
 ### Regras analíticas obrigatórias
 
-- Não inferir lateralidade inexistente na fonte.
-- Não duplicar registros em regiões bilateralmente representadas.
-- Preservar os denominadores anatômicos homologados.
-- Manter registros não representáveis nos totais correspondentes.
-- Preservar a distinção entre participação no total e participação entre registros elegíveis.
-- Não atribuir regiões anatômicas sem sustentação nos dados.
-
-### Licenciamento
-
-Utilizar geometria própria ou recursos com licença compatível com o uso pretendido.
-
-Documentar origem, licença e eventuais requisitos de atribuição.
-
-### Entregáveis
-
-- Visual anatômico funcional.
-- Vistas frontal e dorsal.
-- Especificações editáveis.
-- Mapeamento anatômico.
-- Legenda cromática.
-- Evidências de filtragem cruzada.
-- Documentação de manutenção.
+- A unidade de contagem permanece registros de CAT.
+- Não inferir lateralidade, que não está disponível na fonte homologada.
+- Uma região bilateralmente representada nas vistas anterior e posterior deve manter uma identidade analítica única; as duas formas não podem duplicar registros.
+- Preservar os denominadores anatômicos homologados, as categorias não representáveis e os contextos de filtro.
+- Preservar o modelo dimensional e a Composição Analítica B.
+- Reutilizar medidas DAX existentes, salvo justificativa documentada e validada.
+- Reconciliar contagens e denominadores com agregações independentes nos contextos pertinentes.
 
 ### Critérios de conclusão
 
-- Representação visual submetida à aprovação humana.
-- Seleções associadas corretamente aos dados.
-- Ausência de duplicação analítica.
-- Denominadores reconciliados.
-- Tooltips informativos.
-- Ausência de barras de rolagem internas desnecessárias.
-- Integração funcional com os demais visuais.
-- Performance avaliada.
-
+- Revisão estrutural, modelo de dados e agregações independentes realizados pelo Codex; registrar separadamente o resultado e o escopo dessas verificações.
+- A homologação visual e interativa é predominantemente manual pelo usuário, com aprovação final do estado do relatório registrada sem ampliar o aceite a casos não mencionados.
+- Documentar cenários confirmados individualmente e identificar quando a aprovação reportada é geral, sem lista detalhada de interações.
+- Preservar a geometria original, uma identidade analítica por grupo entre vistas equivalentes, os denominadores homologados e a configuração local do snapshot.
+- Executar regressão automatizada, revisão independente e Gitleaks no conjunto final; registrar limites e cenários não confirmados individualmente.
+- Avaliação estética definitiva da identidade global continua reservada ao usuário.
 ## 7. Fase 4.2.4 — Consolidação do Design System e backgrounds
 
 ### Objetivo
@@ -369,6 +331,20 @@ Avaliar a aplicação efetiva dos fundos no Desktop, considerando alinhamento, e
 - Procedimentos de adaptação definidos.
 - Ausência de dependências desnecessárias.
 
+## Fase 4.2.5 — Pesquisa de fontes e enriquecimento analítico
+
+### Posicionamento
+
+Etapa futura, prevista após a consolidação do Design System na Fase 4.2.4 e antes da construção das páginas analíticas definitivas na Fase 4.3. Seu escopo detalhado e autorização de início dependem de decisão posterior do usuário. Registrar esta etapa não autoriza iniciar a pesquisa, incorporar fontes ou alterar dados e modelo.
+
+### Objetivos gerais a detalhar antes do início
+
+- Investigar referências oficiais para códigos e classificações já existentes.
+- Avaliar fontes complementares e possibilidades de enriquecimento das dimensões.
+- Investigar disponibilidade e qualidade de informações adicionais.
+- Avaliar possibilidades analíticas compatíveis com a população, cobertura e unidade dos dados.
+- Documentar fontes, licenças, cobertura e limitações.
+- Apresentar opções de integração para aprovação humana antes de qualquer incorporação.
 ## 8. Fase 4.3 — Construção das páginas analíticas
 
 ### Objetivo
@@ -554,6 +530,10 @@ A eventual resposta do INSS sobre os arquivos e sobreposições da fonte deverá
 
 Todas as etapas deverão respeitar o AGENTS.md e as configurações multiagente vigentes.
 
+### Metodologia permanente de homologação
+
+O Codex implementa alterações e executa validações técnicas, estruturais, analíticas e automatizadas pertinentes. A maioria dos testes de aparência e interação no Power BI Desktop é realizada manualmente pelo usuário. Os resultados devem indicar quem executou cada verificação, reproduzir apenas os cenários efetivamente relatados e distinguir aprovação geral do estado do relatório de confirmação individual de uma interação. Não inferir que um cenário específico foi testado apenas porque o usuário aprovou o resultado atual.
+
 O orquestrador será o modelo e o reasoning effort selecionados na sessão principal.
 
 A delegação será seletiva, conforme necessidade e complexidade.
@@ -619,8 +599,9 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 | 4.1.1 | Consolidação da direção visual | Encerrada tecnicamente |
 | 4.2.1 | Consolidação do relatório e homologação final | Tecnicamente concluída no escopo de página única; revisão pós-Desktop sem bloqueios; foco/contraste e estética reservados à avaliação do usuário; destinos e sincronização de filtros na Fase 4.3 |
 | 4.2.2 | Cartões, filtros e componentes | Encerrada tecnicamente; revisão independente sem bloqueantes e 32 testes aplicáveis aprovados; Gitleaks sem vazamentos no conteúdo preparado; avaliação estética reservada ao usuário |
-| 4.2.3 | Representação anatômica interativa | Planejada |
-| 4.2.4 | Design System e backgrounds | Planejada |
+| 4.2.3 | Representação anatômica interativa sobre geometria original | Encerrada tecnicamente após aprovação manual reportada pelo usuário; cenários individuais não enumerados constam como não confirmados |
+| 4.2.4 | Design System e backgrounds | Planejada; depende de direcionamento do usuário |
+| 4.2.5 | Pesquisa de fontes e enriquecimento analítico | Futura; não iniciada nem autorizada automaticamente |
 | 4.3 | Construção das páginas analíticas | Planejada |
 | 5 | Homologação geral | Planejada |
 | Checkpoint | Decisão sobre a continuidade do projeto | Pendente |

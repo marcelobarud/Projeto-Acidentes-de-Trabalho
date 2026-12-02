@@ -1,49 +1,57 @@
 table DimAnatomia
+	lineageTag: 6721727e-79f8-4609-ab28-4c561d0bad62
 
 	column Chave
 		dataType: int64
+		isHidden
+		lineageTag: f647e231-f8f2-43cc-9286-8d273b663020
 		summarizeBy: none
 		sourceColumn: Chave
-		isHidden
 
 	column parte_corpo_original
 		dataType: string
+		lineageTag: f49a20af-7589-4662-a002-2df9b96b987c
 		summarizeBy: none
 		sourceColumn: parte_corpo_original
 
 	column grupo_anatomico
 		dataType: string
+		lineageTag: 2a9ce2da-75b2-421b-aabd-4c15538a1e42
 		summarizeBy: none
 		sourceColumn: grupo_anatomico
-		sortByColumn: DimAnatomia.OrdemAnatomica
+		sortByColumn: OrdemAnatomica
 
 	column subregiao_anatomica
 		dataType: string
+		lineageTag: b20f1cac-6ef5-4735-a04f-548280eda8e2
 		summarizeBy: none
 		sourceColumn: subregiao_anatomica
 
 	column status_mapeamento_anatomico
 		dataType: string
+		lineageTag: c0296069-dcf9-4f52-80c0-6a9bc030ef27
 		summarizeBy: none
 		sourceColumn: status_mapeamento_anatomico
 
 	column regiao_visualizavel
 		dataType: boolean
+		lineageTag: d0be75c3-3554-4d0b-a96e-971d2e990d85
 		summarizeBy: none
 		sourceColumn: regiao_visualizavel
 
 	column CategoriaExclusao
 		dataType: string
+		lineageTag: b7ffafa6-3d3a-4e1a-8f8f-031341412a06
 		summarizeBy: none
 		sourceColumn: CategoriaExclusao
 
 	column OrdemAnatomica
 		dataType: int64
+		isHidden
+		lineageTag: 150ef4b5-db75-40ff-9dbf-96d63c56609d
 		summarizeBy: none
 		sourceColumn: OrdemAnatomica
-		isHidden
 
 	partition DimAnatomia = m
 		mode: import
-		source =
-				#"DimAnatomiaFonte"
+		source = #"DimAnatomiaFonte"

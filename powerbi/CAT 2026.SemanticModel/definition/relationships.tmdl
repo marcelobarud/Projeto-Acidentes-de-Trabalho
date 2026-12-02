@@ -1,0 +1,49 @@
+relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110001
+	fromColumn: FatoCAT.data_acidente
+	toColumn: DimCalendario.Data
+
+relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110002
+	isActive: false
+	fromColumn: FatoCAT.data_emissao_cat
+	toColumn: DimCalendario.Data
+
+relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110003
+	fromColumn: FatoCAT.chave_anatomica
+	toColumn: DimAnatomia.Chave
+
+relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110004
+	fromColumn: FatoCAT.tipo_acidente_key
+	toColumn: DimTipoAcidente.Chave
+
+relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110005
+	fromColumn: FatoCAT.cnae_key
+	toColumn: DimCNAE.Chave
+
+relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110006
+	fromColumn: FatoCAT.cbo_key
+	toColumn: DimCBO.Chave
+
+relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110007
+	fromColumn: FatoCAT.sexo_key
+	toColumn: DimSexo.Chave
+
+relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110008
+	fromColumn: FatoCAT.faixa_etaria_key
+	toColumn: DimFaixaEtaria.Chave
+
+relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110009
+	fromColumn: FatoCAT.natureza_lesao_key
+	toColumn: DimNaturezaLesao.Chave
+
+relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110010
+	fromColumn: FatoCAT.agente_causador_key
+	toColumn: DimAgenteCausador.Chave
+
+relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110011
+	fromColumn: FatoCAT.arquivo_origem
+	toColumn: DimRecurso.arquivo_origem
+
+relationship 8aafdbe5-f747-4a37-97b7-16d03ed0c4f2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCalendario.Data
+	toColumn: LocalDateTable_d2d7363c-1c26-41e8-8b45-56a91dbad40d.Date

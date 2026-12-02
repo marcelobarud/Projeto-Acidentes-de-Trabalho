@@ -34,9 +34,17 @@ O usuário aprovou a expansão de janeiro a setembro de 2026. Os nove recursos p
 
 O usuário aprovou a homologação da Fase 2.3.1 e definiu 2026 como foco da primeira versão do dashboard. Python e CSV permanecem na infraestrutura local. A composição B, a política de retenção e os denominadores da silhueta seguem como propostas. [Relatório da Fase 2.3.2](relatorios/fases/fase-2-3-2.md) · [Composição analítica](governanca/composicao-analitica-cat.md) · [Contrato de consumo](arquitetura/contrato-consumo-cat-2026.md)
 
+## Fase 4.2.3
+
+Fase encerrada tecnicamente após homologação manual reportada pelo usuário, que fez ajustes diretamente no relatório e confirmou que o resultado atual está correto. O escopo preservou a geometria anatômica original, retirou a aparência tridimensional e manteve uma identidade por grupo anatômico entre vistas, sem inferir lateralidade. O aceite do estado final não detalha individualmente todos os cenários testados. A implementação estrutural, as reconciliações independentes e os testes automatizados do Codex estão distinguidos dos testes visuais e interativos realizados predominantemente pelo usuário no [relatório da Fase 4.2.3](relatorios/fases/fase-4-2-3.md).
+
+## Fase 4.2.5 — Pesquisa de fontes e enriquecimento analítico (futura)
+
+Prevista após a consolidação do Design System e antes das páginas analíticas definitivas. Objetivos gerais: investigar referências oficiais e fontes complementares, avaliar enriquecimento de dimensões e disponibilidade/qualidade de informações, documentar cobertura, licenças e limitações, e apresentar possibilidades para aprovação. Pesquisa e incorporação de fontes não iniciadas nem autorizadas nesta etapa documental.
+
 ## Roadmap
 
-O [plano diretor visual e de homologação](governanca/plano-diretor-visual.md) registra a sequência 4.2.1–4.2.4, 4.3, 5 e o checkpoint estratégico. Sua existência não autoriza automaticamente o início de qualquer etapa; cada uma depende de direcionamento do usuário.
+O [plano diretor visual e de homologação](governanca/plano-diretor-visual.md) registra a sequência 4.2.1–4.2.5, 4.3, 5 e o checkpoint estratégico. A Fase 4.2.3 foi encerrada tecnicamente sobre a geometria anatômica original; aparência tridimensional foi retirada do escopo. A Fase 4.2.5 é futura, posicionada após a consolidação do Design System e antes das páginas analíticas definitivas, e ainda não foi iniciada nem autorizada automaticamente. O planejamento termina na Fase 5 e na decisão estratégica do usuário, sem uma Fase 6 autorizada. Sua existência não autoriza automaticamente o início de qualquer etapa; cada uma depende de direcionamento do usuário.
 
 Na Fase 3.1, o usuário autorizou a adoção provisória do cenário B, o recorte principal de ocorrências jan–set/2026, outubro como cauda parcial e os dois denominadores anatômicos. A consulta ao INSS foi protocolada pelo usuário via Informa.BR e aguarda resposta. O desenvolvimento segue autorizado. A metodologia de sobreposição permanece documentada. No relatório, identificar fonte, cobertura e unidade em registros de CAT. [Fase 3.1](relatorios/fases/fase-3-1.md) · [Diretrizes visuais](../DESIGN.md)
 

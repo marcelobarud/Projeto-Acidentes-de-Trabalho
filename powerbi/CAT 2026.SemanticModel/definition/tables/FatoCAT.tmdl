@@ -1,64 +1,77 @@
 table FatoCAT
+	lineageTag: c561f4f5-aea9-471e-b8fc-42ed5ccb0e6b
 
 	/// Conta as linhas da FatoCAT no contexto atual; a unidade é registros de CAT.
 	measure 'Registros de CAT' = COUNTROWS(FatoCAT)
-		displayFolder: 01 Gerais
 		formatString: #,0
+		displayFolder: 01 Gerais
+		lineageTag: 8028f7b1-8c1a-4ba2-b62c-fb936d3499ff
 
 	/// Referência técnica integral da publicação carregada, removendo todos os filtros do modelo.
 	measure 'Total da publicação homologada' = CALCULATE([Registros de CAT], REMOVEFILTERS())
-		displayFolder: 99 Validação técnica
 		formatString: #,0
+		displayFolder: 99 Validação técnica
+		lineageTag: c3d2bc8c-8753-453d-9769-5016bfb1f1be
 
 	/// Conta os registros classificados como elegíveis e mantém outros filtros anatômicos aplicados.
 	measure 'Registros elegíveis à silhueta' = CALCULATE([Registros de CAT], KEEPFILTERS(DimAnatomia[regiao_visualizavel] = TRUE()))
-		displayFolder: 03 Anatomia
 		formatString: #,0
+		displayFolder: 03 Anatomia
+		lineageTag: b00925e6-17e6-4c85-b60e-14d59bfc5f71
 
 	/// Conta os registros fora da silhueta, preservando seus grupos de exclusão e demais filtros.
 	measure 'Registros não elegíveis à silhueta' = CALCULATE([Registros de CAT], KEEPFILTERS(DimAnatomia[regiao_visualizavel] = FALSE()))
-		displayFolder: 03 Anatomia
 		formatString: #,0
+		displayFolder: 03 Anatomia
+		lineageTag: fe881def-9e40-4273-ae59-2e6c96cf5834
 
 	/// Participação da categoria no conjunto mantido pelos filtros externos ao visual; a interação deve ser validada no relatório.
 	measure '% do contexto selecionado' = DIVIDE([Registros de CAT], CALCULATE([Registros de CAT], ALLSELECTED()))
-		displayFolder: 01 Gerais
 		formatString: 0.0%;-0.0%;-
+		displayFolder: 01 Gerais
+		lineageTag: 18857f15-31b2-4727-9a02-d4f82a894254
 
 	/// Total no contexto analítico atual preservando filtros não anatômicos e removendo todos os filtros de DimAnatomia.
 	measure 'Registros no contexto sem filtro anatômico' = CALCULATE([Registros de CAT], REMOVEFILTERS(DimAnatomia))
-		displayFolder: 03 Anatomia
 		formatString: #,0
+		displayFolder: 03 Anatomia
+		lineageTag: ab9158d3-1004-4fa7-aa68-a34377a15774
 
 	/// Registros da categoria anatômica divididos por todos os registros do contexto, inclusive os não representáveis; remove filtros de DimAnatomia apenas do denominador.
 	measure '% da região no contexto geral' = DIVIDE([Registros de CAT], [Registros no contexto sem filtro anatômico])
-		displayFolder: 03 Anatomia
 		formatString: 0.0%;-0.0%;-
+		displayFolder: 03 Anatomia
+		lineageTag: e3466079-cfc2-4433-8acf-9069a40e6cd2
 
 	/// Total elegível para a silhueta no contexto atual, preservando filtros não anatômicos e removendo DimAnatomia.
 	measure 'Elegíveis no contexto sem filtro anatômico' = CALCULATE([Registros elegíveis à silhueta], REMOVEFILTERS(DimAnatomia))
-		displayFolder: 03 Anatomia
 		formatString: #,0
+		displayFolder: 03 Anatomia
+		lineageTag: cc891aba-3e39-4896-84ce-7ca10a17fa54
 
 	/// Participação da região somente entre registros elegíveis no mesmo contexto não anatômico; categorias não elegíveis ficam sem contribuição.
 	measure '% da região entre elegíveis' = DIVIDE([Registros elegíveis à silhueta], [Elegíveis no contexto sem filtro anatômico])
-		displayFolder: 03 Anatomia
 		formatString: 0.0%;-0.0%;-
+		displayFolder: 03 Anatomia
+		lineageTag: 8c32987d-660c-416f-9ca7-620776956c35
 
 	/// Registros elegíveis divididos por todos os registros do contexto não anatômico, incluindo exclusões anatômicas.
 	measure 'Cobertura da silhueta' = DIVIDE([Elegíveis no contexto sem filtro anatômico], [Registros no contexto sem filtro anatômico])
-		displayFolder: 03 Anatomia
 		formatString: 0.0%;-0.0%;-
+		displayFolder: 03 Anatomia
+		lineageTag: e4789afd-b951-4b61-9cbb-f9efd3c2b336
 
 	/// Conta grupos anatômicos elegíveis com registros no contexto e na seleção atual.
 	measure 'Regiões anatômicas representadas' = COUNTROWS(FILTER(ALLSELECTED(DimAnatomia[grupo_anatomico]), CALCULATE([Registros elegíveis à silhueta]) > 0))
-		displayFolder: 03 Anatomia
 		formatString: #,0
+		displayFolder: 03 Anatomia
+		lineageTag: b981f2af-cb09-4aff-a051-01c7c9a74e37
 
 	/// Conta registros filtrados pela data de emissão da CAT por meio da relação inativa com DimCalendario.
 	measure 'Registros pela data de emissão' = CALCULATE([Registros de CAT], USERELATIONSHIP(FatoCAT[data_emissao_cat], DimCalendario[Data]))
-		displayFolder: 02 Temporais
 		formatString: #,0
+		displayFolder: 02 Temporais
+		lineageTag: addcc093-d7d2-47c7-b5fb-3db7aad3ce46
 
 	/// Acumula no ano até a última data com ocorrência disponível, sem prolongar valores por meses futuros sem dados.
 	measure 'Registros no acumulado do ano' =
@@ -78,8 +91,9 @@ table FatoCAT
 						)
 					)
 				)
-		displayFolder: 02 Temporais
 		formatString: #,0
+		displayFolder: 02 Temporais
+		lineageTag: f33efac0-4f08-4063-9691-fac88f4e36bf
 
 	/// Acumula registros de ocorrência até a data do contexto usando a seleção externa do calendário; meses sem registros na publicação retornam vazio.
 	measure 'Registros acumulados no período selecionado' =
@@ -88,8 +102,9 @@ table FatoCAT
 			VAR RegistrosNoContextoAtual = [Registros de CAT]
 			RETURN
 				IF(NOT ISBLANK(RegistrosNoContextoAtual), CALCULATE([Registros de CAT], FILTER(DatasSelecionadas, DimCalendario[Data] <= DataFinal)))
-		displayFolder: 02 Temporais
 		formatString: #,0
+		displayFolder: 02 Temporais
+		lineageTag: 7c7e0f1d-6fc5-448c-bce3-b5bc8c648b71
 
 	/// Compara somente um mês completo selecionado dentro de jan-set/2026 com o mês calendário anterior; outubro parcial, janeiro sem mês anterior homologado e períodos múltiplos ficam vazios.
 	measure 'Registros no período anterior' =
@@ -121,24 +136,27 @@ table FatoCAT
 				)
 			RETURN
 				IF(NOT ISBLANK(ResultadoAnterior) && ResultadoAnterior > 0, ResultadoAnterior)
-		displayFolder: 02 Temporais
 		formatString: #,0
+		displayFolder: 02 Temporais
+		lineageTag: bc68ffbb-969c-45f1-ad0c-84fe2b903c3d
 
 	/// Diferença de registros frente ao intervalo anterior de mesma duração; fica vazia quando a comparação não está disponível.
 	measure 'Variação absoluta contra período anterior' =
 			VAR Anterior = [Registros no período anterior]
 			VAR Atual = [Registros de CAT]
 			RETURN IF(NOT ISBLANK(Atual) && NOT ISBLANK(Anterior), Atual - Anterior)
-		displayFolder: 02 Temporais
 		formatString: #,0;-#,0;-
+		displayFolder: 02 Temporais
+		lineageTag: 0b6040a7-ffaf-45d1-bdfe-629d6433beca
 
 	/// Variação absoluta dividida pelo total anterior; não calcula quando o período anterior não tem registros.
 	measure 'Variação percentual contra período anterior' =
 			VAR Anterior = [Registros no período anterior]
 			VAR Atual = [Registros de CAT]
 			RETURN IF(NOT ISBLANK(Atual) && NOT ISBLANK(Anterior), DIVIDE([Variação absoluta contra período anterior], Anterior))
-		displayFolder: 02 Temporais
 		formatString: 0.0%;-0.0%;-
+		displayFolder: 02 Temporais
+		lineageTag: 80d76c01-edae-406a-af91-6c507deafb49
 
 	/// Média mensal apenas quando o contexto cobre dois ou mais meses completos e consecutivos entre jan-set/2026; períodos parciais ou fora da janela ficam vazios.
 	measure 'Média mensal em meses completos homologados' =
@@ -156,43 +174,51 @@ table FatoCAT
 			VAR JanelaHomologada = DataInicial >= DATE(2026, 1, 1) && DataFinal <= DATE(2026, 9, 30)
 			RETURN
 				IF(PeriodoCompleto && JanelaHomologada && MesesNoIntervalo > 1, DIVIDE([Registros de CAT], MesesNoIntervalo))
-		displayFolder: 02 Temporais
 		formatString: #,0.0
+		displayFolder: 02 Temporais
+		lineageTag: c75ab820-c855-4188-84e2-2b01562f835d
 
 	/// Conta registros cujo código CNAE foi informado; não representa risco ou taxa por atividade.
 	measure 'Registros com CNAE informado' = CALCULATE([Registros de CAT], KEEPFILTERS(DimCNAE[SituacaoCodigo] = "Informado"))
-		displayFolder: 10 Qualidade dos dados
 		formatString: #,0
+		displayFolder: 10 Qualidade dos dados
+		lineageTag: 54bcf926-4062-4b28-80ee-ea0b26089b1e
 
 	/// Conta registros sem código CNAE informado no contexto.
 	measure 'Registros sem CNAE informado' = CALCULATE([Registros de CAT], KEEPFILTERS(DimCNAE[SituacaoCodigo] = "Ausente"))
-		displayFolder: 10 Qualidade dos dados
 		formatString: #,0
+		displayFolder: 10 Qualidade dos dados
+		lineageTag: 535d19da-e97b-44d7-8eff-98cadbc13742
 
 	/// Registros com código CNAE informado divididos pelos registros do contexto sem filtro da dimensão CNAE.
 	measure '% preenchimento CNAE' = DIVIDE([Registros com CNAE informado], CALCULATE([Registros de CAT], REMOVEFILTERS(DimCNAE)))
-		displayFolder: 10 Qualidade dos dados
 		formatString: 0.0%;-0.0%;-
+		displayFolder: 10 Qualidade dos dados
+		lineageTag: 50b30381-8962-48a6-b034-6bfdfb66d1e5
 
 	/// Conta registros com código CBO informado, excluindo ausência e o marcador 000000.
 	measure 'Registros com CBO informado' = CALCULATE([Registros de CAT], KEEPFILTERS(DimCBO[SituacaoCodigo] = "Código informado"))
-		displayFolder: 10 Qualidade dos dados
 		formatString: #,0
+		displayFolder: 10 Qualidade dos dados
+		lineageTag: 741a6c08-4ebe-4012-b805-a3952820604c
 
 	/// Conta separadamente ocorrências do marcador 000000 preservado no código CBO.
 	measure 'Registros com marcador CBO 000000' = CALCULATE([Registros de CAT], KEEPFILTERS(DimCBO[SituacaoCodigo] = "Marcador 000000"))
-		displayFolder: 10 Qualidade dos dados
 		formatString: #,0
+		displayFolder: 10 Qualidade dos dados
+		lineageTag: ca83a1d2-d49c-47fb-807d-ea40477a0c64
 
 	/// Conta registros sem código CBO informado, sem agrupar o marcador 000000 nesta medida.
 	measure 'Registros sem CBO informado' = CALCULATE([Registros de CAT], KEEPFILTERS(DimCBO[SituacaoCodigo] = "Código ausente"))
-		displayFolder: 10 Qualidade dos dados
 		formatString: #,0
+		displayFolder: 10 Qualidade dos dados
+		lineageTag: 453a4e44-3131-48cf-897e-5834af214f09
 
 	/// Registros com código CBO informado e diferente do marcador 000000 divididos pelo contexto sem filtro de CBO.
 	measure '% preenchimento CBO' = DIVIDE([Registros com CBO informado], CALCULATE([Registros de CAT], REMOVEFILTERS(DimCBO)))
-		displayFolder: 10 Qualidade dos dados
 		formatString: 0.0%;-0.0%;-
+		displayFolder: 10 Qualidade dos dados
+		lineageTag: 7d5ac83b-a51d-4996-ab9f-60ccced50391
 
 	/// Conta somente categorias úteis de sexo; Sem informação, Não Informado e Indeterminado permanecem separáveis e não são imputados.
 	measure 'Registros com sexo informado' =
@@ -202,68 +228,81 @@ table FatoCAT
 				KEEPFILTERS(DimSexo[Rotulo] <> "Não Informado"),
 				KEEPFILTERS(DimSexo[Rotulo] <> "Indeterminado")
 			)
-		displayFolder: 06 Demografia
 		formatString: #,0
+		displayFolder: 06 Demografia
+		lineageTag: 992f6d54-6b7d-4242-a484-5c82a96b1e3e
 
 	/// Conta somente registros na categoria técnica sem valor de sexo, distinta de Não Informado e Indeterminado.
 	measure 'Registros sem valor de sexo' = CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Sem informação"))
-		displayFolder: 06 Demografia
 		formatString: #,0
+		displayFolder: 06 Demografia
+		lineageTag: a5d8d9ad-fda3-44bd-82ee-ef15f0072990
 
 	/// Conta separadamente a categoria original Não Informado.
 	measure 'Registros com sexo Não Informado' = CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Não Informado"))
-		displayFolder: 06 Demografia
 		formatString: #,0
+		displayFolder: 06 Demografia
+		lineageTag: 58c1586b-49b5-42bd-a0d0-edaabc736d18
 
 	/// Conta separadamente a categoria original Indeterminado.
 	measure 'Registros com sexo Indeterminado' = CALCULATE([Registros de CAT], KEEPFILTERS(DimSexo[Rotulo] = "Indeterminado"))
-		displayFolder: 06 Demografia
 		formatString: #,0
+		displayFolder: 06 Demografia
+		lineageTag: b6d01945-a352-4ef7-b62e-f91a678f797d
 
 	/// Soma as três categorias não úteis de sexo, mantendo suas medidas detalhadas disponíveis.
 	measure 'Registros sem informação útil de sexo' = [Registros sem valor de sexo] + [Registros com sexo Não Informado] + [Registros com sexo Indeterminado]
-		displayFolder: 06 Demografia
 		formatString: #,0
+		displayFolder: 06 Demografia
+		lineageTag: 549f7636-4efb-4787-841d-222258e3edd6
 
 	/// Registros com sexo informado divididos pelo total do contexto sem filtro da dimensão sexo.
 	measure '% preenchimento sexo' = DIVIDE([Registros com sexo informado], CALCULATE([Registros de CAT], REMOVEFILTERS(DimSexo)))
-		displayFolder: 06 Demografia
 		formatString: 0.0%;-0.0%;-
+		displayFolder: 06 Demografia
+		lineageTag: e2ce06d3-f1d7-4f05-8029-bbbea0978e33
 
 	/// Conta registros com faixa etária calculada; mantém a categoria sem informação separada.
 	measure 'Registros com faixa etária informada' = CALCULATE([Registros de CAT], KEEPFILTERS(DimFaixaEtaria[Rotulo] <> "Sem informação"))
-		displayFolder: 06 Demografia
 		formatString: #,0
+		displayFolder: 06 Demografia
+		lineageTag: 523ea9f0-807a-449a-8f10-d8092275da22
 
 	/// Conta registros classificados sem informação de faixa etária.
 	measure 'Registros sem faixa etária informada' = CALCULATE([Registros de CAT], KEEPFILTERS(DimFaixaEtaria[Rotulo] = "Sem informação"))
-		displayFolder: 06 Demografia
 		formatString: #,0
+		displayFolder: 06 Demografia
+		lineageTag: 87b21715-433c-4d66-85a3-97bea02ce063
 
 	/// Registros com faixa etária calculada divididos pelo total do contexto sem filtro da dimensão etária.
 	measure '% preenchimento faixa etária' = DIVIDE([Registros com faixa etária informada], CALCULATE([Registros de CAT], REMOVEFILTERS(DimFaixaEtaria)))
-		displayFolder: 06 Demografia
 		formatString: 0.0%;-0.0%;-
+		displayFolder: 06 Demografia
+		lineageTag: 1e401eab-a72e-42e5-8e7f-0678f3444a8b
 
 	/// Conta registros com categoria de natureza da lesão informada.
 	measure 'Registros com natureza da lesão informada' = CALCULATE([Registros de CAT], KEEPFILTERS(DimNaturezaLesao[Rotulo] <> "Sem informação"))
-		displayFolder: 08 Lesões
 		formatString: #,0
+		displayFolder: 08 Lesões
+		lineageTag: 06ea4a85-ef59-4771-99fa-651dda23c116
 
 	/// Registros com natureza da lesão informada divididos pelo total do contexto sem filtro da dimensão.
 	measure '% preenchimento natureza da lesão' = DIVIDE([Registros com natureza da lesão informada], CALCULATE([Registros de CAT], REMOVEFILTERS(DimNaturezaLesao)))
-		displayFolder: 10 Qualidade dos dados
 		formatString: 0.0%;-0.0%;-
+		displayFolder: 10 Qualidade dos dados
+		lineageTag: 1b3191e9-b767-4566-8b9b-e17d31a12512
 
 	/// Conta registros com categoria de agente causador informada.
 	measure 'Registros com agente causador informado' = CALCULATE([Registros de CAT], KEEPFILTERS(DimAgenteCausador[Rotulo] <> "Sem informação"))
-		displayFolder: 08 Lesões
 		formatString: #,0
+		displayFolder: 08 Lesões
+		lineageTag: c52140b5-ea3a-4d93-9c15-bbc2f25a19de
 
 	/// Registros com agente causador informado divididos pelo total do contexto sem filtro da dimensão.
 	measure '% preenchimento agente causador' = DIVIDE([Registros com agente causador informado], CALCULATE([Registros de CAT], REMOVEFILTERS(DimAgenteCausador)))
-		displayFolder: 10 Qualidade dos dados
 		formatString: 0.0%;-0.0%;-
+		displayFolder: 10 Qualidade dos dados
+		lineageTag: ca6b3f9e-c811-4d3b-8999-cde6d3727956
 
 	/// Ordena grupos ou categorias anatômicas pela contagem conforme o atributo visível; empates são densos e categorias vazias ficam sem posição.
 	measure 'Ranking anatômico por registros' =
@@ -280,59 +319,68 @@ table FatoCAT
 						BLANK()
 					)
 				)
-		displayFolder: 03 Anatomia
 		formatString: #,0
+		displayFolder: 03 Anatomia
+		lineageTag: 7e55278a-a063-4585-99f3-a3bd5dbd4b70
 
 	/// Ordena rótulos ou códigos CNAE; empates são densos e categorias vazias ficam sem posição.
 	measure 'Ranking CNAE por registros' =
 			VAR RegistrosAtuais = [Registros de CAT]
 			VAR AtributoEmEscopo = ISINSCOPE(DimCNAE[Rotulo]) || ISINSCOPE(DimCNAE[cnae_codigo])
 			RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(DimCNAE), [Registros de CAT], , DESC, DENSE))
-		displayFolder: 07 Atividades econômicas
 		formatString: #,0
+		displayFolder: 07 Atividades econômicas
+		lineageTag: e758bafd-188c-42ff-bc8c-572563ee67f1
 
 	/// Ordena rótulos ou códigos CBO; empates são densos e categorias vazias ficam sem posição.
 	measure 'Ranking CBO por registros' =
 			VAR RegistrosAtuais = [Registros de CAT]
 			VAR AtributoEmEscopo = ISINSCOPE(DimCBO[Rotulo]) || ISINSCOPE(DimCBO[cbo_codigo])
 			RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(DimCBO), [Registros de CAT], , DESC, DENSE))
-		displayFolder: 07 Ocupações
 		formatString: #,0
+		displayFolder: 07 Ocupações
+		lineageTag: 66fc480c-dfbf-447f-8153-5c836ecbc857
 
 	/// Ordena rótulos ou descrições de natureza da lesão; empates são densos e categorias vazias ficam sem posição.
 	measure 'Ranking natureza da lesão por registros' =
 			VAR RegistrosAtuais = [Registros de CAT]
 			VAR AtributoEmEscopo = ISINSCOPE(DimNaturezaLesao[Rotulo]) || ISINSCOPE(DimNaturezaLesao[natureza_lesao_original])
 			RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(DimNaturezaLesao), [Registros de CAT], , DESC, DENSE))
-		displayFolder: 08 Lesões
 		formatString: #,0
+		displayFolder: 08 Lesões
+		lineageTag: 295ce78b-5195-49f3-8388-2c209f2ef3f7
 
 	/// Ordena rótulos ou descrições de agente causador; empates são densos e categorias vazias ficam sem posição.
 	measure 'Ranking agente causador por registros' =
 			VAR RegistrosAtuais = [Registros de CAT]
 			VAR AtributoEmEscopo = ISINSCOPE(DimAgenteCausador[Rotulo]) || ISINSCOPE(DimAgenteCausador[agente_causador_original])
 			RETURN IF(AtributoEmEscopo && NOT ISBLANK(RegistrosAtuais), RANKX(ALLSELECTED(DimAgenteCausador), [Registros de CAT], , DESC, DENSE))
-		displayFolder: 08 Lesões
 		formatString: #,0
+		displayFolder: 08 Lesões
+		lineageTag: c1acbde1-9163-47e3-a964-e658a95b9722
 
 	/// Conta registros de CAT com indicação publicada Sim; não representa óbitos únicos.
 	measure 'Registros com indicação de óbito' = CALCULATE([Registros de CAT], KEEPFILTERS(FatoCAT[indicador_obito_acidente] = "Sim"))
-		displayFolder: 09 Gravidade
 		formatString: #,0
+		displayFolder: 09 Gravidade
+		lineageTag: 9f709629-e47a-4bf2-82a5-b0899dffeefb
 
 	/// Conta registros de CAT com indicação publicada Não.
 	measure 'Registros sem indicação de óbito' = CALCULATE([Registros de CAT], KEEPFILTERS(FatoCAT[indicador_obito_acidente] = "Não"))
-		displayFolder: 09 Gravidade
 		formatString: #,0
+		displayFolder: 09 Gravidade
+		lineageTag: 79c36646-47c8-47f7-9f24-67054a129fb9
 
 	/// Participação dos registros com indicação Sim entre as categorias de óbito no mesmo contexto, sem contar eventos únicos.
 	measure '% de registros com indicação de óbito' = DIVIDE([Registros com indicação de óbito], CALCULATE([Registros de CAT], REMOVEFILTERS(FatoCAT[indicador_obito_acidente])))
-		displayFolder: 09 Gravidade
 		formatString: 0.0%;-0.0%;-
+		displayFolder: 09 Gravidade
+		lineageTag: f1768975-d760-4993-ad76-ce372329c42d
 
 	/// Texto de apresentação da unidade dos indicadores do modelo.
 	measure 'Unidade de contagem' = "Registros de CAT"
 		displayFolder: 11 Interface
+		lineageTag: 27d039f7-21d1-453e-9c30-4efa2ca25c8a
 
 	/// Apresentação HTML do cartão de registros; usa a medida de negócio existente e informa quando não há registros no contexto.
 	measure 'HTML | Cartão de registros de CAT' =
@@ -340,16 +388,16 @@ table FatoCAT
 			RETURN
 				IF(
 					ISBLANK(RegistrosAtuais),
-					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
-						& "<div style='font-size:14px;color:#566168;'>Registros de CAT</div>"
-						& "<div style='font-size:14px;font-weight:600;color:#566168;'>Sem registros no contexto</div>"
+					"<div style='font-family:Segoe UI,sans-serif;padding:8px 18px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:20px;color:#566168;'>Registros de CAT</div>"
+						& "<div style='font-size:20px;font-weight:600;color:#566168;'>Sem registros no contexto</div>"
 						& "</div>",
-					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
-						& "<div style='font-size:14px;color:#566168;'>Registros de CAT</div>"
-						& "<div style='font-size:36px;font-weight:700;color:#E95D28;line-height:1.1;'>"
+					"<div style='font-family:Segoe UI,sans-serif;padding:8px 18px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:20px;color:#566168;'>Registros de CAT</div>"
+						& "<div style='font-size:46px;font-weight:700;color:#E95D28;line-height:1.05;'>"
 						& FORMAT(RegistrosAtuais, "#,##0", "pt-BR")
 						& "</div>"
-						& "<div style='font-size:12px;color:#566168;'>Registros no contexto selecionado</div>"
+						& "<div style='font-size:18px;color:#566168;'>Registros no contexto selecionado</div>"
 						& "</div>"
 				)
 		displayFolder: 11 Interface
@@ -362,16 +410,16 @@ table FatoCAT
 			RETURN
 				IF(
 					ISBLANK(RegistrosContexto),
-					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
-						& "<div style='font-size:14px;color:#566168;'>Cobertura da silhueta</div>"
-						& "<div style='font-size:14px;font-weight:600;color:#566168;'>Sem registros no contexto</div>"
+					"<div style='font-family:Segoe UI,sans-serif;padding:8px 18px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:20px;color:#566168;'>Cobertura da silhueta</div>"
+						& "<div style='font-size:20px;font-weight:600;color:#566168;'>Sem registros no contexto</div>"
 						& "</div>",
-					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
-						& "<div style='font-size:14px;color:#566168;'>Cobertura da silhueta</div>"
-						& "<div style='font-size:36px;font-weight:700;color:#E95D28;line-height:1.1;'>"
+					"<div style='font-family:Segoe UI,sans-serif;padding:8px 18px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:20px;color:#566168;'>Cobertura da silhueta</div>"
+						& "<div style='font-size:46px;font-weight:700;color:#E95D28;line-height:1.05;'>"
 						& FORMAT(COALESCE(CoberturaAtual, 0), "0.0%", "pt-BR")
 						& "</div>"
-						& "<div style='font-size:12px;color:#566168;'>Ignora seleção anatômica; preserva os demais filtros</div>"
+						& "<div style='font-size:18px;color:#566168;'>Registros cobertos pelo gráfico</div>"
 						& "</div>"
 				)
 		displayFolder: 11 Interface
@@ -384,16 +432,16 @@ table FatoCAT
 			RETURN
 				IF(
 					ISBLANK(RegistrosContexto),
-					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
-						& "<div style='font-size:14px;color:#566168;'>Elegíveis à silhueta</div>"
-						& "<div style='font-size:14px;font-weight:600;color:#566168;'>Sem registros no contexto</div>"
+					"<div style='font-family:Segoe UI,sans-serif;padding:8px 18px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:20px;color:#566168;'>Elegíveis à silhueta</div>"
+						& "<div style='font-size:20px;font-weight:600;color:#566168;'>Sem registros no contexto</div>"
 						& "</div>",
-					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
-						& "<div style='font-size:14px;color:#566168;'>Elegíveis à silhueta</div>"
-						& "<div style='font-size:36px;font-weight:700;color:#E95D28;line-height:1.1;'>"
+					"<div style='font-family:Segoe UI,sans-serif;padding:8px 18px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:20px;color:#566168;'>Elegíveis à silhueta</div>"
+						& "<div style='font-size:46px;font-weight:700;color:#E95D28;line-height:1.05;'>"
 						& FORMAT(COALESCE(RegistrosElegiveis, 0), "#,##0", "pt-BR")
 						& "</div>"
-						& "<div style='font-size:12px;color:#566168;'>Registros em regiões representáveis</div>"
+						& "<div style='font-size:18px;color:#566168;'>Registros em regiões representáveis</div>"
 						& "</div>"
 				)
 		displayFolder: 11 Interface
@@ -406,16 +454,16 @@ table FatoCAT
 			RETURN
 				IF(
 					ISBLANK(RegistrosContexto),
-					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
-						& "<div style='font-size:14px;color:#566168;'>Fora da silhueta</div>"
-						& "<div style='font-size:14px;font-weight:600;color:#566168;'>Sem registros no contexto</div>"
+					"<div style='font-family:Segoe UI,sans-serif;padding:8px 18px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:20px;color:#566168;'>Fora da silhueta</div>"
+						& "<div style='font-size:20px;font-weight:600;color:#566168;'>Sem registros no contexto</div>"
 						& "</div>",
-					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
-						& "<div style='font-size:14px;color:#566168;'>Fora da silhueta</div>"
-						& "<div style='font-size:36px;font-weight:700;color:#E95D28;line-height:1.1;'>"
+					"<div style='font-family:Segoe UI,sans-serif;padding:8px 18px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:20px;color:#566168;'>Fora da silhueta</div>"
+						& "<div style='font-size:46px;font-weight:700;color:#E95D28;line-height:1.05;'>"
 						& FORMAT(COALESCE(RegistrosNaoElegiveis, 0), "#,##0", "pt-BR")
 						& "</div>"
-						& "<div style='font-size:12px;color:#566168;'>Registros em categorias não representadas</div>"
+						& "<div style='font-size:18px;color:#566168;'>Registros em categorias não representadas</div>"
 						& "</div>"
 				)
 		displayFolder: 11 Interface
@@ -423,74 +471,91 @@ table FatoCAT
 
 	column data_acidente
 		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dfa2fdd7-0da3-409e-946a-ccb712f7ab25
 		summarizeBy: none
 		sourceColumn: data_acidente
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column data_emissao_cat
 		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 298e9083-a416-47c8-ab32-0783c6280a40
 		summarizeBy: none
 		sourceColumn: data_emissao_cat
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column indicador_obito_acidente
 		dataType: string
+		lineageTag: f5f0ae7e-724e-4931-9ed0-b7dfd23c4651
 		summarizeBy: none
 		sourceColumn: indicador_obito_acidente
 
 	column arquivo_origem
 		dataType: string
+		isHidden
+		lineageTag: 403e88da-fd12-439a-a305-072c0b2a5c67
 		summarizeBy: none
 		sourceColumn: arquivo_origem
-		isHidden
 
 	column chave_anatomica
 		dataType: int64
+		isHidden
+		lineageTag: 119fad0d-f097-4bf0-a79a-0e3472b8a559
 		summarizeBy: none
 		sourceColumn: chave_anatomica
-		isHidden
 
 	column tipo_acidente_key
 		dataType: string
+		isHidden
+		lineageTag: bb61cd59-c9bd-43ad-b823-5a4f16195bdb
 		summarizeBy: none
 		sourceColumn: tipo_acidente_key
-		isHidden
 
 	column cnae_key
 		dataType: string
+		isHidden
+		lineageTag: cc32bb2b-2b80-437e-9485-d09dd348130c
 		summarizeBy: none
 		sourceColumn: cnae_key
-		isHidden
 
 	column cbo_key
 		dataType: string
+		isHidden
+		lineageTag: 221573bd-8d29-4acd-8a55-34bc301dd6fe
 		summarizeBy: none
 		sourceColumn: cbo_key
-		isHidden
 
 	column sexo_key
 		dataType: string
+		isHidden
+		lineageTag: 1564ee38-b647-4c1b-8822-ba54399c1ecc
 		summarizeBy: none
 		sourceColumn: sexo_key
-		isHidden
 
 	column faixa_etaria_key
 		dataType: string
+		isHidden
+		lineageTag: a4e3b454-3e1a-4604-ab79-32dbaf82a03e
 		summarizeBy: none
 		sourceColumn: faixa_etaria_key
-		isHidden
 
 	column natureza_lesao_key
 		dataType: string
+		isHidden
+		lineageTag: c85eec71-19e7-48cb-a7e0-bc45d59a486e
 		summarizeBy: none
 		sourceColumn: natureza_lesao_key
-		isHidden
 
 	column agente_causador_key
 		dataType: string
+		isHidden
+		lineageTag: 9fc23eb1-2ba3-4c43-8cdc-cd5c4c2d6d53
 		summarizeBy: none
 		sourceColumn: agente_causador_key
-		isHidden
 
 	partition FatoCAT = m
 		mode: import
-		source =
-				#"FatoCATFonte"
+		source = #"FatoCATFonte"

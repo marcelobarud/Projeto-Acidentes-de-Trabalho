@@ -1,4 +1,7 @@
 expression CaminhoPublicacaoCAT = "" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 304d6d4d-0752-40b6-89ef-14c2459bdc27
+
+	annotation PBI_ResultType = Text
 
 expression FonteCAT =
 		let
@@ -36,36 +39,37 @@ expression FonteCAT =
 		            Table.TransformColumns(Tipado, Conversoes)
 		in
 		    [Manifesto=Manifesto, Importar=Importar, DataISO=DataISO]
+	lineageTag: 49f96136-224f-47b0-b3ad-c8b57715a161
 
-expression FatoCATFonte =
-		FonteCAT[Importar]("FatoCAT", {"data_acidente", "data_emissao_cat", "indicador_obito_acidente", "arquivo_origem", "chave_anatomica", "tipo_acidente_key", "cnae_key", "cbo_key", "sexo_key", "faixa_etaria_key", "natureza_lesao_key", "agente_causador_key"}, {{"chave_anatomica", Int64.Type}}, {{"data_acidente", FonteCAT[DataISO], type date}, {"data_emissao_cat", FonteCAT[DataISO], type date}})
+expression FatoCATFonte = FonteCAT[Importar]("FatoCAT", {"data_acidente", "data_emissao_cat", "indicador_obito_acidente", "arquivo_origem", "chave_anatomica", "tipo_acidente_key", "cnae_key", "cbo_key", "sexo_key", "faixa_etaria_key", "natureza_lesao_key", "agente_causador_key"}, {{"chave_anatomica", Int64.Type}}, {{"data_acidente", FonteCAT[DataISO], type date}, {"data_emissao_cat", FonteCAT[DataISO], type date}})
+	lineageTag: 57a776b7-1502-4042-a1d1-0bc0bb6fed69
 
-expression DimAnatomiaFonte =
-		FonteCAT[Importar]("DimAnatomia", {"Chave", "parte_corpo_original", "grupo_anatomico", "subregiao_anatomica", "status_mapeamento_anatomico", "regiao_visualizavel", "CategoriaExclusao", "OrdemAnatomica"}, {{"Chave", Int64.Type}, {"OrdemAnatomica", Int64.Type}}, {{"regiao_visualizavel", each if _ = "sim" then true else if _ = "nao" then false else error "Elegibilidade anatômica inválida.", type logical}})
+expression DimAnatomiaFonte = FonteCAT[Importar]("DimAnatomia", {"Chave", "parte_corpo_original", "grupo_anatomico", "subregiao_anatomica", "status_mapeamento_anatomico", "regiao_visualizavel", "CategoriaExclusao", "OrdemAnatomica"}, {{"Chave", Int64.Type}, {"OrdemAnatomica", Int64.Type}}, {{"regiao_visualizavel", each if _ = "sim" then true else if _ = "nao" then false else error "Elegibilidade anatômica inválida.", type logical}})
+	lineageTag: ea9cb791-c281-433d-871e-c37125601e12
 
-expression DimRecursoFonte =
-		FonteCAT[Importar]("DimRecurso", {"arquivo_origem", "recurso_id", "competencia_nominal", "sha256_arquivo", "registros_manifesto"}, {{"registros_manifesto", Int64.Type}}, {})
+expression DimRecursoFonte = FonteCAT[Importar]("DimRecurso", {"arquivo_origem", "recurso_id", "competencia_nominal", "sha256_arquivo", "registros_manifesto"}, {{"registros_manifesto", Int64.Type}}, {})
+	lineageTag: 55aec8cc-11fa-44e1-9470-2cf483a3fcdd
 
-expression DimTipoAcidenteFonte =
-		FonteCAT[Importar]("DimTipoAcidente", {"Chave", "Rotulo", "tipo_acidente_original"}, {}, {})
+expression DimTipoAcidenteFonte = FonteCAT[Importar]("DimTipoAcidente", {"Chave", "Rotulo", "tipo_acidente_original"}, {}, {})
+	lineageTag: 178a56b2-a4a6-4bc6-a4a7-0d4e3be01f4c
 
-expression DimCNAEFonte =
-		FonteCAT[Importar]("DimCNAE", {"Chave", "Rotulo", "cnae_codigo", "SituacaoCodigo"}, {}, {})
+expression DimCNAEFonte = FonteCAT[Importar]("DimCNAE", {"Chave", "Rotulo", "cnae_codigo", "SituacaoCodigo"}, {}, {})
+	lineageTag: 8216004d-ff6c-4173-9957-f2278952b68a
 
-expression DimCBOFonte =
-		FonteCAT[Importar]("DimCBO", {"Chave", "Rotulo", "cbo_codigo", "SituacaoCodigo"}, {}, {})
+expression DimCBOFonte = FonteCAT[Importar]("DimCBO", {"Chave", "Rotulo", "cbo_codigo", "SituacaoCodigo"}, {}, {})
+	lineageTag: ff3f6b72-5ca9-4c32-a14d-fb5b58d451a7
 
-expression DimSexoFonte =
-		FonteCAT[Importar]("DimSexo", {"Chave", "Rotulo", "sexo_original"}, {}, {})
+expression DimSexoFonte = FonteCAT[Importar]("DimSexo", {"Chave", "Rotulo", "sexo_original"}, {}, {})
+	lineageTag: 6663adf9-4075-4b5c-b51b-33d1e0f7c851
 
-expression DimFaixaEtariaFonte =
-		FonteCAT[Importar]("DimFaixaEtaria", {"Chave", "Rotulo", "faixa_etaria_na_ocorrencia"}, {}, {})
+expression DimFaixaEtariaFonte = FonteCAT[Importar]("DimFaixaEtaria", {"Chave", "Rotulo", "faixa_etaria_na_ocorrencia"}, {}, {})
+	lineageTag: f66ec90f-6ae8-4296-9ee3-c116b29e3705
 
-expression DimNaturezaLesaoFonte =
-		FonteCAT[Importar]("DimNaturezaLesao", {"Chave", "Rotulo", "natureza_lesao_original"}, {}, {})
+expression DimNaturezaLesaoFonte = FonteCAT[Importar]("DimNaturezaLesao", {"Chave", "Rotulo", "natureza_lesao_original"}, {}, {})
+	lineageTag: 5170b3cd-117d-41b6-9333-62e150a194d7
 
-expression DimAgenteCausadorFonte =
-		FonteCAT[Importar]("DimAgenteCausador", {"Chave", "Rotulo", "agente_causador_original"}, {}, {})
+expression DimAgenteCausadorFonte = FonteCAT[Importar]("DimAgenteCausador", {"Chave", "Rotulo", "agente_causador_original"}, {}, {})
+	lineageTag: f416e637-f652-4af0-a8ce-baf488514ab4
 
 expression DimCalendarioFonte =
 		let
@@ -82,3 +86,4 @@ expression DimCalendarioFonte =
 		    AnoMes = Table.AddColumn(Mes, "AnoMes", each Date.ToText([Data], "yyyy-MM", "en-US"), type text)
 		in
 		    AnoMes
+	lineageTag: dfc885b5-54c3-4565-b4ef-1ca4975a54fe

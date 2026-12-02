@@ -1,21 +1,24 @@
 table DimFaixaEtaria
+	lineageTag: e6c0429f-2a79-497f-a25a-26f4362c6a83
 
 	column Chave
 		dataType: string
+		lineageTag: 608c9147-61c2-4c3d-a55a-c55f57e85823
 		summarizeBy: none
 		sourceColumn: Chave
 
 	column Rotulo
 		dataType: string
+		lineageTag: 085785dc-3bbd-43c4-8de9-d11e1b76dd32
 		summarizeBy: none
 		sourceColumn: Rotulo
 
 	column faixa_etaria_na_ocorrencia
 		dataType: string
+		lineageTag: 0f02df26-6b78-447a-ab3c-bbaae9d440a5
 		summarizeBy: none
 		sourceColumn: faixa_etaria_na_ocorrencia
 
 	partition DimFaixaEtaria = m
 		mode: import
-		source =
-				#"DimFaixaEtariaFonte"
+		source = #"DimFaixaEtariaFonte"

@@ -1,37 +1,51 @@
 table DimCalendario
+	lineageTag: 7d4c17a7-3e64-4d9e-8e81-4118e95637e5
 
 	column Data
 		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d4ca6521-868d-4962-bc45-9b5cd44f446e
 		summarizeBy: none
 		sourceColumn: Data
 
+		variation Variation
+			isDefault
+			relationship: 8aafdbe5-f747-4a37-97b7-16d03ed0c4f2
+			defaultHierarchy: LocalDateTable_d2d7363c-1c26-41e8-8b45-56a91dbad40d.'Hierarquia de datas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	column Ano
 		dataType: int64
+		lineageTag: d8d093a9-e091-4349-927e-e77516524653
 		summarizeBy: none
 		sourceColumn: Ano
 
 	column Trimestre
 		dataType: string
+		lineageTag: 5471b3ce-18ce-460b-a610-675d6c16f8a7
 		summarizeBy: none
 		sourceColumn: Trimestre
 
 	column MesNumero
 		dataType: int64
+		lineageTag: ba2ba7b0-f715-4386-ac71-04ca11e75d9b
 		summarizeBy: none
 		sourceColumn: MesNumero
 
 	column Mes
 		dataType: string
+		lineageTag: c10a4267-420e-405b-8816-f04b64dae369
 		summarizeBy: none
 		sourceColumn: Mes
 		sortByColumn: MesNumero
 
 	column AnoMes
 		dataType: string
+		lineageTag: 83a06fe9-f377-4b01-9e64-dcee6b40e65e
 		summarizeBy: none
 		sourceColumn: AnoMes
 
 	partition DimCalendario = m
 		mode: import
-		source =
-				#"DimCalendarioFonte"
+		source = #"DimCalendarioFonte"

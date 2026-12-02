@@ -1,21 +1,24 @@
 table DimTipoAcidente
+	lineageTag: cdb378f5-9c3e-47ec-93d7-38e795fbaf1b
 
 	column Chave
 		dataType: string
+		lineageTag: 3e609d4c-96e6-4bd5-9ed0-52cda6ed4a06
 		summarizeBy: none
 		sourceColumn: Chave
 
 	column Rotulo
 		dataType: string
+		lineageTag: d9972f4c-0e12-4bcd-9774-d9fc3e974a55
 		summarizeBy: none
 		sourceColumn: Rotulo
 
 	column tipo_acidente_original
 		dataType: string
+		lineageTag: 25504983-03a7-43ea-990e-53ce7df85910
 		summarizeBy: none
 		sourceColumn: tipo_acidente_original
 
 	partition DimTipoAcidente = m
 		mode: import
-		source =
-				#"DimTipoAcidenteFonte"
+		source = #"DimTipoAcidenteFonte"

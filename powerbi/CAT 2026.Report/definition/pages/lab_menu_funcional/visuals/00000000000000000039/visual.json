@@ -1,11 +1,13 @@
 {
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "00000000000000000039",
   "position": {
-    "height": 44,
-    "tabOrder": 1304,
+    "x": 28,
     "y": 288,
-    "z": 1300,
+    "z": 26000,
+    "height": 44,
     "width": 44,
-    "x": 28
+    "tabOrder": 28000
   },
   "visual": {
     "visualType": "actionButton",
@@ -36,9 +38,6 @@
           }
         },
         {
-          "selector": {
-            "id": "default"
-          },
           "properties": {
             "fillColor": {
               "solid": {
@@ -58,6 +57,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ],
@@ -74,9 +76,6 @@
           }
         },
         {
-          "selector": {
-            "id": "default"
-          },
           "properties": {
             "lineColor": {
               "solid": {
@@ -110,6 +109,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ],
@@ -126,9 +128,6 @@
           }
         },
         {
-          "selector": {
-            "id": "default"
-          },
           "properties": {
             "fontSize": {
               "expr": {
@@ -162,6 +161,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ],
@@ -185,9 +187,6 @@
           }
         },
         {
-          "selector": {
-            "id": "default"
-          },
           "properties": {
             "tileShape": {
               "expr": {
@@ -196,11 +195,13 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "background": [
         {
@@ -241,9 +242,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
-  "name": "00000000000000000039",
-  "howCreated": "InsertVisualButton",
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json"
+  "howCreated": "InsertVisualButton"
 }

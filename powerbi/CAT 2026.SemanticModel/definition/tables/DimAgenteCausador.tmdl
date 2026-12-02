@@ -1,21 +1,24 @@
 table DimAgenteCausador
+	lineageTag: 55e11c1e-9eec-4f15-a40b-689b9663520e
 
 	column Chave
 		dataType: string
+		lineageTag: 2eb4444b-4e0c-40c5-b9bc-535661de025b
 		summarizeBy: none
 		sourceColumn: Chave
 
 	column Rotulo
 		dataType: string
+		lineageTag: 1bf650b7-1a83-4bc5-83f0-10ca3a7a6ab1
 		summarizeBy: none
 		sourceColumn: Rotulo
 
 	column agente_causador_original
 		dataType: string
+		lineageTag: 19acb67c-3388-4875-a51b-0c0898d7f2be
 		summarizeBy: none
 		sourceColumn: agente_causador_original
 
 	partition DimAgenteCausador = m
 		mode: import
-		source =
-				#"DimAgenteCausadorFonte"
+		source = #"DimAgenteCausadorFonte"

@@ -2,6 +2,15 @@ model Model
 	culture: pt-BR
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["FatoCAT","DimCalendario","DimAnatomia","DimTipoAcidente","DimCNAE","DimCBO","DimSexo","DimFaixaEtaria","DimNaturezaLesao","DimAgenteCausador","DimRecurso","CaminhoPublicacaoCAT","FonteCAT","FatoCATFonte","DimAnatomiaFonte","DimRecursoFonte","DimTipoAcidenteFonte","DimCNAEFonte","DimCBOFonte","DimSexoFonte","DimFaixaEtariaFonte","DimNaturezaLesaoFonte","DimAgenteCausadorFonte","DimCalendarioFonte"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table FatoCAT
 ref table DimCalendario
@@ -14,84 +23,5 @@ ref table DimFaixaEtaria
 ref table DimNaturezaLesao
 ref table DimAgenteCausador
 ref table DimRecurso
-
-ref expression CaminhoPublicacaoCAT
-ref expression FonteCAT
-
-relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110001
-	fromColumn: FatoCAT.data_acidente
-	toColumn: DimCalendario.Data
-	crossFilteringBehavior: oneDirection
-	fromCardinality: many
-	toCardinality: one
-
-relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110002
-	fromColumn: FatoCAT.data_emissao_cat
-	toColumn: DimCalendario.Data
-	crossFilteringBehavior: oneDirection
-	fromCardinality: many
-	toCardinality: one
-	isActive: false
-
-relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110003
-	fromColumn: FatoCAT.chave_anatomica
-	toColumn: DimAnatomia.Chave
-	crossFilteringBehavior: oneDirection
-	fromCardinality: many
-	toCardinality: one
-
-relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110004
-	fromColumn: FatoCAT.tipo_acidente_key
-	toColumn: DimTipoAcidente.Chave
-	crossFilteringBehavior: oneDirection
-	fromCardinality: many
-	toCardinality: one
-
-relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110005
-	fromColumn: FatoCAT.cnae_key
-	toColumn: DimCNAE.Chave
-	crossFilteringBehavior: oneDirection
-	fromCardinality: many
-	toCardinality: one
-
-relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110006
-	fromColumn: FatoCAT.cbo_key
-	toColumn: DimCBO.Chave
-	crossFilteringBehavior: oneDirection
-	fromCardinality: many
-	toCardinality: one
-
-relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110007
-	fromColumn: FatoCAT.sexo_key
-	toColumn: DimSexo.Chave
-	crossFilteringBehavior: oneDirection
-	fromCardinality: many
-	toCardinality: one
-
-relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110008
-	fromColumn: FatoCAT.faixa_etaria_key
-	toColumn: DimFaixaEtaria.Chave
-	crossFilteringBehavior: oneDirection
-	fromCardinality: many
-	toCardinality: one
-
-relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110009
-	fromColumn: FatoCAT.natureza_lesao_key
-	toColumn: DimNaturezaLesao.Chave
-	crossFilteringBehavior: oneDirection
-	fromCardinality: many
-	toCardinality: one
-
-relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110010
-	fromColumn: FatoCAT.agente_causador_key
-	toColumn: DimAgenteCausador.Chave
-	crossFilteringBehavior: oneDirection
-	fromCardinality: many
-	toCardinality: one
-
-relationship 09e8cf7f-5fc2-4bc3-a08a-b2a920110011
-	fromColumn: FatoCAT.arquivo_origem
-	toColumn: DimRecurso.arquivo_origem
-	crossFilteringBehavior: oneDirection
-	fromCardinality: many
-	toCardinality: one
+ref table DateTableTemplate_e0442b98-26de-4004-bc18-4d5e6c6c7d21
+ref table LocalDateTable_d2d7363c-1c26-41e8-8b45-56a91dbad40d

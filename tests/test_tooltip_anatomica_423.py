@@ -1,0 +1,42 @@
+"""Regressão das identidades e dados da tooltip anatômica."""
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+VISUAL = ROOT / "powerbi/CAT 2026.Report/definition/pages/lab_menu_funcional/visuals/00000000000000000013/visual.json"
+
+class TooltipAnatomicaTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.visual = json.loads(VISUAL.read_text(encoding="utf-8-sig"))
+        properties = cls.visual["visual"]["objects"]["vega"][0]["properties"]
+        literal = properties["jsonSpec"]["expr"]["Literal"]["Value"]
+        cls.spec = json.loads(literal[1:-1].replace("''", "'"))
+
+    def test_contagens_numericas_sem_dupla_formatacao(self):
+        mark = next(m for m in self.spec["marks"] if m.get("name") == "silhueta")
+        tooltip = mark["encode"]["update"]["tooltip"]["signal"]
+        for field in ("Registros de CAT",):
+            self.assertIn("'" + field + "': datum['" + field + "']", tooltip)
+            self.assertNotIn("format(datum['" + field + "']", tooltip)
+        self.assertNotIn("entre elegíveis", tooltip)
+        self.assertNotIn("Registros elegíveis à silhueta", tooltip)
+        self.assertIn("Região anatômica", tooltip)
+        self.assertIn("Participação no total de registros de CAT", tooltip)
+        self.assertNotIn("title", self.spec["legends"][0])
+        self.assertEqual(self.spec["legends"][0]["fill"], "intensidade")
+        fields = [p["queryRef"] for p in self.visual["visual"]["query"]["queryState"]["dataset"]["projections"]]
+        self.assertEqual(len(fields), len(set(fields)))
+        self.assertIn("FatoCAT.Registros de CAT", fields)
+        self.assertIn("FatoCAT.% da região no contexto geral", fields)
+
+    def test_identidade_unica_de_lados_e_vistas(self):
+        regions = next(s["value"] for s in self.spec["signals"] if s["name"] == "contornos")
+        self.assertEqual(len(regions), 16)
+        mark = next(m for m in self.spec["marks"] if m.get("name") == "silhueta")
+        self.assertEqual(mark["from"]["data"], "regioesVisiveis")
+        self.assertIn("datum.grupo_anatomico", mark["encode"]["update"]["path"]["signal"])
+
+if __name__ == "__main__":
+    unittest.main()

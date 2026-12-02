@@ -4,10 +4,10 @@
   "position": {
     "x": 30,
     "y": 406,
-    "z": 1200,
+    "z": 23000,
     "height": 40,
     "width": 40,
-    "tabOrder": 1200
+    "tabOrder": 23000
   },
   "visual": {
     "visualType": "image",
@@ -21,6 +21,35 @@
                   "PackageName": "RegisteredResources",
                   "PackageType": 1,
                   "ItemName": "cat-menu-20261201.svg"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualLink": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bookmark'"
+                }
+              }
+            },
+            "bookmark": {
+              "expr": {
+                "Literal": {
+                  "Value": "'7f4c2d9e1a6b3f8c5d0e'"
                 }
               }
             }

@@ -1,26 +1,30 @@
 table DimCBO
+	lineageTag: 50036c23-859f-4b1c-b0c8-eb735884e9d0
 
 	column Chave
 		dataType: string
+		lineageTag: e755fc57-57f7-4481-9b64-b7f0621cef0c
 		summarizeBy: none
 		sourceColumn: Chave
 
 	column Rotulo
 		dataType: string
+		lineageTag: fc73e866-8c4c-45af-9a34-9af345150d66
 		summarizeBy: none
 		sourceColumn: Rotulo
 
 	column SituacaoCodigo
 		dataType: string
+		lineageTag: bca95325-e2eb-4f8c-8c3b-d1c9db884903
 		summarizeBy: none
 		sourceColumn: SituacaoCodigo
 
 	column cbo_codigo
 		dataType: string
+		lineageTag: 90b1c958-8423-4791-9a7f-2af7e121bbdf
 		summarizeBy: none
 		sourceColumn: cbo_codigo
 
 	partition DimCBO = m
 		mode: import
-		source =
-				#"DimCBOFonte"
+		source = #"DimCBOFonte"

@@ -1,21 +1,24 @@
 table DimNaturezaLesao
+	lineageTag: 813681ad-ead2-45de-9c13-291944544556
 
 	column Chave
 		dataType: string
+		lineageTag: 005cb328-3622-4862-9333-34e843a8b975
 		summarizeBy: none
 		sourceColumn: Chave
 
 	column Rotulo
 		dataType: string
+		lineageTag: a9529ef3-91e0-4da6-9c6e-b74092c7b97d
 		summarizeBy: none
 		sourceColumn: Rotulo
 
 	column natureza_lesao_original
 		dataType: string
+		lineageTag: 6b275727-85cd-4796-905d-1c953da88aca
 		summarizeBy: none
 		sourceColumn: natureza_lesao_original
 
 	partition DimNaturezaLesao = m
 		mode: import
-		source =
-				#"DimNaturezaLesaoFonte"
+		source = #"DimNaturezaLesaoFonte"
