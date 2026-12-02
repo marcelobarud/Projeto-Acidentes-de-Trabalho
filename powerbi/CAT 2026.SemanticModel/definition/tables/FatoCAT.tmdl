@@ -334,6 +334,93 @@ table FatoCAT
 	measure 'Unidade de contagem' = "Registros de CAT"
 		displayFolder: 11 Interface
 
+	/// Apresentação HTML do cartão de registros; usa a medida de negócio existente e informa quando não há registros no contexto.
+	measure 'HTML | Cartão de registros de CAT' =
+			VAR RegistrosAtuais = [Registros de CAT]
+			RETURN
+				IF(
+					ISBLANK(RegistrosAtuais),
+					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:14px;color:#566168;'>Registros de CAT</div>"
+						& "<div style='font-size:14px;font-weight:600;color:#566168;'>Sem registros no contexto</div>"
+						& "</div>",
+					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:14px;color:#566168;'>Registros de CAT</div>"
+						& "<div style='font-size:36px;font-weight:700;color:#E95D28;line-height:1.1;'>"
+						& FORMAT(RegistrosAtuais, "#,##0", "pt-BR")
+						& "</div>"
+						& "<div style='font-size:12px;color:#566168;'>Registros no contexto selecionado</div>"
+						& "</div>"
+				)
+		displayFolder: 11 Interface
+		lineageTag: 11602f97-9c4d-4286-b34c-82c2a93967fd
+
+	/// Apresentação HTML da cobertura; testa ausência no contexto sem filtro anatômico, alinhado ao denominador da medida homologada.
+	measure 'HTML | Cartão de cobertura da silhueta' =
+			VAR RegistrosContexto = [Registros no contexto sem filtro anatômico]
+			VAR CoberturaAtual = [Cobertura da silhueta]
+			RETURN
+				IF(
+					ISBLANK(RegistrosContexto),
+					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:14px;color:#566168;'>Cobertura da silhueta</div>"
+						& "<div style='font-size:14px;font-weight:600;color:#566168;'>Sem registros no contexto</div>"
+						& "</div>",
+					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:14px;color:#566168;'>Cobertura da silhueta</div>"
+						& "<div style='font-size:36px;font-weight:700;color:#E95D28;line-height:1.1;'>"
+						& FORMAT(COALESCE(CoberturaAtual, 0), "0.0%", "pt-BR")
+						& "</div>"
+						& "<div style='font-size:12px;color:#566168;'>Ignora seleção anatômica; preserva os demais filtros</div>"
+						& "</div>"
+				)
+		displayFolder: 11 Interface
+		lineageTag: 20feab81-4ca3-4b53-b22d-8f2c26d73d99
+
+	/// Apresentação HTML da contagem elegível; usa a medida anatômica existente e mantém o contexto recebido.
+	measure 'HTML | Cartão de registros elegíveis à silhueta' =
+			VAR RegistrosContexto = [Registros de CAT]
+			VAR RegistrosElegiveis = [Registros elegíveis à silhueta]
+			RETURN
+				IF(
+					ISBLANK(RegistrosContexto),
+					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:14px;color:#566168;'>Elegíveis à silhueta</div>"
+						& "<div style='font-size:14px;font-weight:600;color:#566168;'>Sem registros no contexto</div>"
+						& "</div>",
+					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:14px;color:#566168;'>Elegíveis à silhueta</div>"
+						& "<div style='font-size:36px;font-weight:700;color:#E95D28;line-height:1.1;'>"
+						& FORMAT(COALESCE(RegistrosElegiveis, 0), "#,##0", "pt-BR")
+						& "</div>"
+						& "<div style='font-size:12px;color:#566168;'>Registros em regiões representáveis</div>"
+						& "</div>"
+				)
+		displayFolder: 11 Interface
+		lineageTag: 7ce77aa2-340b-476a-af9d-5b2f2fcbca8b
+
+	/// Apresentação HTML da contagem fora da silhueta; usa a classificação anatômica publicada sem recalculá-la.
+	measure 'HTML | Cartão de registros não elegíveis à silhueta' =
+			VAR RegistrosContexto = [Registros de CAT]
+			VAR RegistrosNaoElegiveis = [Registros não elegíveis à silhueta]
+			RETURN
+				IF(
+					ISBLANK(RegistrosContexto),
+					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:14px;color:#566168;'>Fora da silhueta</div>"
+						& "<div style='font-size:14px;font-weight:600;color:#566168;'>Sem registros no contexto</div>"
+						& "</div>",
+					"<div style='font-family:Segoe UI,sans-serif;padding:16px 20px;border:1px solid #DED8CF;border-radius:18px;background-color:#FFFFFF;'>"
+						& "<div style='font-size:14px;color:#566168;'>Fora da silhueta</div>"
+						& "<div style='font-size:36px;font-weight:700;color:#E95D28;line-height:1.1;'>"
+						& FORMAT(COALESCE(RegistrosNaoElegiveis, 0), "#,##0", "pt-BR")
+						& "</div>"
+						& "<div style='font-size:12px;color:#566168;'>Registros em categorias não representadas</div>"
+						& "</div>"
+				)
+		displayFolder: 11 Interface
+		lineageTag: 8e50b8c7-1326-4f4c-b4c4-d63830682cee
+
 	column data_acidente
 		dataType: dateTime
 		summarizeBy: none

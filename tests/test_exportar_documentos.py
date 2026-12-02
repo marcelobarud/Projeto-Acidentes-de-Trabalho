@@ -394,6 +394,10 @@ class ExportarDocumentosTests(unittest.TestCase):
             "docs/design/capturas/menu-navegacao.png",
             "docs/design/capturas/visao-geral-recolhido.png",
             "docs/design/capturas/visao-geral-expandido.png",
+            "docs/design/capturas/fase-4-2-2-pagina.png",
+            "docs/design/capturas/fase-4-2-2-filtro.png",
+            "docs/design/capturas/fase-4-2-2-detalhes.png",
+            "docs/design/capturas/fase-4-2-2-cartoes.png",
             "docs/design/consolidacao/fundo-comum.svg",
             "docs/design/consolidacao/fundo-comum.png",
             "docs/design/consolidacao/icones.svg",
@@ -405,6 +409,8 @@ class ExportarDocumentosTests(unittest.TestCase):
 
         recusadas = {
             "docs/design/capturas/outra.png",
+            "docs/design/capturas/fase-4-2-2-performance-raw.png",
+            "docs/design/performance/resultado-bruto.csv",
             "docs/design/referencias/referencia-externa.png",
             "docs/design/consolidacao/outro.svg",
             "docs/design/consolidacao/outro.png",
@@ -435,6 +441,10 @@ class ExportarDocumentosTests(unittest.TestCase):
             "docs/design/capturas/menu-navegacao.png",
             "docs/design/capturas/visao-geral-recolhido.png",
             "docs/design/capturas/visao-geral-expandido.png",
+            "docs/design/capturas/fase-4-2-2-pagina.png",
+            "docs/design/capturas/fase-4-2-2-filtro.png",
+            "docs/design/capturas/fase-4-2-2-detalhes.png",
+            "docs/design/capturas/fase-4-2-2-cartoes.png",
             "docs/design/consolidacao/fundo-comum.svg",
             "docs/design/consolidacao/fundo-comum.png",
             "docs/design/consolidacao/icones.svg",
@@ -443,6 +453,8 @@ class ExportarDocumentosTests(unittest.TestCase):
             self.put(caminho, f"captura-{caminho[-5]}.png")
         self.put("docs/design/capturas/outra.png", "arbitraria")
         self.put("docs/design/capturas/menu-futuro.png", "nao autorizada")
+        self.put("docs/design/capturas/fase-4-2-2-performance-raw.png", "bruto do Performance Analyzer")
+        self.put("docs/design/performance/performance-analyzer.csv", "consulta,duracao\nHTML,279\n")
         self.put("docs/design/referencias/referencia-externa.png", "terceiro")
         self.put("powerbi/CAT 2026.Report/preview.png", "interno")
         self.put("powerbi/CAT 2026.pbip", "pbip")

@@ -226,6 +226,12 @@ Padronizar a utilização de cores nos gráficos, distinguindo categorias, desta
 - Performance aceitável.
 - Separação entre medidas analíticas e medidas de apresentação.
 
+### Registro de execução e encerramento técnico — Fase 4.2.2
+
+Os quatro cartões renderizaram no PBIP principal, que foi salvo, fechado, reaberto e atualizado com o snapshot local válido. Os valores foram reconciliados no contexto inicial (624.843 registros, 84,0% de cobertura, 525.062 elegíveis e 99.781 fora da silhueta) e com `Doença` (17.605, 44,1%, 7.767 e 9.838, respectivamente). Os filtros de tipo, período, CNAE e CBO tiveram seleção, limpeza e resposta observadas individualmente. Também foram verificados período + `Doença` (2.132 registros), CNAE `0011` (1 registro, 1 elegível e 0 fora), CNAE `0011` + janeiro (mensagens de ausência de dados nos quatro cartões) e ranking anatômico com `Mãos` (174.698). O subtítulo de cobertura esclarece que o indicador ignora a seleção anatômica. Quatro capturas finais do Desktop foram revisadas. A revisão independente final não apontou bloqueantes; 32 testes aplicáveis passaram.
+
+O Performance Analyzer foi executado uma vez: HTML 279–280 ms, linha nativa 330 ms, Deneb 287 ms e visuais nativos 322–326 ms. Não havia baseline equivalente, portanto não se conclui sobre ganho ou regressão de desempenho. Permanecem limitações do rótulo `All`, rolagem, cenários e combinações de filtro não testados, além da avaliação estética, reservada ao usuário. O Gitleaks não encontrou vazamentos no conteúdo preparado. O relatório consolidado e as evidências estão em [Fase 4.2.2](../relatorios/fases/fase-4-2-2.md).
+
 ## 6. Fase 4.2.3 — Representação anatômica interativa
 
 ### Objetivo
@@ -612,7 +618,7 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 |---|---|---|
 | 4.1.1 | Consolidação da direção visual | Encerrada tecnicamente |
 | 4.2.1 | Consolidação do relatório e homologação final | Tecnicamente concluída no escopo de página única; revisão pós-Desktop sem bloqueios; foco/contraste e estética reservados à avaliação do usuário; destinos e sincronização de filtros na Fase 4.3 |
-| 4.2.2 | Cartões, filtros e componentes | Planejada |
+| 4.2.2 | Cartões, filtros e componentes | Encerrada tecnicamente; revisão independente sem bloqueantes e 32 testes aplicáveis aprovados; Gitleaks sem vazamentos no conteúdo preparado; avaliação estética reservada ao usuário |
 | 4.2.3 | Representação anatômica interativa | Planejada |
 | 4.2.4 | Design System e backgrounds | Planejada |
 | 4.3 | Construção das páginas analíticas | Planejada |
