@@ -1,0 +1,95 @@
+{
+  "nome": "Referências experimentais de identidade visual CAT",
+  "estado": "inventário local; não aprovado como Design System definitivo",
+  "fonte": "PBIP ativo powerbi/CAT 2026.Report/definition/; página Visão geral",
+  "observacao": "Este arquivo documenta valores observados. Não é lido pelo PBIP e não aplica configurações.",
+  "canvas": {
+    "larguraPx": 1920,
+    "alturaPx": 1200,
+    "ajuste": "FitToWidth"
+  },
+  "cores": {
+    "canvas": { "valor": "#F4F1EB", "papel": "fundo da página" },
+    "superficie": { "valor": "#FFFFFF", "papel": "superfície dos cartões HTML" },
+    "textoPrincipal": { "valor": "#25292B", "papel": "título e rail; o Deneb usa #202B31 em foco" },
+    "textoSecundario": { "valor": "#566168", "papel": "subtítulo, rótulos e complementos" },
+    "acento": { "valor": "#E95D28", "papel": "breadcrumb, valor dos cartões e estado ativo" },
+    "anatomiaBaixa": { "valor": "#DED8CF", "papel": "borda e extremo claro da escala quantitativa Deneb" },
+    "anatomiaAlta": { "valor": "#A84200", "papel": "extremo escuro da escala quantitativa Deneb" },
+    "contrasteClaro": { "valor": "#FFFFFF", "papel": "texto/ícones no rail, contorno de segmentos e superfícies" }
+  },
+  "tipografia": {
+    "familia": "Segoe UI",
+    "tituloPaginaPt": 32,
+    "breadcrumbPt": 14,
+    "subtituloPt": 16,
+    "segmentacaoCabecalhoD": 18,
+    "segmentacaoItensD": 16,
+    "segmentacaoTituloD": 20,
+    "tituloVisualD": 20,
+    "eixosGraficosD": 16,
+    "rotulosLinhaD": 14,
+    "legendaRoscaD": 14,
+    "rotulosRoscaD": 14,
+    "rotulosBarrasD": 16,
+    "cartaoNativoOcultoValorD": 40,
+    "cartaoNativoOcultoCategoriaD": 20,
+    "cartaoNativoOcultoTituloD": 16,
+    "cartaoTituloPx": 20,
+    "cartaoValorPx": 46,
+    "cartaoComplementoPx": 18,
+    "cartaoSemDadosPx": 20,
+    "denebRotuloVistaPx": 16,
+    "denebRotuloEscalaPx": 14,
+    "observacao": "Tamanhos medidos/registrados em componentes distintos; não normalizar unidades sem testar a renderização."
+  },
+  "espacamentoExperimental": {
+    "unidadePx": 8,
+    "intervalosPreferenciaisPx": [16, 24, 32],
+    "observacao": "Guia do conceito de fundo; o PBIP atual não usa uma grade uniforme."
+  },
+  "dimensoesAtuaisPx": {
+    "segmentacao": [366, 104],
+    "denebCanvas": [570, 470],
+    "linhaMensal": [1096, 250],
+    "rosca": [500, 200],
+    "barrasRegioes": [582, 200],
+    "rankingCNAE": [1696, 176],
+    "cartoesHTML": "404–406 x aproximadamente 168",
+    "alvoIconeMenu": [40, 40],
+    "alvoBotaoMenu": [44, 44]
+  },
+  "bordas": {
+    "cartaoHTML": { "cor": "#DED8CF", "espessuraPx": 1, "raioPx": 18 },
+    "contornoDenebPx": 2.5,
+    "hoverDeneb": { "cor": "#202B31", "espessuraPx": 2.8 },
+    "menu": { "espessuraPBIR_D": 1, "raioPBIR_D": 16 },
+    "botao": { "raioPBIR_L": 8 }
+  },
+  "categoriasESeries": {
+    "serieMensal": "#E95D28",
+    "barrasRegioes": "#E95D28",
+    "rankingCNAE": "#E95D28",
+    "roscaTipoAcidente": "herdado do tema padrão; não definido no visual PBIR",
+    "colecaoTemaNoRelatorio": "vazia"
+  },
+  "estados": {
+    "ativoMenu": "#E95D28",
+    "inativoMenu": "#FFFFFF sobre rail escuro",
+    "selecionadoAnatomia": "opacidade 1; escala quantitativa ativa",
+    "naoSelecionadoAnatomia": "opacidade 0.35",
+    "hoverAnatomia": "#202B31, 2.8 px",
+    "indisponivel": "herdado/não definido como estilo global",
+    "selecionadoFiltro": "herdado/não definido como token global",
+    "alertaPositivoNegativo": "herdado/não definido"
+  },
+  "escalaAnatomica": {
+    "campoDominio": "Registros elegíveis à silhueta",
+    "transformacao": "sqrt",
+    "zero": true,
+    "nice": false,
+    "extremos": ["#DED8CF", "#A84200"],
+    "dinamica": true,
+    "aplicacao": "especificação Deneb ativa; tema genérico não a substitui"
+  }
+}

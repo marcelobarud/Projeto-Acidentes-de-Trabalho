@@ -22,6 +22,8 @@ MANIFEST = "COMMIT.md"
 MANIFEST_HEADER = "# Exportação documental por commit\n"
 DOC_EXTENSIONS = {".md", ".markdown", ".rst", ".adoc", ".asciidoc", ".txt", ".pdf", ".docx", ".odt", ".pptx"}
 STRUCTURED_DOCUMENTS = {
+    "docs/design/fase-4-2-4/paleta-sistema.json",
+    "docs/design/fase-4-2-4/tema-power-bi-experimental.json",
     "docs/dados/amostras-cat.json",
     "docs/dados/inventario-cat.json",
     "docs/dados/qualidade-cat-piloto.json",
@@ -29,6 +31,8 @@ STRUCTURED_DOCUMENTS = {
     "docs/dados/cenarios-cat-2026.json",
 }
 IMAGE_DOCUMENTS = {
+    "docs/design/fase-4-2-4/backgrounds/base.svg",
+    "docs/design/fase-4-2-4/backgrounds/base.png",
     "docs/design/capturas/proposta-a.png",
     "docs/design/capturas/proposta-b.png",
     "docs/design/capturas/proposta-c.png",

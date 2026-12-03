@@ -600,7 +600,7 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 | 4.2.1 | Consolidação do relatório e homologação final | Tecnicamente concluída no escopo de página única; revisão pós-Desktop sem bloqueios; foco/contraste e estética reservados à avaliação do usuário; destinos e sincronização de filtros na Fase 4.3 |
 | 4.2.2 | Cartões, filtros e componentes | Encerrada tecnicamente; revisão independente sem bloqueantes e 32 testes aplicáveis aprovados; Gitleaks sem vazamentos no conteúdo preparado; avaliação estética reservada ao usuário |
 | 4.2.3 | Representação anatômica interativa sobre geometria original | Encerrada tecnicamente após aprovação manual reportada pelo usuário; cenários individuais não enumerados constam como não confirmados |
-| 4.2.4 | Design System e backgrounds | Planejada; depende de direcionamento do usuário |
+| 4.2.4 | Design System e backgrounds | Encerrada tecnicamente com recursos separados; aplicação futura requer homologação |
 | 4.2.5 | Pesquisa de fontes e enriquecimento analítico | Futura; não iniciada nem autorizada automaticamente |
 | 4.3 | Construção das páginas analíticas | Planejada |
 | 5 | Homologação geral | Planejada |

@@ -72,3 +72,12 @@ Atualize este documento conforme as decisões e validações sejam concluídas. 
 ### Referências tipográficas avaliadas — Fase 4.2.3
 
 A implementação pelo Codex propôs na página Visão geral: título principal 32 pt, subtítulo 16 pt, breadcrumb 14 pt, filtros 18/16 pt e eixos/rótulos em geral 14–16 pt. No mapa, rótulos das vistas usam 16 px e a legenda 14 px. Os quatro cartões HTML usam títulos 20 px, valores 46 px, textos complementares 18 px e preenchimento 8 × 18 px. Durante a homologação manual, o usuário fez ajustes diretamente no relatório e confirmou que a versão atual está correta; portanto, esses valores registram a proposta técnica inicial e não necessariamente cada valor final salvo no PBIP. Consulte o relatório da fase para a distinção entre os ajustes implementados e os realizados pelo usuário.
+
+
+## Design System reutilizável — Fase 4.2.4
+
+A referência corrente é o PBIP aprovado, com canvas 1920 × 1200; a extração das posições e estilos está no [inventário ativo](docs/design/fase-4-2-4/inventario-ativo.md). O [catálogo estruturado](docs/design/fase-4-2-4/paleta-sistema.json) distingue valores encontrados de estados herdados ou não definidos. Não converter automaticamente unidades PBIR `D`, CSS px e fontes Vega.
+
+O [tema JSON experimental](docs/design/fase-4-2-4/tema-power-bi-experimental.json) é separado e não foi aplicado: seus `dataColors` são proposta e podem substituir cores herdadas dos gráficos. Testá-lo primeiro em cópia. Formatação nativa, CSS dos cartões HTML, SVG e Vega/Deneb têm fontes próprias; o tema não as controla integralmente. A escala anatômica continua dinâmica na especificação ativa.
+
+O [background base editável](docs/design/fase-4-2-4/backgrounds/README.md) preserva o menu e as superfícies como objetos do relatório. A composição específica da Visão geral permanece nos visuais, evitando duplicação. Para construir páginas futuras, siga o [guia prático](docs/design/fase-4-2-4/guia-de-paginas.md); nenhuma página foi adicionada nesta fase. Os SVGs atuais registrados diferem da prancha histórica, como documentado no inventário. Contraste, foco, acessibilidade e aplicação efetiva dos novos recursos exigem validação própria.

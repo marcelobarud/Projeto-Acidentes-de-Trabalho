@@ -38,6 +38,10 @@ O usuário aprovou a homologação da Fase 2.3.1 e definiu 2026 como foco da pri
 
 Fase encerrada tecnicamente após homologação manual reportada pelo usuário, que fez ajustes diretamente no relatório e confirmou que o resultado atual está correto. O escopo preservou a geometria anatômica original, retirou a aparência tridimensional e manteve uma identidade por grupo anatômico entre vistas, sem inferir lateralidade. O aceite do estado final não detalha individualmente todos os cenários testados. A implementação estrutural, as reconciliações independentes e os testes automatizados do Codex estão distinguidos dos testes visuais e interativos realizados predominantemente pelo usuário no [relatório da Fase 4.2.3](relatorios/fases/fase-4-2-3.md).
 
+## Fase 4.2.4 — Design System e backgrounds
+
+Consolidação documental e recursos reutilizáveis sobre a página Visão geral aprovada, sem alterar PBIP ou modelo. Inclui [inventário ativo](design/fase-4-2-4/inventario-ativo.md), [guia de construção](design/fase-4-2-4/guia-de-paginas.md), tema e background separados e [diagnóstico técnico](design/fase-4-2-4/diagnostico-modelo.md). A aplicação futura de tema/fundo exige teste em cópia e homologação manual; a [fase 4.2.4](relatorios/fases/fase-4-2-4.md) não inicia a etapa 4.2.5.
+
 ## Fase 4.2.5 — Pesquisa de fontes e enriquecimento analítico (futura)
 
 Prevista após a consolidação do Design System e antes das páginas analíticas definitivas. Objetivos gerais: investigar referências oficiais e fontes complementares, avaliar enriquecimento de dimensões e disponibilidade/qualidade de informações, documentar cobertura, licenças e limitações, e apresentar possibilidades para aprovação. Pesquisa e incorporação de fontes não iniciadas nem autorizadas nesta etapa documental.

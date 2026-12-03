@@ -1,0 +1,154 @@
+# Inventário do Design System ativo — Fase 4.2.4
+
+**Natureza:** inventário estrutural do PBIP local; não é uma homologação visual no Power BI Desktop nem uma aprovação estética.
+**Fonte inspecionada:** `powerbi/CAT 2026.Report/definition/`, incluindo a página ativa `lab_menu_funcional` e recursos registrados no relatório.
+**Estado observado:** 2 de dezembro de 2026. A inspeção foi somente leitura. O tema apresentado em arquivo separado não foi aplicado.
+
+## Estado e limites
+
+O relatório ativo tem uma página, exibida como **Visão geral**, com canvas de **1920 × 1200 px** e ajuste `FitToWidth`. A camada semântica, DAX, geometria, filtros, relações, bookmarks e recursos não foram alterados por este inventário. O estado do PBIP contém configurações locais e alterações alheias a este inventário; este documento descreve os arquivos encontrados e não pretende atribuir sua autoria.
+
+Os tamanhos, cores e posições abaixo são referências observadas na definição PBIR ou nas medidas de apresentação. São valores experimentais para subsidiar o Design System, não tokens aprovados para aplicação global. A validação visual e comportamental de cada componente permanece dependente do Desktop e da avaliação humana.
+
+## Canvas, fundo e hierarquia
+
+| Elemento | Evidência estrutural | Referência de trabalho |
+|---|---|---|
+| Canvas | `page.json`: largura 1920, altura 1200 | Preservar como base inicial; qualquer mudança requer justificativa e nova avaliação de encaixe. |
+| Ajuste | `displayOption: FitToWidth` | A escala aparente varia conforme a janela e a resolução do Desktop. |
+| Fundo | Preenchimento de página `#F4F1EB`, transparência `0D` | Fundo claro quente. O valor de transparência está no PBIR; não inferir o aspecto final só pelo arquivo. |
+| Rail recolhido | Caixa de navegação em x=0, largura 116, altura 1200; fundo `#25292B` com transparência `0D` | Estado inicial observado na estrutura. |
+| Rail expandido | Caixa em x=0, largura 280, altura 1200, marcada oculta; botões textuais também ocultos | Estado alternativo controlado por bookmarks. Não há autorização para converter essas dimensões em regra global. |
+| Cabeçalho | Breadcrumb x=122, y=34, 1100 × 33; título x=118, y=66, 1450 × 64; subtítulo x=122, y=126, 1500 × 38 | A estrutura tem respiros de aproximadamente 32 px entre breadcrumb/título e 0–22 px entre título/subtítulo. Validar a escala real no Desktop. |
+| Escala de espaçamento | O conceito de fundo registra 8 px como unidade, com intervalos preferenciais de 16, 24 e 32 px | Referência experimental; a página ativa tem coordenadas não uniformes e não adota um grid rígido. |
+
+## Paleta observada
+
+| Uso observado | HEX | Evidência / ressalva |
+|---|---|---|
+| Canvas | `#F4F1EB` | Fundo da página ativa e do conceito de fundo. |
+| Superfície de cartão | `#FFFFFF` | Medidas HTML. |
+| Texto principal do cabeçalho/rail | `#25292B` | Título e rail. No Deneb, o contorno de foco usa `#202B31`. |
+| Texto secundário | `#566168` | Subtítulo, rótulos e textos complementares. |
+| Acento | `#E95D28` | Breadcrumb, valor principal dos cartões e estado ativo do menu. |
+| Acento escuro da escala anatômica | `#A84200` | Extremo da escala dinâmica de preenchimento do Deneb; não substituir pelo acento da interface. |
+| Borda / extremo claro da escala anatômica | `#DED8CF` | Borda de cartões e extremo inferior da escala dinâmica do Deneb. |
+| Branco de contraste | `#FFFFFF` | Texto/ícones sobre rail, contorno dos segmentos e superfície dos cartões; o papel depende do componente. |
+
+### Categorias, séries e rankings
+
+| Visual | Cor registrada | Categoria/série |
+|---|---|---|
+| Linha mensal (visual 12) | `#E95D28` | Série única; preenchimento explícito. |
+| Rosca por tipo (visual 14) | Herdado do tema padrão do Power BI; não definido no `dataPoint` do visual. | `DimTipoAcidente[Rotulo]`; o bloco `legend` define rótulos, mas não uma paleta por categoria. `themeCollection` do relatório está vazio. |
+| Barras de regiões (visual 15) | `#E95D28` | Cor única explícita. |
+| Ranking CNAE (visual 16) | `#E95D28` | Cor única explícita. |
+| Deneb anatômico | Escala quantitativa dinâmica `#DED8CF` → `#A84200` | Campo de elegibilidade e domínio observados na especificação Vega; detalhados abaixo. |
+
+Não há paleta categórica configurada para a rosca no PBIP. O tema experimental apresentado em arquivo separado contém `dataColors`, que pode alterar essa herança se importado; sua aplicação exige validação posterior no Desktop.
+
+O Deneb mantém sua própria escala quantitativa: função `sqrt`, domínio zero, sem arredondamento `nice`, campo `Registros elegíveis à silhueta`, com extremos `#DED8CF` e `#A84200`. A escala está vinculada aos dados e não é substituída pelo tema experimental. Ela tem rótulos numéricos de 14 px e não declara título no bloco de legenda. O arquivo do tema é deliberadamente básico e não redefine cores específicas da anatomia.
+
+## Tipografia e componentes
+
+| Componente | Valor atualmente registrado | Unidade / notas |
+|---|---:|---|
+| Família base | Segoe UI | Cabeçalhos, menu e cartões HTML. |
+| Breadcrumb | 14 | pt; negrito; `#E95D28`. |
+| Título principal | 32 | pt; negrito; `#25292B`. |
+| Subtítulo | 16 | pt; regular; `#566168`. |
+| Segmentações: cabeçalho | 18 | PBIR `D`; unidade mantida como serializada. |
+| Segmentações: itens | 16 | PBIR `D`; unidade mantida como serializada. |
+| Segmentações: título do visual | 20 | PBIR `D`; unidade mantida como serializada. |
+| Título de gráficos e mapa | 20 | PBIR `D`; declarado nos contêineres dos visuais. |
+| Eixos de linha e barras | 16 | PBIR `D`; categoria e valor. |
+| Rótulos da linha | 14 | PBIR `D`. |
+| Legenda e rótulos da rosca | 14 | PBIR `D`. |
+| Rótulos de barras | 16 | PBIR `D`. |
+| Cartões nativos históricos ocultos | 40 (valor), 20 (categoria), 16 (título) | PBIR `D`; três visuais `card` estão `isHidden: true`, logo não são os quatro cartões expostos. |
+| Menu expandido: marca | 15 | pt; negrito; branco. |
+| Menu expandido: seção | 9 | pt; negrito; `#E95D28`. |
+| Menu expandido: item | 11 | pt; negrito; branco. |
+| Menu: texto de botão | 11 | PBIR `D`; declarado em cada botão. |
+| Cartões HTML: título | 20 | px. |
+| Cartões HTML: valor principal | 46 | px; negrito; linha 1.05. |
+| Cartões HTML: complemento | 18 | px. |
+| Cartões HTML: estado sem dados | 20 | px; peso 600. |
+| Cartões HTML: padding | 8 × 18 | px, vertical × horizontal. |
+| Deneb: nomes das vistas | 16 | px; peso 600; `#566168`. |
+| Deneb: rótulos da escala | 14 | px; `#566168`. |
+
+Os quatro cartões HTML usam a medida analítica `Registros de CAT` ou suas medidas derivadas através de medidas de apresentação. Os visuais medem aproximadamente 404–406 × 168 px e começam em y≈999 px. A ordem no relatório é registros de CAT, cobertura da silhueta, elegíveis e fora da silhueta. Há três visuais nativos de cartão em posições anteriores, mas todos estão marcados `isHidden: true` na página ativa; os HTML são os cartões expostos na definição atual.
+
+Os valores nativos foram lidos dos objetos de formato PBIR de cada visual, sem conversão de unidades: segmentações 05–08 declaram texto do cabeçalho 18D, itens 16D e título 20D; linha 12 declara eixo de categoria 16D, eixo de valor 16D, rótulos 14D e título 20D; rosca 14 declara legenda e rótulos 14D e título 20D; barras 15 e 16 declaram eixos de categoria/valor e rótulos 16D, título 20D. O Deneb declara título 20D no contêiner e 16/14 px internamente na especificação Vega. Os visuais de cartão nativo 09–11 têm 40D/20D/16D, mas estão ocultos. Não inferir que esses tamanhos PBIR são equivalentes a CSS px ou pontos.
+
+## Geometria e posições dos módulos
+
+Coordenadas em pixels do canvas PBIR. Casas decimais foram mantidas para demonstrar o posicionamento registrado; valores aproximados servem apenas à leitura.
+
+| Módulo | x | y | largura | altura | Função / campos observados |
+|---|---:|---:|---:|---:|---|
+| Segmentador de período | 179 | 164 | 366 | 104 | `DimCalendario[AnoMes]`; título Período. |
+| Segmentador de tipo | 621 | 164 | 366 | 104 | `DimTipoAcidente[Rotulo]`. |
+| Segmentador de CNAE | 1063 | 164 | 366 | 104 | `DimCNAE[Rotulo]`. |
+| Segmentador de CBO | 1505 | 164 | 366 | 104 | `DimCBO[Rotulo]`. |
+| Mapa anatômico Deneb | 179 | 304 | 570 | 470 | Duas vistas, anterior e posterior; compartilham identidade analítica por grupo. Geometria original preservada. |
+| Série mensal | 779 | 304 | 1096 | 250 | `DimCalendario[AnoMes]` × `Registros de CAT`. |
+| Rosca de tipo | 779 | 568 | 500 | 200 | `DimTipoAcidente[Rotulo]` × `Registros de CAT`. |
+| Barras de regiões | 1293 | 568 | 582 | 200 | `DimAnatomia[grupo_anatomico]` × `Registros elegíveis à silhueta`. |
+| Ranking por CNAE | 179 | 802 | 1696 | 176 | `DimCNAE[Rotulo]` × `Registros de CAT`. |
+| Cartões HTML (quatro) | 178–1871 | 999 | 404–406 | 168 | Quatro medidas de apresentação HTML; ver tipografia. |
+
+As quatro segmentações ocupam uma linha com intervalo livre aproximado de 76 px entre caixas adjacentes. O arranjo é o estado ativo inspecionado e não estabelece a grade de páginas futuras.
+
+### Dimensões e bordas observadas
+
+- Segmentadores: 366 × 104 px cada.
+- Mapa Deneb: 570 × 470 px; o conteúdo Vega declara 548 × 420 px.
+- Série mensal: 1096 × 250 px; rosca: 500 × 200 px; barras de regiões: 582 × 200 px; ranking: 1696 × 176 px.
+- Cartões HTML: 404–406 × aproximadamente 168 px; raio 18 px, borda 1 px `#DED8CF`, padding 8 × 18 px.
+- Contêiner do rail/textbox: borda 1D, raio 16D e `#DED8CF`; botão: arredondamento 8L. Unidades `D` e `L` são mantidas conforme o formato PBIR, sem conversão presumida.
+- Segmentos Deneb: contorno branco de 2,5 px; hover com contorno `#202B31` de 2,8 px.
+
+## Navegação lateral e ícones
+
+O rail referencia seis recursos SVG registrados no `report.json`: `cat-visao-geral-neutro-20261201.svg`, `cat-anatomia-20261201.svg`, `cat-tendencia-20261201.svg`, `cat-detalhes-20261201.svg`, `cat-filtros-20261201.svg` e `cat-menu-20261201.svg`. Os SVGs usam `viewBox="0 0 24 24"`; os ícones são brancos sobre o rail escuro e a variação neutra de visão geral é usada pelo visual 20. Há sete arquivos `cat-*.svg` no diretório de recursos: `cat-visao-geral-20261201.svg` também está presente como arquivo, mas não aparece na lista `resourcePackages` nem é referenciado pelos visuais da página no PBIP inspecionado; seu registro/renderização não foi confirmado. A referência histórica editável [prancha `icones.svg`](../consolidacao/icones.svg) é documentação-fonte separada e não está registrada como recurso do relatório.
+
+Na página ativa, os cinco alvos de ícone têm caixas de 40 × 40 px em x=30, com y=174, 232, 290, 348 e 406 px. Quatro botões de 44 × 44 px aparecem em x=28, y=172/230/288/346; o botão de ação do menu fica em x=28, y=404. Na navegação expandida, botões textuais de 184 × 44 px ficam em x=82, y=172/230/288/346/404. A caixa textual expandida de 280 × 1200 px também está oculta no estado inicial. A estrutura identifica bookmark para expansão; o registro de funcionamento histórico pertence aos relatórios das fases anteriores e não foi reexecutado nesta inspeção.
+
+Os destinos adicionais representam espaços de evolução; não inferir que a simples presença de um ícone indique conteúdo implementado ou homologado. Estado e rótulo devem continuar coerentes com rotas existentes.
+
+## Estados de interação e estados semânticos
+
+| Estado | Evidência atual | Ausências / cautela |
+|---|---|---|
+| Navegação ativa | Botão de `Visão geral` e variação de ícone em `#E95D28`; os demais alvos aparecem em branco. | Estado ativo de páginas ainda não implementadas não se define por cor; somente rotas reais devem ser anunciadas. |
+| Ação do menu | Botão de 44 × 44 px; fundo de destaque `#E95D28`; ícone de 22D registrado, embora `show=false` no objeto de ícone do botão. | O estado de foco por teclado não está descrito por um token visual global. |
+| Seleção anatômica | A forma usa opacidade 1 para elemento selecionado e 0,35 para `__selected__ == 'off'`; mantém escala dinâmica. | Validação visual dessa expressão não foi reexecutada neste inventário. |
+| Hover anatômico | Contorno `#202B31`, 2,8 px. | Estado de foco distinto de hover não está definido nesta página. |
+| Indisponível | Não definido como token visual; visuais de navegação futura/oculta estão marcados `isHidden`. | Não inventar uma cor ou aparência para indisponibilidade sem direção e validação. |
+| Seleção de segmentação | Configuração pertence ao visual nativo; não há estado global documentado neste inventário. | Não há token global de seleção para filtros. |
+| Alerta / positivo / negativo | Não definido como paleta semântica no relatório inspecionado. | Manter “herdado/não definido” até decisão; os tons atuais de anatomia não são estados de alerta. |
+| Borda/superfície | `#DED8CF` e `#FFFFFF` em cartões; rail escuro e canvas claro. | Espessuras e arredondamentos são locais aos componentes, não universais. |
+
+## Deneb anatômico e identidade analítica
+
+O visual Deneb recebe `DimAnatomia[grupo_anatomico]`, `Registros elegíveis à silhueta`, `Registros de CAT` e `% da região no contexto geral`. A especificação Vega contém os contornos e os nomes das vistas anterior/posterior. Os campos quantitativos vêm do modelo; cor e tooltip dependem desses campos e do grupo anatômico, sem somar a representação duplicada das duas vistas. A geometria é mantida como está no PBIP ativo.
+
+A tooltip registrada contém nome da região, quantidade de registros de CAT e participação percentual no total de registros do contexto analítico, em formatação `pt-BR`. A medida de participação elegível permanece no modelo, mas não é listada nessa apresentação. A inspeção é estrutural: não executou DAX, não calculou os valores nem testou hover/seleção no Desktop.
+
+## Arquivos de suporte desta fase
+
+- [Paleta e referências de tokens](paleta-sistema.json) — inventário experimental em JSON, não aplicado.
+- [Tema Power BI separado](tema-power-bi-experimental.json) — ponto de partida conservador; não importado nem aplicado.
+- [Fundo comum existente](../consolidacao/background.md) e seus SVG/PNG — proposta histórica, não fundo global aprovado.
+- [Componentes HTML](../componentes-html.md) — evidências e limitações anteriores dos cartões.
+- Capturas não são incorporadas neste inventário: a captura antes associada à Fase 4.2.3 foi excluída desta referência por não estar validada como imagem completa e rastreável. A revisão aqui é baseada nos arquivos estruturais listados acima.
+
+## Critérios para consolidação futura
+
+1. Revisar estes valores junto com o usuário antes de declará-los padrões definitivos.
+2. Confirmar legibilidade em escala de visualização real, contraste, cortes, foco e consistência no Desktop.
+3. Tratar separadamente tokens de interface e escalas quantitativas de gráficos/Deneb.
+4. Testar qualquer tema importado numa cópia ou contexto controlado antes de incorporá-lo ao PBIP, pois temas podem afetar visuais nativos existentes.
+5. Manter medidas de apresentação separadas das regras de negócio e preservar dimensões, contexto e identidade analítica homologados.

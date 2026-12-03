@@ -1,0 +1,14 @@
+{
+  "name": "CAT 2026 — paleta experimental conservadora",
+  "dataColors": [
+    "#E95D28",
+    "#A84200",
+    "#566168",
+    "#25292B",
+    "#DED8CF",
+    "#FFFFFF"
+  ],
+  "background": "#F4F1EB",
+  "foreground": "#25292B",
+  "tableAccent": "#E95D28"
+}

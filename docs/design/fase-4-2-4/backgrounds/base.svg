@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Fundo base reutilizável CAT</title>
+  <desc id="descricao">Fundo uniforme da página; a faixa lateral de navegação é reservada aos objetos interativos do relatório e não é desenhada nesta imagem.</desc>
+  <metadata>Canvas 1920x1200. Área de navegação: x=0..116 recolhido, x=0..280 expandido, gerenciada pelos objetos do PBIP. Cor confirmada em page.json.</metadata>
+  <rect id="fundo-geral" x="0" y="0" width="1920" height="1200" fill="#F4F1EB"/>
+</svg>
