@@ -607,3 +607,6 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 | Checkpoint | Decisão sobre a continuidade do projeto | Pendente |
 
 O planejamento vigente termina na homologação geral e no checkpoint de decisão estratégica.
+
+
+O candidato dimensional da Fase 4.2.5 foi preparado isoladamente; promoção e integração ao Power BI aguardam decisão do usuário e o tratamento das ressalvas de proveniência, vigência e termos. A fase permanece aberta. [Relatório](../relatorios/fases/fase-4-2-5.md).

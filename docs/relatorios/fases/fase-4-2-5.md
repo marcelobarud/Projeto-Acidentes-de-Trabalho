@@ -31,3 +31,14 @@ Cobertura por competência, duplicidades e armazenamento devem ser demonstrados 
 ## Validação e armazenamento
 
 A estimativa exploratória de títulos CBO na dimensão em CSV é acréscimo de 72.822 bytes; não estima compressão VertiPaq nem PBIX. Para CNAE, estimativa depende da decisão sobre a chave. O script exploratório exige supressão mínima de 20; não exibe células individuais pequenas. A revisão independente indicou correções de supressão complementar e da fronteira de arredondamento, aplicadas ao script. Testes: seis de auditoria de campos e 19 do exportador aprovados; compilação do script passou. Fontes e resultados são apenas checkpoint, sujeitos à aprovação e aos termos de cada referência.
+
+
+## Checkpoint de enriquecimento candidato
+
+O [candidato dimensional isolado](../../pesquisas/fase-4-2-5-candidato.md) não é uma publicação do contrato de produção e não foi promovido. A fato e outras dimensões permanecem byte idênticas; 624.852 registros, zero órfãos e nove dimensões com chaves únicas. Em janeiro–setembro: 624.843 = 525.062 elegíveis + 99.781 fora. A segunda execução levou 8,158 s e o diretório total ocupou 81.788.778 bytes. CBO preserva os atributos originais e acrescenta hierarquia; CNAE acrescenta seção, divisão, grupo e classe, sem inferir subclasse. Não houve atualização ou integração no Power BI.
+
+A [referência CBO](../../pesquisas/fase-4-2-5-cbo.md) contém hierarquia validada por prefixos; sua vigência histórica e termos explícitos de redistribuição não foram confirmados. A [auditoria CNAE](../../pesquisas/fase-4-2-5-cnae.md) encontrou que a transformação local valida quatro dígitos e não documenta remoção do verificador; a correspondência pelo prefixo oficial é estrutural e não comprova semântica da origem. O manifesto candidato registra hashes das entradas derivadas, mas não vincula automaticamente os hashes dos recursos oficiais brutos: referências estão temporárias, não versionadas para produção. Resolver proveniência, termos e materialização reproduzível antes de promoção.
+
+A [investigação geográfica](../../pesquisas/fase-4-2-5-geografia.md) analisou nove recursos no grão de linhas de arquivos e observou divergências sistemáticas entre UFs; coerência do prefixo municipal não prova município completo nem local do acidente. A [pesquisa de agentes e natureza](../../pesquisas/fase-4-2-5-agentes-natureza.md) preserva rótulos e não atribui códigos eSocial por semelhança. Ambas requerem decisão específica antes de integração.
+
+A revisão independente identificou riscos de gravação sobre snapshot, de supressão de células e de proveniência. As saídas CBO/CNAE agora usam criação exclusiva e recusam destino em dados ativos; células pequenas e complementares foram suprimidas nas evidências. Revisão estrutural não substitui execução no Power BI nem validação de licença e vigência. Gitleaks e testes aplicáveis são executados no encerramento do checkpoint; a fase permanece aberta até decisão do usuário.

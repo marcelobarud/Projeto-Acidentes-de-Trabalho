@@ -126,3 +126,8 @@ O tema-base CY24SU10 veio do pacote de exemplo do [Microsoft Fabric CLI](https:/
 ### Checkpoint da Fase 4.2.5
 
 Pesquisa de fontes e testes exploratórios registrados em [fase-4-2-5.md](relatorios/fases/fase-4-2-5.md). A integração permanece condicionada à decisão do usuário; a fase não está integralmente concluída.
+
+
+### Candidato dimensional — checkpoint 4.2.5
+
+O [candidato isolado](pesquisas/fase-4-2-5-candidato.md) foi preparado sem promoção e sem alteração do Power BI; integração definitiva e encerramento dependem da decisão do usuário. Ver [relatório](relatorios/fases/fase-4-2-5.md).

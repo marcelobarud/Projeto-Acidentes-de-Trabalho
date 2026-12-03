@@ -65,7 +65,7 @@ As contagens são agregadas por arquivo/competência de origem. O limiar mínimo
 
 ## Hipóteses, recomendações e limites
 
-**Hipótese a verificar:** os códigos locais CNAE de quatro dígitos são o corpo da chave de classe CNAE 2.0, com o dígito verificador removido pela preparação atual. O encaixe estrutural foi unívoco para 660 códigos, mas a regra de preparação que originou os valores não foi alterada nem auditada nesta pesquisa.
+**Atualização da auditoria:** a preparação atual valida quatro dígitos e preserva o original, sem etapa identificada que remova o dígito verificador. O encaixe estrutural é unívoco para 660 códigos, mas não prova a origem ou semântica do código na CAT; consulte [auditoria CNAE](fase-4-2-5-cnae.md).
 
 **Recomendação:** em uma etapa autorizada de enriquecimento, testar uma tabela de referência versionada e documentar, por dimensão, a chave local, o código oficial, título/descrição, edição, data da coleta, hash, regra de normalização e motivo das não correspondências. Preservar o código e rótulo originais, incluir categoria explícita para códigos sem match e validar novamente a cobertura ponderada por registros antes de conectar a referência ao modelo. Não combinar nem inferir uma relação CBO↔CNAE: as classificações descrevem eixos analíticos diferentes, e nenhum cruzamento entre elas foi pesquisado ou encontrado nesta atividade.
 
