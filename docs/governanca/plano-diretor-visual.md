@@ -613,3 +613,8 @@ O snapshot v3 foi integrado ao PBIP principal e homologado manualmente pelo usu�
 
 
 O encerramento técnico da Fase 4.2.5 depende apenas das verificações finais de regressão, revisão independente, Gitleaks, commit local e exportação documental. A Fase 4.3 permanece planejada e não iniciada; requer autorização própria. Consulte o [relatório](../relatorios/fases/fase-4-2-5.md).
+
+
+### Planejamento 4.3.0
+
+O usuário aprovou a construção inicial das oito páginas, sem combinação ou exclusão nesta etapa. A execução segue 4.3.1 Anatomia, 4.3.2 Atividades, 4.3.3 Perfil, 4.3.4 Geografia, 4.3.5 Características, 4.3.6 Evolução, 4.3.7 Metodologia, 4.3.8 Visão geral e navegação, 4.3.9 avaliação crítica; cada etapa requer autorização. [Plano detalhado](../arquitetura/fase-4-3-0-plano.md).

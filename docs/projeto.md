@@ -136,3 +136,8 @@ O [candidato isolado](pesquisas/fase-4-2-5-candidato.md) foi preparado sem promo
 ### Fase 4.2.5 — integração v3 homologada manualmente
 
 O usuário confirmou a homologação manual do PBIP principal com snapshot v3, filtros funcionais e ausência de perda de funcionalidades anteriores. Essa aprovação geral não comprova individualmente cada interação. O retorno v2 é estruturalmente compatível pelos ramos de esquema v2 no Power Query; atualização de rollback requer confirmação isolada. O snapshot v2 anterior e o ponteiro permanecem preservados. A localização representa o empregador; município, CID e UF da ocorrência não foram integrados. Ver [relatório](relatorios/fases/fase-4-2-5.md), [arquitetura](arquitetura/modelo-dimensional-cat-2026.md) e [referências oficiais](pesquisas/fase-4-2-5-referencias.md).
+
+
+## Fase 4.3.0 — arquitetura analítica
+
+Planejamento das oito páginas aprovado para construção inicial em etapas dependentes de autorização: [plano](arquitetura/fase-4-3-0-plano.md) e [relatório](relatorios/fases/fase-4-3-0.md). Nenhuma implementação foi iniciada.
