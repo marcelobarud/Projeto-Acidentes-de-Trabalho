@@ -121,3 +121,8 @@ Na Fase 3.1, o usuário autorizou a adoção provisória do cenário B, o recort
 Registre novas decisões na tabela com data, impacto e estado. Atualize as regras e os links nas seções correspondentes quando houver mudanças.
 
 O tema-base CY24SU10 veio do pacote de exemplo do [Microsoft Fabric CLI](https://github.com/microsoft/fabric-cli/tree/main/src/fabric_cli/commands/fs/payloads/Blank.Report). A licença acompanha o recurso no repositório.
+
+
+### Checkpoint da Fase 4.2.5
+
+Pesquisa de fontes e testes exploratórios registrados em [fase-4-2-5.md](relatorios/fases/fase-4-2-5.md). A integração permanece condicionada à decisão do usuário; a fase não está integralmente concluída.
