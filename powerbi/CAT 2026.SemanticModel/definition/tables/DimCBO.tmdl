@@ -25,6 +25,95 @@ table DimCBO
 		summarizeBy: none
 		sourceColumn: cbo_codigo
 
+	column StatusCorrespondenciaCBO
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: StatusCorrespondenciaCBO
+
+	column TituloOficialCBO
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: TituloOficialCBO
+
+	column CodigoGrandeGrupoCBO
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: CodigoGrandeGrupoCBO
+
+	column TituloGrandeGrupoCBO
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000004
+		summarizeBy: none
+		sourceColumn: TituloGrandeGrupoCBO
+
+	column CodigoSubgrupoPrincipalCBO
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: CodigoSubgrupoPrincipalCBO
+
+	column TituloSubgrupoPrincipalCBO
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000006
+		summarizeBy: none
+		sourceColumn: TituloSubgrupoPrincipalCBO
+
+	column CodigoSubgrupoCBO
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000007
+		summarizeBy: none
+		sourceColumn: CodigoSubgrupoCBO
+
+	column TituloSubgrupoCBO
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000008
+		summarizeBy: none
+		sourceColumn: TituloSubgrupoCBO
+
+	column CodigoFamiliaCBO
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000009
+		summarizeBy: none
+		sourceColumn: CodigoFamiliaCBO
+
+	column TituloFamiliaCBO
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000010
+		summarizeBy: none
+		sourceColumn: TituloFamiliaCBO
+
+	column OcupacaoExibicao
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000011
+		summarizeBy: none
+		sourceColumn: OcupacaoExibicao
+
+	hierarchy 'Hierarquia oficial CBO'
+		lineageTag: f12c0001-0000-4000-8000-000000000020
+
+		level 'Grande grupo'
+			lineageTag: f12c0001-0000-4000-8000-000000000021
+			column: TituloGrandeGrupoCBO
+
+		level 'Subgrupo principal'
+			lineageTag: f12c0001-0000-4000-8000-000000000022
+			column: TituloSubgrupoPrincipalCBO
+
+		level Subgrupo
+			lineageTag: f12c0001-0000-4000-8000-000000000023
+			column: TituloSubgrupoCBO
+
+		level Familia
+			lineageTag: f12c0001-0000-4000-8000-000000000024
+			column: TituloFamiliaCBO
+
+		level Ocupacao
+			lineageTag: f12c0001-0000-4000-8000-000000000025
+			column: TituloOficialCBO
+
 	partition DimCBO = m
 		mode: import
 		source = #"DimCBOFonte"

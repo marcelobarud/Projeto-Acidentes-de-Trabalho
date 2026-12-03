@@ -1,6 +1,6 @@
 # Referência independente das tooltips anatômicas
 
-Identidade do snapshot validado: `snapshot-cc577a9d48b9fb090f0d2e7b`. Método: contagem linha a linha da tabela `FatoCAT`, vinculada pela chave à `DimAnatomia`, com `data_acidente` no intervalo `[2026-01-01, 2026-10-01)`. Cada `grupo_anatomico` é contado uma vez por CAT; vistas anterior/posterior e lados são representações do mesmo grupo e não alteram as contagens.
+Identidade do snapshot validado: `snapshot-v3-e1149bf47c195f5c515ab2fb`. Método: contagem linha a linha da tabela `FatoCAT`, vinculada pela chave à `DimAnatomia`, com `data_acidente` no intervalo `[2026-01-01, 2026-10-01)`. Cada `grupo_anatomico` é contado uma vez por CAT; vistas anterior/posterior e lados são representações do mesmo grupo e não alteram as contagens.
 
 Em cada tabela, `Registros CAT` é a contagem elegível do grupo; `% do total` usa todos os registros no contexto; `% entre elegíveis` usa a soma dos grupos visualizáveis no mesmo contexto. Percentuais exibidos com uma casa decimal, como na tooltip, usando arredondamento decimal half-up.
 

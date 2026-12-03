@@ -5,7 +5,7 @@
     "x": 122,
     "y": 34,
     "z": 1000,
-    "height": 33,
+    "height": 35,
     "width": 1100,
     "tabOrder": 1000
   },
@@ -21,10 +21,10 @@
                   {
                     "value": "CAT 2026  /  SAÚDE E SEGURANÇA DO TRABALHO  /  VISÃO GERAL",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
-                      "color": "#E95D28",
-                      "fontWeight": "bold"
+                      "color": "#e95d28"
                     }
                   }
                 ]

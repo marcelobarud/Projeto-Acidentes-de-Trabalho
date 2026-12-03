@@ -1,0 +1,44 @@
+table DimUFEmpregador
+	lineageTag: d35a0001-0000-4000-8000-000000000010
+
+	/// UF cadastral do município do empregador; não representa local da ocorrência nem residência.
+	column Chave
+		dataType: string
+		isHidden
+		lineageTag: d35a0001-0000-4000-8000-000000000011
+		summarizeBy: none
+		sourceColumn: Chave
+
+	column CodigoIBGE_UF
+		dataType: string
+		lineageTag: d35a0001-0000-4000-8000-000000000012
+		summarizeBy: none
+		sourceColumn: CodigoIBGE_UF
+
+	column SiglaUF
+		dataType: string
+		lineageTag: d35a0001-0000-4000-8000-000000000013
+		summarizeBy: none
+		sourceColumn: SiglaUF
+
+	column NomeUFOficial
+		dataType: string
+		lineageTag: d35a0001-0000-4000-8000-000000000014
+		summarizeBy: none
+		sourceColumn: NomeUFOficial
+
+	column RegiaoBrasileira
+		dataType: string
+		lineageTag: d35a0001-0000-4000-8000-000000000015
+		summarizeBy: none
+		sourceColumn: RegiaoBrasileira
+
+	column StatusCorrespondenciaUF
+		dataType: string
+		lineageTag: d35a0001-0000-4000-8000-000000000016
+		summarizeBy: none
+		sourceColumn: StatusCorrespondenciaUF
+
+	partition DimUFEmpregador = m
+		mode: import
+		source = #"DimUFEmpregadorFonte"

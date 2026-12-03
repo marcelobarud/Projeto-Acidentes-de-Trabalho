@@ -957,3 +957,8 @@ Essas validações dependem da página e das interações visuais, que ainda nã
 - Repetir medições em condições controladas, com cache e execuções identificados, antes de orientar otimização.
 
 A unidade continua **Registros de CAT**. Ausência de registros na publicação não demonstra inexistência de acidentes; rankings e contagens não expressam risco.
+
+
+## Dimensões v3 integradas
+
+CBO e CNAE do empregador expõem descrições oficiais com fallback para rótulos originais; UF/região descreve a localização cadastral do empregador, não a ocorrência. A integração v3 não alterou as medidas existentes. O usuário confirmou manualmente a atualização do PBIP principal com snapshot v3, funcionamento dos filtros e ausência de perda de funcionalidade anterior. Essa aprovação geral não confirma individualmente cada cenário. Consulte o [relatório](../relatorios/fases/fase-4-2-5.md) e o [inventário de referências](../pesquisas/fase-4-2-5-referencias.md).

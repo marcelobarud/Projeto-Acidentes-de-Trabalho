@@ -17,12 +17,28 @@ expression FonteCAT =
 		    Metadados = Json.Document(Ler("manifesto.json")),
 		    Identidade = Metadados[identidade_publicacao],
 		    Snapshot = List.Last(Text.Split(Text.Replace(Pasta, Character.FromNumber(92), "/"), "/")),
-		    Manifesto = if Metadados[contrato] = "cat-dimensional-v2" and Metadados[politica] = "B-2026-v1"
-		        and Metadados[snapshot] = Snapshot and Snapshot = "snapshot-" & Text.Start(Identidade, 24)
-		        and Text.Length(Identidade) = 64
-		        and Record.FieldCount(Metadados[tabelas]) = 10
-		        and Metadados[tabelas][FatoCAT][linhas] = Metadados[registros]
-		        then Metadados else error "O manifesto não corresponde ao snapshot dimensional indicado.",
+		        Contrato = Record.FieldOrDefault(Metadados, "contrato", ""),
+		        Regras = Record.FieldOrDefault(Metadados, "versao_regras", ""),
+		        Politica = Record.FieldOrDefault(Metadados, "politica", ""),
+		        Ativado = Record.FieldOrDefault(Metadados, "ativado", null),
+		        TabelasV2 = {"FatoCAT", "DimAnatomia", "DimRecurso", "DimTipoAcidente", "DimCNAE", "DimCBO", "DimSexo", "DimFaixaEtaria", "DimNaturezaLesao", "DimAgenteCausador"},
+		        TabelasV3 = List.Combine({TabelasV2, {"DimUFEmpregador", "AuditoriaGeografiaUF"}}),
+		        TabelasV2Validas = Record.FieldCount(Metadados[tabelas]) = List.Count(TabelasV2)
+		            and List.Sort(Record.FieldNames(Metadados[tabelas])) = List.Sort(TabelasV2),
+		        TabelasV3Validas = Record.FieldCount(Metadados[tabelas]) = List.Count(TabelasV3)
+		            and List.Sort(Record.FieldNames(Metadados[tabelas])) = List.Sort(TabelasV3)
+		            and Metadados[tabelas][DimUFEmpregador][linhas] = 29
+		            and Metadados[tabelas][AuditoriaGeografiaUF][linhas] = Metadados[registros],
+		        FatoValido = Metadados[tabelas][FatoCAT][linhas] = Metadados[registros],
+		        V2Valido = Contrato = "cat-dimensional-v2" and Politica = "B-2026-v1"
+		            and Metadados[snapshot] = Snapshot and Snapshot = "snapshot-" & Text.Start(Identidade, 24)
+		            and Text.Length(Identidade) = 64 and TabelasV2Validas and FatoValido,
+		        V3CandidatoValido = Contrato = "cat-dimensional-v3"
+		            and Regras = "cat-dimensional-v3-integracao-geografia-r1" and Ativado = false
+		            and Metadados[snapshot] = Snapshot and Snapshot = "snapshot-v3-" & Text.Start(Identidade, 24)
+		            and Text.Length(Identidade) = 64 and TabelasV3Validas and FatoValido,
+		        Manifesto = if V2Valido or V3CandidatoValido then Metadados
+		            else error "O manifesto não corresponde ao snapshot v2 ou candidato v3 indicado.",
 		    DataISO = (Valor as nullable text) as nullable date =>
 		        if Valor = null or Valor = "" then null else Date.FromText(Valor, [Format="yyyy-MM-dd", Culture="en-US"]),
 		    Importar = (Nome as text, Colunas as list, TiposEspeciais as list, Conversoes as list) as table =>
@@ -41,7 +57,15 @@ expression FonteCAT =
 		    [Manifesto=Manifesto, Importar=Importar, DataISO=DataISO]
 	lineageTag: 49f96136-224f-47b0-b3ad-c8b57715a161
 
-expression FatoCATFonte = FonteCAT[Importar]("FatoCAT", {"data_acidente", "data_emissao_cat", "indicador_obito_acidente", "arquivo_origem", "chave_anatomica", "tipo_acidente_key", "cnae_key", "cbo_key", "sexo_key", "faixa_etaria_key", "natureza_lesao_key", "agente_causador_key"}, {{"chave_anatomica", Int64.Type}}, {{"data_acidente", FonteCAT[DataISO], type date}, {"data_emissao_cat", FonteCAT[DataISO], type date}})
+expression FatoCATFonte =
+		let
+		    Contrato = FonteCAT[Manifesto][contrato],
+		    ColunasBase = {"data_acidente", "data_emissao_cat", "indicador_obito_acidente", "arquivo_origem", "chave_anatomica", "tipo_acidente_key", "cnae_key", "cbo_key", "sexo_key", "faixa_etaria_key", "natureza_lesao_key", "agente_causador_key"},
+		    Colunas = if Contrato = "cat-dimensional-v3" then List.Combine({ColunasBase, {"uf_empregador_key"}}) else ColunasBase,
+		    Base = FonteCAT[Importar]("FatoCAT", Colunas, {{"chave_anatomica", Int64.Type}}, {{"data_acidente", FonteCAT[DataISO], type date}, {"data_emissao_cat", FonteCAT[DataISO], type date}}),
+		    ComChaveUF = if Contrato = "cat-dimensional-v3" then Table.TransformColumnTypes(Base, {{"uf_empregador_key", type text}}) else Table.AddColumn(Base, "uf_empregador_key", each null, type text)
+		in
+		    ComChaveUF
 	lineageTag: 57a776b7-1502-4042-a1d1-0bc0bb6fed69
 
 expression DimAnatomiaFonte = FonteCAT[Importar]("DimAnatomia", {"Chave", "parte_corpo_original", "grupo_anatomico", "subregiao_anatomica", "status_mapeamento_anatomico", "regiao_visualizavel", "CategoriaExclusao", "OrdemAnatomica"}, {{"Chave", Int64.Type}, {"OrdemAnatomica", Int64.Type}}, {{"regiao_visualizavel", each if _ = "sim" then true else if _ = "nao" then false else error "Elegibilidade anatômica inválida.", type logical}})
@@ -53,10 +77,32 @@ expression DimRecursoFonte = FonteCAT[Importar]("DimRecurso", {"arquivo_origem",
 expression DimTipoAcidenteFonte = FonteCAT[Importar]("DimTipoAcidente", {"Chave", "Rotulo", "tipo_acidente_original"}, {}, {})
 	lineageTag: 178a56b2-a4a6-4bc6-a4a7-0d4e3be01f4c
 
-expression DimCNAEFonte = FonteCAT[Importar]("DimCNAE", {"Chave", "Rotulo", "cnae_codigo", "SituacaoCodigo"}, {}, {})
+expression DimCNAEFonte =
+		let
+		    Manifesto = FonteCAT[Manifesto],
+		    Contrato = Manifesto[contrato],
+		    ColunasV2 = {"Chave", "Rotulo", "cnae_codigo", "SituacaoCodigo"},
+		    ColunasV3 = {"Chave", "Rotulo", "cnae_codigo", "SituacaoCodigo", "codigo_classe_ibge", "descricao_classe_ibge", "codigo_grupo_ibge", "descricao_grupo_ibge", "codigo_divisao_ibge", "descricao_divisao_ibge", "codigo_secao_ibge", "descricao_secao_ibge", "resultado", "edicao_referencia", "url_referencia"},
+		    ColunasFonte = if Contrato = "cat-dimensional-v2" then ColunasV2 else if Contrato = "cat-dimensional-v3" then ColunasV3 else error "Contrato CNAE não suportado.",
+		    Dados = FonteCAT[Importar]("DimCNAE", ColunasFonte, {}, {}),
+		    ComCamposV3 = if Contrato = "cat-dimensional-v3" then Dados else List.Accumulate(List.Difference(ColunasV3, ColunasV2), Dados, (Tabela, Coluna) => Table.AddColumn(Tabela, Coluna, each "", type text)),
+		    AtividadeExibicao = Table.AddColumn(ComCamposV3, "AtividadeExibicao", each if [resultado] = "correspondencia_univoca_por_chave_de_classe" and [descricao_classe_ibge] <> "" then [descricao_classe_ibge] else [Rotulo], type text)
+		in
+		    AtividadeExibicao
 	lineageTag: 8216004d-ff6c-4173-9957-f2278952b68a
 
-expression DimCBOFonte = FonteCAT[Importar]("DimCBO", {"Chave", "Rotulo", "cbo_codigo", "SituacaoCodigo"}, {}, {})
+expression DimCBOFonte =
+		let
+		    Manifesto = FonteCAT[Manifesto],
+		    Contrato = Manifesto[contrato],
+		    ColunasV2 = {"Chave", "Rotulo", "cbo_codigo", "SituacaoCodigo"},
+		    ColunasV3 = {"Chave", "Rotulo", "cbo_codigo", "SituacaoCodigo", "StatusCorrespondenciaCBO", "TituloOficialCBO", "CodigoGrandeGrupoCBO", "TituloGrandeGrupoCBO", "CodigoSubgrupoPrincipalCBO", "TituloSubgrupoPrincipalCBO", "CodigoSubgrupoCBO", "TituloSubgrupoCBO", "CodigoFamiliaCBO", "TituloFamiliaCBO"},
+		    ColunasFonte = if Contrato = "cat-dimensional-v2" then ColunasV2 else if Contrato = "cat-dimensional-v3" then ColunasV3 else error "Contrato CBO não suportado.",
+		    Dados = FonteCAT[Importar]("DimCBO", ColunasFonte, {}, {}),
+		    ComCamposV3 = if Contrato = "cat-dimensional-v3" then Dados else List.Accumulate(List.Difference(ColunasV3, ColunasV2), Dados, (Tabela, Coluna) => Table.AddColumn(Tabela, Coluna, each "", type text)),
+		    OcupacaoExibicao = Table.AddColumn(ComCamposV3, "OcupacaoExibicao", each if [TituloOficialCBO] <> null and [TituloOficialCBO] <> "" then [TituloOficialCBO] else [Rotulo], type text)
+		in
+		    OcupacaoExibicao
 	lineageTag: ff3f6b72-5ca9-4c32-a14d-fb5b58d451a7
 
 expression DimSexoFonte = FonteCAT[Importar]("DimSexo", {"Chave", "Rotulo", "sexo_original"}, {}, {})
@@ -87,3 +133,14 @@ expression DimCalendarioFonte =
 		in
 		    AnoMes
 	lineageTag: dfc885b5-54c3-4565-b4ef-1ca4975a54fe
+
+expression DimUFEmpregadorFonte =
+		let
+		    Contrato = FonteCAT[Manifesto][contrato],
+		    Colunas = {"Chave", "CodigoIBGE_UF", "SiglaUF", "NomeUFOficial", "RegiaoBrasileira", "StatusCorrespondenciaUF"},
+		    V3 = FonteCAT[Importar]("DimUFEmpregador", Colunas, {}, {}),
+		    V2 = #table(type table [Chave = text, CodigoIBGE_UF = text, SiglaUF = text, NomeUFOficial = text, RegiaoBrasileira = text, StatusCorrespondenciaUF = text], {}),
+		    Resultado = if Contrato = "cat-dimensional-v3" then V3 else V2
+		in
+		    Resultado
+	lineageTag: d35a0001-0000-4000-8000-000000000001

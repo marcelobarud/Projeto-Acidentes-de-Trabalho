@@ -27,6 +27,7 @@ class ConfigurarPowerBITest(unittest.TestCase):
         self.criar_snapshot("snapshot-bbbbbbbbbbbbbbbbbbbbbbbb", identidade="b" * 64)
         self.ativo = "snapshot-aaaaaaaaaaaaaaaaaaaaaaaa"
         self._patch_validar = self.enterContext(patch.object(configurar, "validar_snapshot"))
+        self._patch_validar_v3 = self.enterContext(patch.object(configurar, "validar_snapshot_v3"))
         self._patch_desktop = self.enterContext(patch.object(configurar, "_desktop_aberto", return_value=False))
 
     def criar_snapshot(self, nome, *, identidade):
@@ -39,6 +40,24 @@ class ConfigurarPowerBITest(unittest.TestCase):
         (pasta / "manifesto.json").write_text(json.dumps(manifesto), encoding="utf-8")
         self.manifests[nome] = manifesto
         return manifesto
+
+    def criar_snapshot_v3(self):
+        identidade = "c" * 64
+        nome = "snapshot-v3-" + identidade[:24]
+        pasta = self.base / nome
+        pasta.mkdir()
+        manifesto = {
+            "contrato": "cat-dimensional-v3",
+            "versao_regras": "cat-dimensional-v3-integracao-geografia-r1",
+            "ativado": False,
+            "snapshot": nome,
+            "identidade_publicacao": identidade,
+            "registros": 624852,
+            "origem": {"snapshot_v2": self.ativo},
+            "tabelas": {"AuditoriaGeografiaUF": {"linhas": 624852}, "DimUFEmpregador": {"linhas": 29}},
+        }
+        (pasta / "manifesto.json").write_text(json.dumps(manifesto), encoding="utf-8")
+        return nome, manifesto
 
     def apontar_ativo(self, nome):
         manifesto = self.manifests[nome]
@@ -96,6 +115,40 @@ class ConfigurarPowerBITest(unittest.TestCase):
         self.assertEqual(resultado["snapshot"], novo)
         self.assertEqual(valor, str((self.base / novo).resolve()))
         self.assertEqual(json.loads(self.config.read_text(encoding="utf-8"))["snapshot"], novo)
+
+    def test_selecao_v3_explicita_valida_e_pina_sem_mudar_o_ponteiro(self):
+        self.apontar_ativo(self.ativo)
+        self.configurar_com_validacao()
+        ativo_antes = (self.base / "manifesto.json").read_bytes()
+        novo, manifesto = self.criar_snapshot_v3()
+        resultado = self.configurar_com_validacao(snapshot_explicito=novo)
+        _, valor = configurar._ler_parametro(self.expressao.read_bytes())
+        self.assertEqual(resultado["snapshot"], novo)
+        self.assertEqual(valor, str((self.base / novo).resolve()))
+        self.assertTrue(resultado["atualizacao_explicita_necessaria"])
+        self.assertEqual((self.base / "manifesto.json").read_bytes(), ativo_antes)
+        self.assertEqual(json.loads(self.config.read_text(encoding="utf-8"))["snapshot"], novo)
+        self._patch_validar_v3.assert_any_call(self.base / novo, manifesto)
+        self.assertTrue(configurar.configurar(self.raiz, verificar=True)["status"] == "válido")
+
+    def test_rejeita_candidato_v3_reprovado_sem_alterar_parametro_ou_config(self):
+        self.apontar_ativo(self.ativo)
+        novo, _ = self.criar_snapshot_v3()
+        antes = self.expressao.read_bytes()
+        self._patch_validar_v3.side_effect = ValueError("origem v2 divergente")
+        with self.assertRaisesRegex(configurar.ErroConfiguracao, "origem v2 divergente"):
+            self.configurar_com_validacao(snapshot_explicito=novo)
+        self.assertEqual(self.expressao.read_bytes(), antes)
+        self.assertFalse(self.config.exists())
+
+    def test_nao_seleciona_v3_a_partir_do_ponteiro_ativo(self):
+        nome, manifesto = self.criar_snapshot_v3()
+        (self.base / "manifesto.json").write_text(json.dumps(manifesto), encoding="utf-8")
+        antes = self.expressao.read_bytes()
+        with self.assertRaisesRegex(configurar.ErroConfiguracao, "ponteiro ativo"):
+            self.configurar_com_validacao()
+        self.assertEqual(self.expressao.read_bytes(), antes)
+        self.assertFalse(self.config.exists())
 
     def test_verificar_e_somente_leitura(self):
         self.apontar_ativo(self.ativo)

@@ -31,3 +31,12 @@ As dimensões simples mantêm as chaves naturais textuais e o marcador reservado
 Na anatomia, a chave é o inteiro sem sinal obtido dos quatro primeiros bytes do SHA-256 da lista JSON dos cinco atributos de identidade, serializada em UTF-8. A mesma combinação gera a mesma chave em outras publicações. A materialização rejeita colisões entre combinações diferentes antes da troca do ponteiro. O tipo Int64 no Power BI comporta todo o domínio. A comparação de duas materializações mediu a economia do inteiro no CSV. O tamanho interno do VertiPaq é uma medição separada.
 
 As datas mínimas e máximas observadas foram **1º de janeiro a 1º de outubro de 2026**, tanto para ocorrência quanto para emissão. O calendário abrange os anos completos desse intervalo e é gerado sem leitura adicional da fato. O modelo mantém relações unidirecionais das dimensões para a fato. [Diagrama e atualização](modelo-dimensional-cat-2026.md)
+
+
+## Integração v3 — contrato enriquecido
+
+O publicador v3 gera snapshots imutáveis sem trocar o ponteiro v2. A versão integrada acrescenta somente `uf_empregador_key` à fato; a posição de origem existe somente na auditoria local e não é importada para o modelo. DimUFEmpregador tem 29 linhas e relação unidirecional com a fato. CBO/CNAE recebem atributos de referência mantendo códigos e rótulos originais, estados e metadados da correspondência. UF e região são cadastrais do empregador, não localização de ocorrência; município não foi integrado.
+
+O PBIP possui ramos explícitos para os contratos v2 e v3. Com v2, lê as colunas antigas de CBO/CNAE, preenche os atributos novos com valores vazios, cria chave UF nula na fato e uma DimUFEmpregador vazia. Assim, a inspeção estrutural indica compatibilidade do modelo atual com v2 sem substituir a estrutura semântica; a confirmação por atualização deve ser feita em cópia técnica isolada e não no relatório principal aprovado. A configuração local seleciona snapshot por nome e valida o manifesto/arquivos. Snapshots v2, v3 e ponteiro anterior são preservados.
+
+A integração v3 no PBIP principal foi aprovada manualmente pelo usuário: filtros funcionando e nenhuma perda de funcionalidades anteriores reportada. A aprovação geral não confirma cenários individuais de cada atributo e interação. As fontes oficiais e seus hashes são descritos em [referências da fase](../pesquisas/fase-4-2-5-referencias.md) e os arquivos brutos permanecem em cache local ignorado. Vigência histórica CBO, termos de redistribuição e validade semântica CNAE seguem ressalvas.

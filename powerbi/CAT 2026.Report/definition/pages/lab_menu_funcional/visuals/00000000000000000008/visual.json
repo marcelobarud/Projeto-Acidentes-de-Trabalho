@@ -23,11 +23,11 @@
                       "Entity": "DimCBO"
                     }
                   },
-                  "Property": "Rotulo"
+                  "Property": "OcupacaoExibicao"
                 }
               },
-              "queryRef": "DimCBO.Rotulo",
-              "nativeQueryRef": "Rotulo",
+              "queryRef": "DimCBO.OcupacaoExibicao",
+              "nativeQueryRef": "OcupacaoExibicao",
               "active": true
             }
           ]

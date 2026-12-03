@@ -601,7 +601,7 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 | 4.2.2 | Cartões, filtros e componentes | Encerrada tecnicamente; revisão independente sem bloqueantes e 32 testes aplicáveis aprovados; Gitleaks sem vazamentos no conteúdo preparado; avaliação estética reservada ao usuário |
 | 4.2.3 | Representação anatômica interativa sobre geometria original | Encerrada tecnicamente após aprovação manual reportada pelo usuário; cenários individuais não enumerados constam como não confirmados |
 | 4.2.4 | Design System e backgrounds | Encerrada tecnicamente com recursos separados; aplicação futura requer homologação |
-| 4.2.5 | Pesquisa de fontes e enriquecimento analítico | Checkpoint de pesquisa; integração depende de aprovação do usuário |
+| 4.2.5 | Pesquisa de fontes e enriquecimento analítico | Integração v3 homologada manualmente pelo usuário; encerramento técnico condicionado às verificações finais desta entrega. Não autoriza automaticamente a Fase 4.3 |
 | 4.3 | Construção das páginas analíticas | Planejada |
 | 5 | Homologação geral | Planejada |
 | Checkpoint | Decisão sobre a continuidade do projeto | Pendente |
@@ -609,4 +609,7 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 O planejamento vigente termina na homologação geral e no checkpoint de decisão estratégica.
 
 
-O candidato dimensional da Fase 4.2.5 foi preparado isoladamente; promoção e integração ao Power BI aguardam decisão do usuário e o tratamento das ressalvas de proveniência, vigência e termos. A fase permanece aberta. [Relatório](../relatorios/fases/fase-4-2-5.md).
+O snapshot v3 foi integrado ao PBIP principal e homologado manualmente pelo usuário. A aprovação cobre o estado geral, os filtros e a ausência percebida de regressões, sem confirmar individualmente todos os cenários. Permanecem as ressalvas de proveniência, vigência e termos das referências; ver [relatório](../relatorios/fases/fase-4-2-5.md) e [inventário de referências](../pesquisas/fase-4-2-5-referencias.md).
+
+
+O encerramento técnico da Fase 4.2.5 depende apenas das verificações finais de regressão, revisão independente, Gitleaks, commit local e exportação documental. A Fase 4.3 permanece planejada e não iniciada; requer autorização própria. Consulte o [relatório](../relatorios/fases/fase-4-2-5.md).

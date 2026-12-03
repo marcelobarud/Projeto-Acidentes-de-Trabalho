@@ -20,11 +20,19 @@ flowchart LR
 | `DimCalendario` | Uma linha por dia. Ano, mês, ano-mês, trimestre e ordenação cronológica. Relação ativa por ocorrência e papel de emissão separado. |
 | `DimAnatomia` | Uma linha por combinação anatômica identificada no extrato. Descrição original, grupo, sub-região, classificação e elegibilidade. |
 | `DimTipoAcidente`, `DimNaturezaLesao`, `DimAgenteCausador` | Uma linha por categoria publicada ou estado sem dado. |
-| `DimCNAE`, `DimCBO` | Uma linha por código textual observado ou estado de qualidade. Hierarquias oficiais ficam condicionadas à validação da referência. |
+| `DimCNAE`, `DimCBO` | Uma linha por código textual observado ou estado de qualidade. No snapshot v3, atributos hierárquicos oficiais são adicionados conforme as ressalvas de versão, vigência e equivalência documentadas. |
 | `DimSexo`, `DimFaixaEtaria` | Categorias disponíveis, com ausência explícita, sem imputação. |
 | `DimRecurso` | Uma linha por recurso da composição. Competência nominal e procedência. |
 
-Os relacionamentos seguem direção única das dimensões para a fato. Datas de ocorrência, datas de emissão e competências nominais permanecem distinguíveis. A geografia cadastral do empregador depende de futura validação. UF de ocorrência, CID-10 e lateralidade ficam fora da importação de apresentação.
+Os relacionamentos seguem direção única das dimensões para a fato. Datas de ocorrência, datas de emissão e competências nominais permanecem distinguíveis. No snapshot v3, `DimUFEmpregador` filtra `FatoCAT` por `uf_empregador_key`; a localização é cadastral do empregador. UF de ocorrência, CID-10 e lateralidade ficam fora da importação de apresentação.
+
+## Snapshot v3 enriquecido — homologação manual
+
+O snapshot `snapshot-v3-e1149bf47c195f5c515ab2fb` preserva os 12 campos anteriores da fato e acrescenta `uf_empregador_key`. A `DimCBO` oferece título oficial, situação de correspondência e níveis da hierarquia CBO; a `DimCNAE` oferece classe e atributos hierárquicos correspondentes à referência IBGE, além do estado e da edição da associação. `DimUFEmpregador` contém código IBGE, sigla, nome oficial, região e situação da correspondência. As dimensões se relacionam unidirecionalmente à fato.
+
+O usuário informou ter atualizado e homologado manualmente o PBIP principal no snapshot v3, com filtros funcionando e sem perda percebida de funções anteriores. A declaração cobre o estado geral e não é evidência de teste individual para cada campo ou combinação. A conferência estrutural/analítica registrada na Fase 4.2.5 permanece distinta dessa aprovação. Para população integral do snapshot v3: 624.852 registros; no recorte janeiro–setembro: 624.843, dos quais 525.062 elegíveis e 99.781 não elegíveis à silhueta. O snapshot v2 segue preservado.
+
+Os atributos CBO/CNAE não demonstram vigência histórica ou licenciamento para redistribuição; a correspondência CNAE é estrutural pelo prefixo de classe. A UF e a região indicam cadastro do empregador, não local do acidente. Município, CID-10 e UF da ocorrência seguem excluídos. Consulte o [contrato](contrato-dimensional-cat-2026.md), o [catálogo de referências](../pesquisas/fase-4-2-5-referencias.md) e o [relatório da fase](../relatorios/fases/fase-4-2-5.md).
 
 ## Atualizar em outro computador
 

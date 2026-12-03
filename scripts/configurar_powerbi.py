@@ -16,7 +16,7 @@ RAIZ_SCRIPT = Path(__file__).resolve().parents[1]
 if str(RAIZ_SCRIPT) not in sys.path:
     sys.path.insert(0, str(RAIZ_SCRIPT))
 
-from scripts.cat.publicacao_dimensional import validar_snapshot
+from scripts.cat.publicacao_dimensional import validar_snapshot, validar_snapshot_v3
 from scripts.cat.publicacao_analitica import _verificar_caminho_local
 
 
@@ -30,6 +30,8 @@ REGEX_PARAMETRO = re.compile(
     + b"(" + re.escape(_SUFIXO_PARAMETRO) + bytes((92, 114, 63)) + b")$"
 )
 REGEX_SNAPSHOT = re.compile(r"snapshot-[0-9a-f]{24}\Z")
+REGEX_SNAPSHOT_V3 = re.compile(r"snapshot-v3-[0-9a-f]{24}\Z")
+REGEX_SNAPSHOT_ANY = re.compile(r"snapshot-(?:v3-)?[0-9a-f]{24}\Z")
 
 
 class ErroConfiguracao(ValueError):
@@ -86,18 +88,24 @@ def _manifesto_json(path: Path) -> dict:
 
 
 def _validar_snapshot(base: Path, nome: str) -> tuple[Path, dict]:
-    if not REGEX_SNAPSHOT.fullmatch(nome):
-        raise ErroConfiguracao("Nome de snapshot inválido; esperado snapshot- seguido de 24 caracteres hexadecimais.")
+    eh_v2 = bool(REGEX_SNAPSHOT.fullmatch(nome))
+    eh_v3 = bool(REGEX_SNAPSHOT_V3.fullmatch(nome))
+    if not (eh_v2 or eh_v3):
+        raise ErroConfiguracao("Nome de snapshot inválido; esperado snapshot-[v3-] seguido de 24 caracteres hexadecimais.")
     base = _sem_reparse(base, base.parent.parent.parent, "dir")
     pasta = _sem_reparse(base / nome, base, "dir")
     manifesto = _manifesto_json(_sem_reparse(pasta / "manifesto.json", pasta, "file"))
     if manifesto.get("snapshot") != nome:
         raise ErroConfiguracao("O nome do snapshot não corresponde ao manifesto local.")
+    prefixo = "snapshot-v3-" if eh_v3 else "snapshot-"
     if not re.fullmatch(r"[0-9a-f]{64}", str(manifesto.get("identidade_publicacao", ""))) or \
-            nome != "snapshot-" + manifesto["identidade_publicacao"][:24]:
+            nome != prefixo + manifesto["identidade_publicacao"][:24]:
         raise ErroConfiguracao("A identidade de publicação não corresponde ao nome do snapshot.")
     try:
-        validar_snapshot(pasta, manifesto)
+        if eh_v3:
+            validar_snapshot_v3(pasta, manifesto)
+        else:
+            validar_snapshot(pasta, manifesto)
     except (OSError, ValueError, KeyError, TypeError) as erro:
         raise ErroConfiguracao(f"Snapshot {nome} reprovado na validação dimensional: {erro}") from erro
     return pasta, manifesto
@@ -117,7 +125,7 @@ def _ler_config(path: Path) -> dict | None:
     if (not isinstance(cfg, dict) or set(cfg) != {"versao", "snapshot"}
             or cfg.get("versao") != VERSAO_CONFIG
             or not isinstance(cfg.get("snapshot"), str)
-            or not REGEX_SNAPSHOT.fullmatch(cfg["snapshot"])
+            or not REGEX_SNAPSHOT_ANY.fullmatch(cfg["snapshot"])
     ):
         raise ErroConfiguracao("Esquema da configuração local não reconhecido; arquivo preservado.")
     return cfg
@@ -128,6 +136,8 @@ def _ativo(base: Path) -> str:
     nome = manifesto.get("snapshot")
     if not isinstance(nome, str):
         raise ErroConfiguracao("O ponteiro dimensional ativo não contém um snapshot.")
+    if REGEX_SNAPSHOT_V3.fullmatch(nome):
+        raise ErroConfiguracao("Um candidato v3 ainda não pode ser selecionado pelo ponteiro ativo.")
     pasta, manifesto_local = _validar_snapshot(base, nome)
     if manifesto_local != manifesto:
         raise ErroConfiguracao("O ponteiro ativo e o manifesto imutável divergem.")

@@ -25,6 +25,97 @@ table DimCNAE
 		summarizeBy: none
 		sourceColumn: SituacaoCodigo
 
+	column codigo_classe_ibge
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000030
+		summarizeBy: none
+		sourceColumn: codigo_classe_ibge
+
+	column descricao_classe_ibge
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000031
+		summarizeBy: none
+		sourceColumn: descricao_classe_ibge
+
+	column codigo_grupo_ibge
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000032
+		summarizeBy: none
+		sourceColumn: codigo_grupo_ibge
+
+	column descricao_grupo_ibge
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000033
+		summarizeBy: none
+		sourceColumn: descricao_grupo_ibge
+
+	column codigo_divisao_ibge
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000034
+		summarizeBy: none
+		sourceColumn: codigo_divisao_ibge
+
+	column descricao_divisao_ibge
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000035
+		summarizeBy: none
+		sourceColumn: descricao_divisao_ibge
+
+	column codigo_secao_ibge
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000036
+		summarizeBy: none
+		sourceColumn: codigo_secao_ibge
+
+	column descricao_secao_ibge
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000037
+		summarizeBy: none
+		sourceColumn: descricao_secao_ibge
+
+	column resultado
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000038
+		summarizeBy: none
+		sourceColumn: resultado
+
+	column edicao_referencia
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000039
+		summarizeBy: none
+		sourceColumn: edicao_referencia
+
+	column url_referencia
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000040
+		summarizeBy: none
+		sourceColumn: url_referencia
+
+	column AtividadeExibicao
+		dataType: string
+		lineageTag: f12c0001-0000-4000-8000-000000000041
+		summarizeBy: none
+		sourceColumn: AtividadeExibicao
+
+	hierarchy 'Hierarquia CNAE empregador'
+		lineageTag: f12c0001-0000-4000-8000-000000000050
+
+		level Secao
+			lineageTag: f12c0001-0000-4000-8000-000000000051
+			column: descricao_secao_ibge
+
+		level Divisao
+			lineageTag: f12c0001-0000-4000-8000-000000000052
+			column: descricao_divisao_ibge
+
+		level Grupo
+			lineageTag: f12c0001-0000-4000-8000-000000000053
+			column: descricao_grupo_ibge
+
+		level Classe
+			lineageTag: f12c0001-0000-4000-8000-000000000054
+			column: descricao_classe_ibge
+
 	partition DimCNAE = m
 		mode: import
 		source = #"DimCNAEFonte"

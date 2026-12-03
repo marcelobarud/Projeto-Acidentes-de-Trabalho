@@ -556,6 +556,13 @@ table FatoCAT
 		summarizeBy: none
 		sourceColumn: agente_causador_key
 
+	column uf_empregador_key
+		dataType: string
+		isHidden
+		lineageTag: d35a0001-0000-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: uf_empregador_key
+
 	partition FatoCAT = m
 		mode: import
 		source = #"FatoCATFonte"

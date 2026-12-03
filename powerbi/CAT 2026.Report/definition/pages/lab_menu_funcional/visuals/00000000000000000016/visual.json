@@ -23,11 +23,11 @@
                       "Entity": "DimCNAE"
                     }
                   },
-                  "Property": "Rotulo"
+                  "Property": "AtividadeExibicao"
                 }
               },
-              "queryRef": "DimCNAE.Rotulo",
-              "nativeQueryRef": "Rotulo",
+              "queryRef": "DimCNAE.AtividadeExibicao",
+              "nativeQueryRef": "AtividadeExibicao",
               "active": true
             }
           ]
