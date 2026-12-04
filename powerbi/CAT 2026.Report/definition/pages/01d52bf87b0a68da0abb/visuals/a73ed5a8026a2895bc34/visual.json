@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Anatomia'"
+                  "Value": "'UF do empregador'"
                 }
               }
             }
@@ -210,14 +210,28 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PageNavigation'"
+                }
+              }
+            },
+            "navigationSection": {
+              "expr": {
+                "Literal": {
+                  "Value": "'uf_empregador'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Destino futuro indisponível'"
+                  "Value": "'Abrir UF do empregador'"
                 }
               }
             }

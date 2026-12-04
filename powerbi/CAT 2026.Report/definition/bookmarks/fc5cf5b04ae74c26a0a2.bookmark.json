@@ -1,0 +1,118 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Recolher menu UF",
+  "name": "fc5cf5b04ae74c26a0a2",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "a9bcbbba7b84bab8da7a",
+      "618e8b897f48ff9ac5c9",
+      "9f51a1d7b4b8207cfc44",
+      "a73ed5a8026a2895bc34",
+      "125ca7068dbe98a92796",
+      "b23913787be2b9376d19",
+      "d5c514faf4bd76473434",
+      "e1c60179b9104b5db256",
+      "256b2c7ddd359de7996b",
+      "94ff8b958a454fef8205",
+      "e8e86a993123482a9551",
+      "92fe8d889e564d61a0da",
+      "493037ebfb7e49a4aa5b"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "uf_empregador",
+    "sections": {
+      "uf_empregador": {
+        "visualContainers": {
+          "a9bcbbba7b84bab8da7a": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "256b2c7ddd359de7996b": {
+            "singleVisual": {}
+          },
+          "9f51a1d7b4b8207cfc44": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "a73ed5a8026a2895bc34": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "125ca7068dbe98a92796": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b23913787be2b9376d19": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "d5c514faf4bd76473434": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "e1c60179b9104b5db256": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "94ff8b958a454fef8205": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "e8e86a993123482a9551": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "92fe8d889e564d61a0da": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "493037ebfb7e49a4aa5b": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "618e8b897f48ff9ac5c9": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

@@ -10,14 +10,20 @@ class TooltipAnatomicaTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         metadata = json.loads((PAGES / "pages.json").read_text(encoding="utf-8-sig"))
-        visuals = PAGES / metadata["activePageName"] / "visuals"
+        pages = [PAGES / page for page in metadata["pageOrder"]]
+        overview = [page for page in pages if json.loads(
+            (page / "page.json").read_text(encoding="utf-8-sig")
+        ).get("displayName") == "Visão geral"]
+        if len(overview) != 1:
+            raise AssertionError(f"Esperada uma página Visão geral; encontradas {len(overview)}")
+        visuals = overview[0] / "visuals"
         deneb = []
         for path in visuals.glob("*/visual.json"):
             visual = json.loads(path.read_text(encoding="utf-8-sig"))
             if visual.get("visual", {}).get("visualType", "").lower().startswith("deneb"):
                 deneb.append(visual)
         if len(deneb) != 1:
-            raise AssertionError(f"Esperado um visual Deneb na página ativa; encontrados {len(deneb)}")
+            raise AssertionError(f"Esperado um visual Deneb na Visão geral; encontrados {len(deneb)}")
         cls.visual = deneb[0]
         properties = cls.visual["visual"]["objects"]["vega"][0]["properties"]
         literal = properties["jsonSpec"]["expr"]["Literal"]["Value"]

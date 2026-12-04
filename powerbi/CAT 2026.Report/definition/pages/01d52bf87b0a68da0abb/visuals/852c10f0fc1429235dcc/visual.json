@@ -4,7 +4,7 @@
   "position": {
     "x": 25.5,
     "y": 185,
-    "z": 37000,
+    "z": 36000,
     "height": 65,
     "width": 65,
     "tabOrder": 30000
@@ -235,14 +235,28 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PageNavigation'"
+                }
+              }
+            },
+            "navigationSection": {
+              "expr": {
+                "Literal": {
+                  "Value": "'uf_empregador'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Destino futuro indisponível'"
+                  "Value": "'Abrir UF do empregador'"
                 }
               }
             }

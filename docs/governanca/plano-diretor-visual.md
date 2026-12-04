@@ -602,7 +602,7 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 | 4.2.3 | Representação anatômica interativa sobre geometria original | Encerrada tecnicamente após aprovação manual reportada pelo usuário; cenários individuais não enumerados constam como não confirmados |
 | 4.2.4 | Design System e backgrounds | Encerrada tecnicamente com recursos separados; aplicação futura requer homologação |
 | 4.2.5 | Pesquisa de fontes e enriquecimento analítico | Integração v3 homologada manualmente pelo usuário; encerramento técnico condicionado às verificações finais desta entrega. Não autoriza automaticamente a Fase 4.3 |
-| 4.3 | Construção das páginas analíticas | Planejada |
+| 4.3 | Construção das páginas analíticas | Em andamento somente para a entrega específica da página UF; outras páginas não estão autorizadas por esse registro |
 | 5 | Homologação geral | Planejada |
 | Checkpoint | Decisão sobre a continuidade do projeto | Pendente |
 
@@ -626,6 +626,10 @@ A página Anatomia experimental foi preservada, mas a Fase 4.3.1 está suspensa 
 ### Exploração 4.3.1.1 — Visão geral QHD
 
 A proposta experimental QHD 2560 × 1440 foi rejeitada e retirada do relatório ativo. As páginas Anatomia e QHD não foram aprovadas. A decisão posterior consolida a Visão geral manual em 1920 × 1200 como referência aceita pelo usuário. A arquitetura de oito páginas permanece somente como histórico e está suspensa para revisão; nenhuma página complementar está automaticamente autorizada. [Relatório](../relatorios/fases/fase-4-3-1-1.md).
+
+### Entrega 4.3.2.1 — Página UF e Shape Map
+
+A página UF foi preparada no PBIP e o usuário autorizou o commit da entrega. Essa autorização não equivale a aprovação estética ou a confirmação funcional de cada interação. O estado estrutural salvo contém 29 visuais, incluindo Shape Map e gráficos por região do empregador, sexo e mês; não contém tabela de conferência. O título do gráfico vinculado a `DimSexo[sexo_original]` foi corrigido para `Registros de CAT por sexo`. O Shape Map usa `brazil.states.topo`, `[Registros de CAT]` em saturação e não tem tooltip analítica salva. A fonte tem 31 formas, incluindo quatro áreas litigiosas; 11 nomes de UF diferem textualmente da dimensão por diacríticos e a normalização do Desktop não foi verificada. A geometria IBGE preparada não é a fonte usada pelo visual. Correspondência de chaves, cobertura, renderização, interação e avaliação estética permanecem sem homologação afirmada. Ver [relatório](../relatorios/fases/fase-4-3-2-1.md).
 
 ### Decisão de consolidação após revisão manual — 03/12/2026
 

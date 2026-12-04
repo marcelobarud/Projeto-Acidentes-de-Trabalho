@@ -1,6 +1,6 @@
 # Catálogo de medidas DAX — CAT 2026
 
-**Inventário da versão final executada no modelo carregado: 47 medidas.** Expressões, descrições, pastas e formatos foram extraídos do TMDL após a abertura e carga da cópia isolada no Power BI Desktop. “Executada” indica avaliação no motor; “homologada” exige também comparação suficiente com evidência independente e nos contextos indicados. A fase ainda conserva limitações e pendências.
+**Inventário-base executado no modelo carregado: 47 medidas.** Nesta revisão foi acrescentada a medida `% da UF no contexto não geográfico` ao TMDL; sua execução no motor depende da página UF e permanece pendente no Power BI Desktop. As demais expressões, descrições, pastas e formatos foram extraídos do TMDL após a abertura e carga da cópia isolada. “Executada” indica avaliação no motor; “homologada” exige também comparação suficiente com evidência independente e nos contextos indicados. A fase ainda conserva limitações e pendências.
 
 ## Inventário e convenções
 
@@ -958,6 +958,28 @@ Essas validações dependem da página e das interações visuais, que ainda nã
 
 A unidade continua **Registros de CAT**. Ausência de registros na publicação não demonstra inexistência de acidentes; rankings e contagens não expressam risco.
 
+
+### 04 Geografia
+
+#### `% da UF no contexto não geográfico`
+
+- **Finalidade:** calcula a participação da categoria geográfica atual no total de registros do contexto analítico, incluindo os registros sem UF.
+- **Formato:** `0.0%;-0.0%;-`
+- **Dependências:** `[Registros de CAT]`.
+- **Contexto de filtro:** mantém período, tipo de acidente, CNAE, CBO e as demais dimensões; remove apenas os filtros de `DimUFEmpregador` no denominador.
+- **Denominador:** `CALCULATE([Registros de CAT], REMOVEFILTERS(DimUFEmpregador))`.
+- **Limitações:** representa UF/região cadastral do empregador, não localização do acidente. O filtro geográfico deve vir da dimensão `DimUFEmpregador`; filtros diretos aplicados às colunas de fato não são removidos por esta fórmula.
+- **Exemplo de uso:** tooltip do Shape Map agrupado por UF, mantendo no denominador as CAT sem informação geográfica.
+- **Execução no motor:** pendente de abertura da página UF no Power BI Desktop.
+- **Reconciliação independente:** no contexto jan–set/2026, SP = 210.843 / 624.843 = 33,7434%, arredondado para 33,7%; total do denominador inclui 22.439 registros sem UF.
+- **Homologação:** validação estrutural da expressão e reconciliação aritmética independentes concluídas; execução DAX e interação visual pendentes.
+
+```DAX
+DIVIDE(
+    [Registros de CAT],
+    CALCULATE([Registros de CAT], REMOVEFILTERS(DimUFEmpregador))
+)
+```
 
 ## Dimensões v3 integradas
 

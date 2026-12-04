@@ -469,6 +469,12 @@ table FatoCAT
 		displayFolder: 11 Interface
 		lineageTag: 8e50b8c7-1326-4f4c-b4c4-d63830682cee
 
+	/// Participação da categoria geográfica no contexto completo, removendo apenas filtros de UF/região do empregador; ausências geográficas permanecem no denominador.
+	measure '% da UF no contexto não geográfico' = DIVIDE([Registros de CAT], CALCULATE([Registros de CAT], REMOVEFILTERS(DimUFEmpregador)))
+		formatString: 0.0%;-0.0%;-
+		displayFolder: 04 Geografia
+		lineageTag: 6ed58bac-2f96-4f40-b235-7f87dbde5512
+
 	column data_acidente
 		dataType: dateTime
 		formatString: Long Date
