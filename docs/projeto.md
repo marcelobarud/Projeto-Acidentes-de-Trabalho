@@ -140,4 +140,16 @@ O usuário confirmou a homologação manual do PBIP principal com snapshot v3, f
 
 ## Fase 4.3.0 — arquitetura analítica
 
-Planejamento das oito páginas aprovado para construção inicial em etapas dependentes de autorização: [plano](arquitetura/fase-4-3-0-plano.md) e [relatório](relatorios/fases/fase-4-3-0.md). Nenhuma implementação foi iniciada.
+Planejamento histórico de oito páginas aprovado à época, agora suspenso para revisão da arquitetura: [plano](arquitetura/fase-4-3-0-plano.md) e [relatório](relatorios/fases/fase-4-3-0.md). A página Anatomia foi implementada como experimento e removida após não aprovação; não iniciar as demais páginas sem novo direcionamento.
+
+## Fase 4.3.1 — Anatomia
+
+A proposta experimental não foi aprovada e sua página foi retirada do relatório durante a consolidação manual. O relatório e a [reconciliação independente](pesquisas/fase-4-3-1-reconciliacao.md) preservam o histórico e os resultados técnicos, sem homologação da proposta.
+
+## Fase 4.3.1.1 — Visão geral QHD experimental
+
+A proposta QHD foi rejeitada e retirada do relatório ativo. O usuário reconstruiu manualmente a página principal e ela foi consolidada como única `Visão geral`; ver registro atualizado abaixo e [relatório](relatorios/fases/fase-4-3-1-1.md).
+
+## Estado atual do relatório — 03/12/2026
+
+O usuário considerou aceitável a página única `Visão geral` manualmente reconstruída em canvas 1920 × 1200, incluindo o menu lateral, os quatro filtros integrados e os ícones de 65 × 65 px. A versão corrente preserva a composição analítica manual, geometria anatômica, modelo dimensional e snapshot v3. A aceitação não enumera testes de interação individuais. A página Anatomia e as propostas QHD foram rejeitadas e removidas do relatório ativo; seus registros documentais permanecem históricos. A composição visual é conduzida pelo usuário, com apoio do Codex em medidas, componentes e validações. A construção de páginas complementares permanece suspensa até novo direcionamento. Ver [Design](../DESIGN.md), [inventário vigente](design/fase-4-2-4/inventario-ativo.md) e [plano diretor](governanca/plano-diretor-visual.md).

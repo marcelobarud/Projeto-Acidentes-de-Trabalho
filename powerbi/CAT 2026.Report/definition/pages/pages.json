@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
   "pageOrder": [
-    "lab_menu_funcional"
+    "01d52bf87b0a68da0abb"
   ],
-  "activePageName": "lab_menu_funcional"
+  "activePageName": "01d52bf87b0a68da0abb"
 }

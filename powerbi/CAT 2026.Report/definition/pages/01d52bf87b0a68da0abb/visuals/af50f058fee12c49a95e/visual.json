@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "af50f058fee12c49a95e",
+  "position": {
+    "x": 180.24296205082598,
+    "y": 173.23514738144141,
+    "z": 6000,
+    "height": 167.97342192691031,
+    "width": 406.1129568106312,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoCAT"
+                    }
+                  },
+                  "Property": "HTML | Cartão de registros de CAT"
+                }
+              },
+              "queryRef": "FatoCAT.HTML | Cartão de registros de CAT",
+              "nativeQueryRef": "HTML | Cartão de registros de CAT"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

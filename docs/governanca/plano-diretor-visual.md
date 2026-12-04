@@ -618,3 +618,19 @@ O encerramento técnico da Fase 4.2.5 depende apenas das verificações finais d
 ### Planejamento 4.3.0
 
 O usuário aprovou a construção inicial das oito páginas, sem combinação ou exclusão nesta etapa. A execução segue 4.3.1 Anatomia, 4.3.2 Atividades, 4.3.3 Perfil, 4.3.4 Geografia, 4.3.5 Características, 4.3.6 Evolução, 4.3.7 Metodologia, 4.3.8 Visão geral e navegação, 4.3.9 avaliação crítica; cada etapa requer autorização. [Plano detalhado](../arquitetura/fase-4-3-0-plano.md).
+
+### Execução 4.3.1 — Anatomia
+
+A página Anatomia experimental foi preservada, mas a Fase 4.3.1 está suspensa para revisão arquitetural, sem homologação. Ver [relatório](../relatorios/fases/fase-4-3-1.md). A sequência de páginas especializadas está temporariamente suspensa.
+
+### Exploração 4.3.1.1 — Visão geral QHD
+
+A proposta experimental QHD 2560 × 1440 foi rejeitada e retirada do relatório ativo. As páginas Anatomia e QHD não foram aprovadas. A decisão posterior consolida a Visão geral manual em 1920 × 1200 como referência aceita pelo usuário. A arquitetura de oito páginas permanece somente como histórico e está suspensa para revisão; nenhuma página complementar está automaticamente autorizada. [Relatório](../relatorios/fases/fase-4-3-1-1.md).
+
+### Decisão de consolidação após revisão manual — 03/12/2026
+
+O usuário não aprovou as experiências de página Anatomia e de Visão geral QHD. Reconstruiu manualmente a página principal em 1920 × 1200, indicada no PBIP como `Duplicate of Visão geral`, e aprovou essa versão como referência visual. Autorizou consolidar o relatório nessa única página, chamada `Visão geral`, mantendo o planejamento de 4.3.0 como histórico e suspendendo as demais páginas especializadas. A arquitetura complementar será discutida posteriormente. Após a integração dos filtros ao menu e a padronização dos ícones, o usuário considerou aceitável o estado atual. Não se presume que cada interação tenha sido validada individualmente. A composição visual passa a ser conduzida pelo usuário, com apoio técnico do Codex em medidas, componentes personalizados e validações.
+
+### Consolidação manual aceita — atualização de 03/12/2026
+
+O usuário não aprovou as propostas experimentais de Anatomia e Visão geral QHD. Reconstruiu manualmente a página principal em 1920 × 1200 e considerou aceitável a versão única `Visão geral` após integração dos quatro filtros ao menu e ampliação dos ícones para 65 × 65 px. A consolidação preserva o identificador da página manual, seus elementos analíticos, o modelo, a geometria e a configuração do snapshot. A aprovação geral não implica que todas as interações tenham sido individualmente confirmadas. A experimentação visual passa a ser conduzida pelo usuário, com apoio técnico do Codex. A arquitetura de páginas complementares permanece suspensa para decisão posterior. Consulte o [inventário ativo](../design/fase-4-2-4/inventario-ativo.md), o [índice](../projeto.md) e o [relatório da consolidação](../relatorios/fases/fase-4-3-1-1.md).

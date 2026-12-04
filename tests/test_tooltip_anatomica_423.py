@@ -4,12 +4,21 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VISUAL = ROOT / "powerbi/CAT 2026.Report/definition/pages/lab_menu_funcional/visuals/00000000000000000013/visual.json"
+PAGES = ROOT / "powerbi/CAT 2026.Report/definition/pages"
 
 class TooltipAnatomicaTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.visual = json.loads(VISUAL.read_text(encoding="utf-8-sig"))
+        metadata = json.loads((PAGES / "pages.json").read_text(encoding="utf-8-sig"))
+        visuals = PAGES / metadata["activePageName"] / "visuals"
+        deneb = []
+        for path in visuals.glob("*/visual.json"):
+            visual = json.loads(path.read_text(encoding="utf-8-sig"))
+            if visual.get("visual", {}).get("visualType", "").lower().startswith("deneb"):
+                deneb.append(visual)
+        if len(deneb) != 1:
+            raise AssertionError(f"Esperado um visual Deneb na página ativa; encontrados {len(deneb)}")
+        cls.visual = deneb[0]
         properties = cls.visual["visual"]["objects"]["vega"][0]["properties"]
         literal = properties["jsonSpec"]["expr"]["Literal"]["Value"]
         cls.spec = json.loads(literal[1:-1].replace("''", "'"))

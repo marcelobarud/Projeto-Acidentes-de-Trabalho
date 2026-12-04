@@ -81,3 +81,19 @@ A referência corrente é o PBIP aprovado, com canvas 1920 × 1200; a extração
 O [tema JSON experimental](docs/design/fase-4-2-4/tema-power-bi-experimental.json) é separado e não foi aplicado: seus `dataColors` são proposta e podem substituir cores herdadas dos gráficos. Testá-lo primeiro em cópia. Formatação nativa, CSS dos cartões HTML, SVG e Vega/Deneb têm fontes próprias; o tema não as controla integralmente. A escala anatômica continua dinâmica na especificação ativa.
 
 O [background base editável](docs/design/fase-4-2-4/backgrounds/README.md) preserva o menu e as superfícies como objetos do relatório. A composição específica da Visão geral permanece nos visuais, evitando duplicação. Para construir páginas futuras, siga o [guia prático](docs/design/fase-4-2-4/guia-de-paginas.md); nenhuma página foi adicionada nesta fase. Os SVGs atuais registrados diferem da prancha histórica, como documentado no inventário. Contraste, foco, acessibilidade e aplicação efetiva dos novos recursos exigem validação própria.
+
+### Fase 4.3.1 — Anatomia
+
+A página Anatomia foi uma implementação experimental não aprovada e foi retirada do relatório ativo durante a consolidação manual. Seu relatório permanece como histórico, sem homologação da proposta. Consulte o [relatório](docs/relatorios/fases/fase-4-3-1.md).
+
+### Exploração QHD — Fase 4.3.1.1
+
+A proposta integrada em 2560 × 1440 foi avaliada e não aprovada; sua página foi retirada do relatório ativo. A visão geral manual em 1920 × 1200 é agora a referência aceita pelo usuário. Os registros QHD permanecem apenas no histórico e no relatório da fase. [Relatório](docs/relatorios/fases/fase-4-3-1-1.md).
+
+## Referência vigente — Visão geral manual consolidada
+
+Em 03/12/2026, o usuário considerou aceitável a versão salva da página única `Visão geral`, reconstruída manualmente em 1920 × 1200. Esta composição manual é a referência atual e substitui as propostas experimentais de Anatomia e QHD, que não foram aprovadas e foram retiradas do relatório ativo. O usuário conduz a composição visual; o Codex apoia medidas, componentes e validações. A aceitação geral da aparência atual não documenta individualmente cada cenário de interação.
+
+O menu atual mantém o rail recolhido de 116 × 1200 px e o painel expandido de 442 × 1200 px, com quatro segmentadores integrados: período (`DimCalendario[AnoMes]`), tipo (`DimTipoAcidente[Rotulo]`), atividade econômica (`DimCNAE[AtividadeExibicao]`) e ocupação (`DimCBO[OcupacaoExibicao]`). Os SVGs de navegação, filtros, menu e tendência têm caixas de 65 × 65 px e preservam seus viewBoxes e traçados. O ícone de filtros é branco. A expansão e o recolhimento usam bookmarks configurados com `suppressData=true`, para não capturar/restaurar dados. Estes valores descrevem a referência corrente; não são uma norma global aprovada de Design System. Ver [inventário atual](docs/design/fase-4-2-4/inventario-ativo.md).
+
+As propostas anteriores de Anatomia e Visão geral QHD foram encerradas sem aprovação. A página QHD e a Anatomia experimental foram removidas na consolidação; os experimentos permanecem registrados em relatórios e backups locais. A arquitetura complementar de páginas continua suspensa para decisão posterior.

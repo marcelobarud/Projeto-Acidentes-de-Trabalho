@@ -1,8 +1,8 @@
 # Inventário do Design System ativo — Fase 4.2.4
 
 **Natureza:** inventário estrutural do PBIP local; não é uma homologação visual no Power BI Desktop nem uma aprovação estética.
-**Fonte inspecionada:** `powerbi/CAT 2026.Report/definition/`, incluindo a página ativa `lab_menu_funcional` e recursos registrados no relatório.
-**Estado observado:** 2 de dezembro de 2026. A inspeção foi somente leitura. O tema apresentado em arquivo separado não foi aplicado.
+**Fonte inicial:** inspeção histórica de 2 de dezembro de 2026 da página `lab_menu_funcional`. A atualização corrente abaixo descreve a página manual consolidada ativa em 3 de dezembro de 2026.
+**Estado observado nesta atualização:** 3 de dezembro de 2026. A inspeção dos valores PBIR é estrutural; a aceitação geral do usuário não implica confirmação individual de cada interação. O tema apresentado em arquivo separado não foi aplicado.
 
 ## Estado e limites
 
@@ -152,3 +152,20 @@ A tooltip registrada contém nome da região, quantidade de registros de CAT e p
 3. Tratar separadamente tokens de interface e escalas quantitativas de gráficos/Deneb.
 4. Testar qualquer tema importado numa cópia ou contexto controlado antes de incorporá-lo ao PBIP, pois temas podem afetar visuais nativos existentes.
 5. Manter medidas de apresentação separadas das regras de negócio e preservar dimensões, contexto e identidade analítica homologados.
+
+## Atualização do estado ativo — 03/12/2026
+
+Esta seção substitui os dados de menu da inspeção histórica acima quando descreve a referência atual. A página ativa é `Visão geral` (ID interno `01d52bf87b0a68da0abb`), única página do relatório, canvas de 1920 × 1200 px. Foi promovida a partir da cópia reconstruída manualmente pelo usuário, preservando os 34 visuais originais da página manual durante a consolidação. O usuário considerou aceitável a versão atual, incluindo o menu, os filtros e os ícones ampliados; isso não equivale a homologar cada interação individualmente.
+
+| Elemento vigente | Estado estrutural observado | Limite da evidência |
+|---|---|---|
+| Menu recolhido | Rail 116 × 1200 px. | Dimensões PBIR; não mede escala aparente em diferentes janelas. |
+| Menu expandido | Fundo 442 × 1200 px, sobreposto ao canvas. | A estrutura mantém os visuais analíticos em suas posições; comportamento de sobreposição em runtime não é inferido do JSON. |
+| Ícones | SVGs de navegação, filtros, tendência, detalhe e menu em caixas de 65 × 65 px. SVGs preservam `viewBox="0 0 24 24"`, paths e proporção; filtro branco. A seta do botão de expansão é nativa e dimensionada separadamente. | Caixa e escala interna são verificáveis no PBIR/SVG; corte e aparência final exigem Desktop. |
+| Segmentadores no painel | Período — `DimCalendario[AnoMes]`; tipo — `DimTipoAcidente[Rotulo]`; atividade — `DimCNAE[AtividadeExibicao]`; ocupação — `DimCBO[OcupacaoExibicao]`. Estão ocultos no estado inicial e aparecem no estado expandido. | Campos e estados foram inspecionados estruturalmente; seleção individual e combinada não é declarada como testada por esta atualização. |
+| Bookmarks | Expansão e recolhimento referenciam controles da página ativa e estão configurados com `suppressData=true` e alvos específicos de visibilidade. | A configuração visa preservar contexto; a retenção real das seleções deve ser confirmada manualmente. |
+| Organização | Os quatro segmentadores estão no painel expandido; a inspeção atual os observa em uma coluna vertical. | A legibilidade, a ausência de cortes e a escolha manual de valores dependem do Desktop. |
+
+As caixas dos ícones foram ampliadas de 40 × 40 para 65 × 65 px, com centralização no rail; as referências dos bookmarks a um antigo controle de expansão foram atualizadas. A revisão estrutural comparou a configuração com o backup anterior e confirmou que segmentadores e visuais analíticos fora do menu não foram alterados nesta etapa. O usuário considerou a versão atual aceitável.
+
+As experiências da página Anatomia e da Visão geral QHD não foram aprovadas e não fazem parte do relatório ativo. Foram removidas da ordem de páginas durante a consolidação manual; o histórico documental e cópias locais preservam os experimentos. O parâmetro exploratório `Explorar por` permanece no modelo, mas não é usado pela página ativa.
