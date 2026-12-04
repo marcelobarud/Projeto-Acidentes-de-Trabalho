@@ -73,6 +73,16 @@ Atualize este documento conforme as decisões e validações sejam concluídas. 
 
 A implementação pelo Codex propôs na página Visão geral: título principal 32 pt, subtítulo 16 pt, breadcrumb 14 pt, filtros 18/16 pt e eixos/rótulos em geral 14–16 pt. No mapa, rótulos das vistas usam 16 px e a legenda 14 px. Os quatro cartões HTML usam títulos 20 px, valores 46 px, textos complementares 18 px e preenchimento 8 × 18 px. Durante a homologação manual, o usuário fez ajustes diretamente no relatório e confirmou que a versão atual está correta; portanto, esses valores registram a proposta técnica inicial e não necessariamente cada valor final salvo no PBIP. Consulte o relatório da fase para a distinção entre os ajustes implementados e os realizados pelo usuário.
 
+## Página UF — atualização de 04/12/2026
+
+O usuário aprovou visualmente a página geográfica consolidada, incluindo o Shape Map, a paleta Laranja Industrial e a proposta de alternar entre mapa e ranking. Esta aprovação registra a avaliação visual comunicada pelo usuário; não comprova individualmente cada ação, tooltip ou contexto de seleção. A versão consolidada substitui a página UF anterior após backup local verificável e inspeção de dependências. A Visão geral foi preservada. Consulte o [relatório da Fase 4.3.2.1](docs/relatorios/fases/fase-4-3-2-1.md), a [reconciliação independente](docs/pesquisas/fase-4-3-2-1-reconciliacao-uf.md) e a [cartografia IBGE](docs/pesquisas/fase-4-3-2-1-cartografia.md).
+
+A referência cromática do mapa é `#F5E4D7` no menor volume, `#EFC2A3`, `#E99565` e `#E95D28` como tons intermediários, `#983800` no maior volume e `#DED8CF` para ausência de dados; fundo, limites e títulos seguem branco/preto conforme a especificação aprovada. A escala contínua é orientada por registros de CAT. Os tons intermediários são referências da paleta e podem ser interpolados pelo Shape Map conforme as opções suportadas pelo visual.
+
+O vínculo geográfico usa a geometria oficial IBGE 2025. A comparação independente confirmou 27/27 correspondências entre `NomeUFOficial` e os nomes da geometria (`NM_UF`/`name`) após NFC, 27 códigos IBGE únicos e zero UF sem correspondência; a malha contém 15 MultiPolygon e 12 Polygon. Para janeiro–setembro/2026, a referência independente fecha 624.843 registros: 602.404 com UF identificada, 22.439 sem informação geográfica e zero sem correspondência. São Paulo soma 210.843 (33,7434%, aproximadamente 33,7% do total geral). A localização refere-se ao cadastro do empregador, não ao local do acidente. A identidade visual do mapa foi aprovada pelo usuário; filtros combinados, preservação das seleções ao alternar, limpeza de seleção cruzada, tooltips e estados sem correspondência devem ser descritos como testes manuais pendentes enquanto não houver evidência individual.
+
+O planejamento atual passa a começar com três páginas: `Visão geral`, `UF` e `Metodologia e fontes`. A terceira é futura e somente poderá ser implementada após planejar sua composição e obter direcionamento do usuário. Esta decisão substitui para o trabalho vigente a arquitetura histórica de oito páginas; não altera esse histórico nem autoriza fases posteriores automaticamente.
+
 
 ## Design System reutilizável — Fase 4.2.4
 

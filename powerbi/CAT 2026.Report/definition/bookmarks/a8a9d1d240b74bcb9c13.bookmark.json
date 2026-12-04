@@ -1,0 +1,78 @@
+{
+  "options": {
+    "suppressActiveSection": true,
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "targetVisualNames": [
+      "e11a3307236c35944527",
+      "c52f41905aeb414de467",
+      "7bb7bb699ce0ce01127c",
+      "47b99a9005eba12ca096",
+      "f55786205d4aebdaf1d3",
+      "24c414348e7b3d891774",
+      "5fce4e89375a0a73c0d7",
+      "c8598b1f3f0ab1f780c0",
+      "212775d8068d169fc318",
+      "fb612cc2435fef68f4f4",
+      "6dba847aa829b85dd2c3",
+      "d01d256b0b6a2390edaa",
+      "310e6acfc5f4b4f3241e"
+    ]
+  },
+  "displayName": "Expandir menu UF - cópia",
+  "explorationState": {
+    "activeSection": "50ee852369d12089ff95",
+    "version": "1.0",
+    "sections": {
+      "50ee852369d12089ff95": {
+        "visualContainers": {
+          "6dba847aa829b85dd2c3": {
+            "singleVisual": {}
+          },
+          "c8598b1f3f0ab1f780c0": {
+            "singleVisual": {}
+          },
+          "24c414348e7b3d891774": {
+            "singleVisual": {}
+          },
+          "c52f41905aeb414de467": {
+            "singleVisual": {}
+          },
+          "212775d8068d169fc318": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "310e6acfc5f4b4f3241e": {
+            "singleVisual": {}
+          },
+          "e11a3307236c35944527": {
+            "singleVisual": {}
+          },
+          "7bb7bb699ce0ce01127c": {
+            "singleVisual": {}
+          },
+          "f55786205d4aebdaf1d3": {
+            "singleVisual": {}
+          },
+          "d01d256b0b6a2390edaa": {
+            "singleVisual": {}
+          },
+          "5fce4e89375a0a73c0d7": {
+            "singleVisual": {}
+          },
+          "fb612cc2435fef68f4f4": {
+            "singleVisual": {}
+          },
+          "47b99a9005eba12ca096": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  },
+  "name": "a8a9d1d240b74bcb9c13",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json"
+}

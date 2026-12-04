@@ -1,0 +1,66 @@
+{
+  "options": {
+    "suppressActiveSection": true,
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "targetVisualNames": [
+      "55767a2072f31dbde339",
+      "523b5c487c857003bdea",
+      "a8a9d1d240b74bcb9c01",
+      "a8a9d1d240b74bcb9c02",
+      "a8a9d1d240b74bcb9c03",
+      "a8a9d1d240b74bcb9c04",
+      "a8a9d1d240b74bcb9c05",
+      "a8a9d1d240b74bcb9c06"
+    ]
+  },
+  "displayName": "Exibir ranking de UFs",
+  "explorationState": {
+    "activeSection": "50ee852369d12089ff95",
+    "version": "1.0",
+    "sections": {
+      "50ee852369d12089ff95": {
+        "visualContainers": {
+          "a8a9d1d240b74bcb9c04": {
+            "singleVisual": {}
+          },
+          "a8a9d1d240b74bcb9c06": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "a8a9d1d240b74bcb9c02": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "a8a9d1d240b74bcb9c01": {
+            "singleVisual": {}
+          },
+          "523b5c487c857003bdea": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "a8a9d1d240b74bcb9c03": {
+            "singleVisual": {}
+          },
+          "a8a9d1d240b74bcb9c05": {
+            "singleVisual": {}
+          },
+          "55767a2072f31dbde339": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  },
+  "name": "a8a9d1d240b74bcb9c11",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json"
+}

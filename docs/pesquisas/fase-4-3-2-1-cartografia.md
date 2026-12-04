@@ -1,6 +1,6 @@
 # Fase 4.3.2.1 — Base cartográfica das UFs
 
-**Estado:** recurso cartográfico preparado e validado estruturalmente; não registrado no PBIR nem homologado no Power BI Desktop.
+**Estado em 04/12/2026:** recurso integrado ao Shape Map da página UF; a correspondência estrutural e a apresentação visual foram verificadas/aprovadas, sem afirmar testes funcionais individualizados no Desktop. A condição anterior à integração permanece abaixo como histórico.
 **Data de obtenção e geração:** 03/12/2026.
 **Finalidade:** disponibilizar geometria oficial de 27 unidades federativas para a proposta de mapa por UF do empregador.
 
@@ -43,10 +43,16 @@ O SHP de origem declara SIRGAS 2000 geográfico. TopoJSON não transporta de for
 
 Testes exploratórios de simplificação pelo mesmo Mapshaper demonstraram risco objetivo: com 90% dos vértices simplificáveis retidos, surgiram 27 interseções não reparadas e 3 anéis colapsados; com 99,9%, 28 interseções não reparadas e 1 anel colapsado. O SHP original e a conversão com 100% (zero vértices removidos) não emitiram esses avisos e tiveram zero anéis colapsados. Por isso o artefato entregue mantém a geometria integral, em vez de uma simplificação que introduziria defeitos. A redução de tamanho vem da codificação/topologia do TopoJSON, não de simplificação espacial.
 
-## Limites e validações pendentes
+## Estado anterior à integração e validações iniciais
 
 - A checagem confirma estrutura JSON/TopoJSON, contagem, fechamento de anéis, propriedades e chave; não substitui validação visual nem análise geodésica/planimétrica completa.
 - A origem estadual deriva da edição municipal 2025; diferenças administrativas posteriores à edição não estão representadas.
 - Não foi registrada nem alterada configuração PBIR, não se alterou modelo semântico ou snapshot e não se comprovou a compatibilidade do campo `name` no Shape Map desta instalação.
 - No Power BI Desktop, importar o TopoJSON personalizado e confirmar **View map type key** com `name`/nome oficial e o vínculo a `NomeUFOficial`; verificar então renderização dos 27 estados, limites e ausência de feições sem correspondência. Essa homologação visual é pendente.
 - A geometria foi colocada em `docs/dados/geometria/` como recurso versionável e estável do projeto. O SHP/ZIP original, cópias temporárias e ferramentas de conversão permanecem fora do repositório.
+
+## Uso posterior no Shape Map — 04/12/2026
+
+As pendências acima descrevem o estado anterior à integração. O recurso `ibge.br.uf.2025.topo.json` foi incorporado ao relatório na consolidação da página UF. O usuário aprovou visualmente o mapa e sua paleta. A verificação independente comparou `NomeUFOficial` da dimensão com `NM_UF` e `name` da geometria, após normalização NFC: 27 de 27 correspondências, 27 códigos IBGE únicos e nenhuma UF ausente ou extra. A malha contém 15 `MultiPolygon` e 12 `Polygon`; as formas multipartes são unidades geográficas legítimas, não duplicações de registros. Isso comprova a chave e a estrutura dos dados, não cada seleção ou tooltip em runtime.
+
+No recorte de janeiro a setembro de 2026, a agregação independente encontrou 624.843 registros de CAT: 602.404 vinculados às 27 UFs e 22.439 sem informação geográfica; nenhuma linha apresentou chave sem correspondência. Os ausentes continuam no denominador geral e não devem ser representados como uma UF ou somados a uma geometria. São Paulo tem 210.843 (33,7434% do total geral). Os valores se referem à UF cadastral do empregador, não ao local do acidente. Consulte a [reconciliação por UF](fase-4-3-2-1-reconciliacao-uf.md) e o [relatório da fase](../relatorios/fases/fase-4-3-2-1.md).

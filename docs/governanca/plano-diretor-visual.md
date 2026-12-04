@@ -602,11 +602,11 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 | 4.2.3 | Representação anatômica interativa sobre geometria original | Encerrada tecnicamente após aprovação manual reportada pelo usuário; cenários individuais não enumerados constam como não confirmados |
 | 4.2.4 | Design System e backgrounds | Encerrada tecnicamente com recursos separados; aplicação futura requer homologação |
 | 4.2.5 | Pesquisa de fontes e enriquecimento analítico | Integração v3 homologada manualmente pelo usuário; encerramento técnico condicionado às verificações finais desta entrega. Não autoriza automaticamente a Fase 4.3 |
-| 4.3 | Construção das páginas analíticas | Em andamento somente para a entrega específica da página UF; outras páginas não estão autorizadas por esse registro |
+| 4.3 | Construção das páginas analíticas | Arquitetura vigente decidida em 04/12/2026: três páginas — Visão geral, UF e Metodologia e fontes. UF foi consolidada visualmente; composição de Metodologia e fontes ainda requer planejamento e direcionamento. |
 | 5 | Homologação geral | Planejada |
 | Checkpoint | Decisão sobre a continuidade do projeto | Pendente |
 
-O planejamento vigente termina na homologação geral e no checkpoint de decisão estratégica.
+O planejamento vigente termina na homologação geral e no checkpoint de decisão estratégica. A página Metodologia e fontes é a terceira página prevista na arquitetura inicial; não constitui autorização para começar sua implementação. Não há uma Fase 6 previamente autorizada.
 
 
 O snapshot v3 foi integrado ao PBIP principal e homologado manualmente pelo usuário. A aprovação cobre o estado geral, os filtros e a ausência percebida de regressões, sem confirmar individualmente todos os cenários. Permanecem as ressalvas de proveniência, vigência e termos das referências; ver [relatório](../relatorios/fases/fase-4-2-5.md) e [inventário de referências](../pesquisas/fase-4-2-5-referencias.md).
@@ -629,11 +629,19 @@ A proposta experimental QHD 2560 × 1440 foi rejeitada e retirada do relatório 
 
 ### Entrega 4.3.2.1 — Página UF e Shape Map
 
-A página UF foi preparada no PBIP e o usuário autorizou o commit da entrega. Essa autorização não equivale a aprovação estética ou a confirmação funcional de cada interação. O estado estrutural salvo contém 29 visuais, incluindo Shape Map e gráficos por região do empregador, sexo e mês; não contém tabela de conferência. O título do gráfico vinculado a `DimSexo[sexo_original]` foi corrigido para `Registros de CAT por sexo`. O Shape Map usa `brazil.states.topo`, `[Registros de CAT]` em saturação e não tem tooltip analítica salva. A fonte tem 31 formas, incluindo quatro áreas litigiosas; 11 nomes de UF diferem textualmente da dimensão por diacríticos e a normalização do Desktop não foi verificada. A geometria IBGE preparada não é a fonte usada pelo visual. Correspondência de chaves, cobertura, renderização, interação e avaliação estética permanecem sem homologação afirmada. Ver [relatório](../relatorios/fases/fase-4-3-2-1.md).
+A página UF foi preparada no PBIP e o usuário autorizou o commit da entrega. Essa autorização não equivale a aprovação estética ou a confirmação funcional de cada interação. O estado estrutural salvo contém 29 visuais, incluindo Shape Map e gráficos por região do empregador, sexo e mês; não contém tabela de conferência. O título do gráfico vinculado a `DimSexo[sexo_original]` foi corrigido para `Registros de CAT por sexo`. A fonte cartográfica inicial tinha risco de correspondência e foi substituída no refinamento descrito no relatório. Ver [relatório](../relatorios/fases/fase-4-3-2-1.md).
+
+**Atualização de encerramento — 04/12/2026.** O usuário aprovou visualmente a versão consolidada da página UF com Shape Map, paleta Laranja Industrial e alternância proposta entre mapa e ranking. A versão consolidada substitui a antiga página UF após backup local verificável e revisão de dependências; a Visão geral foi preservada. A comparação independente confirmou 27/27 nomes oficiais, 27 códigos IBGE únicos e zero UF sem correspondência, em malha com 15 MultiPolygon e 12 Polygon. Agregação independente do snapshot v3 no contexto jan–set/2026 fecha 624.843 registros: 602.404 em UFs identificadas, 22.439 sem informação geográfica e zero sem correspondência; SP = 210.843 (33,7434% do total). A localização é cadastral do empregador.
+
+A aprovação visual não confirma por si só que cada comportamento tenha sido testado separadamente. Registrar como pendentes até haver evidência: alternância após seleções cruzadas e possível seleção residual ao ocultar o visual; preservação de seleções dos segmentadores e independência dos bookmarks do menu; tooltips de UF/região/contagem/percentual; filtros combinados; aparência para ausência geográfica e legenda; persistência após salvar/reabrir. A revisão do escopo, os resultados estruturais e as limitações estão no [relatório atualizado](../relatorios/fases/fase-4-3-2-1.md).
 
 ### Decisão de consolidação após revisão manual — 03/12/2026
 
 O usuário não aprovou as experiências de página Anatomia e de Visão geral QHD. Reconstruiu manualmente a página principal em 1920 × 1200, indicada no PBIP como `Duplicate of Visão geral`, e aprovou essa versão como referência visual. Autorizou consolidar o relatório nessa única página, chamada `Visão geral`, mantendo o planejamento de 4.3.0 como histórico e suspendendo as demais páginas especializadas. A arquitetura complementar será discutida posteriormente. Após a integração dos filtros ao menu e a padronização dos ícones, o usuário considerou aceitável o estado atual. Não se presume que cada interação tenha sido validada individualmente. A composição visual passa a ser conduzida pelo usuário, com apoio técnico do Codex em medidas, componentes personalizados e validações.
+
+### Arquitetura inicial de três páginas — decisão de 04/12/2026
+
+O usuário decidiu trabalhar inicialmente com `Visão geral`, `UF` e `Metodologia e fontes`. A consolidação da página UF descrita acima é parte deste escopo. `Metodologia e fontes` continua futura e requer um plano de composição e direcionamento específico do usuário antes de qualquer implementação. Esta decisão substitui a arquitetura histórica de oito páginas do plano 4.3.0 para a sequência vigente, preservando aquele plano apenas como histórico. A sequência ainda termina na Fase 5 e no checkpoint de decisão estratégica; não cria nem autoriza uma Fase 6. Não iniciar automaticamente fases seguintes.
 
 ### Consolidação manual aceita — atualização de 03/12/2026
 

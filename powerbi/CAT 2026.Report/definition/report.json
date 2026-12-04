@@ -41,6 +41,16 @@
           "type": "Image"
         },
         {
+          "name": "cat-ranking-20261204.svg",
+          "path": "cat-ranking-20261204.svg",
+          "type": "Image"
+        },
+        {
+          "name": "cat-ranking-inativo-20261204.svg",
+          "path": "cat-ranking-inativo-20261204.svg",
+          "type": "Image"
+        },
+        {
           "name": "cat-tendencia-20261201.svg",
           "path": "cat-tendencia-20261201.svg",
           "type": "Image"
@@ -48,6 +58,16 @@
         {
           "name": "cat-uf-20261203.svg",
           "path": "cat-uf-20261203.svg",
+          "type": "Image"
+        },
+        {
+          "name": "cat-uf-ativo-20261204.svg",
+          "path": "cat-uf-ativo-20261204.svg",
+          "type": "Image"
+        },
+        {
+          "name": "cat-uf-inativo-20261204.svg",
+          "path": "cat-uf-inativo-20261204.svg",
           "type": "Image"
         },
         {
@@ -67,8 +87,8 @@
       "type": "SharedResources",
       "items": [
         {
-          "name": "brazil.states.topo",
-          "path": "Shapemaps/brazil.states.topo.json",
+          "name": "ibge.br.uf.2025.topo",
+          "path": "Shapemaps/ibge.br.uf.2025.topo.json",
           "type": "ShapeMap"
         }
       ]

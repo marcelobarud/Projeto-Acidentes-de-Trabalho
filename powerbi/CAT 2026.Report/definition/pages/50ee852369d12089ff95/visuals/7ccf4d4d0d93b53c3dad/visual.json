@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7ccf4d4d0d93b53c3dad",
+  "position": {
+    "x": 25.5,
+    "y": 185,
+    "z": 22000,
+    "height": 65,
+    "width": 65,
+    "tabOrder": 18000
+  },
+  "visual": {
+    "visualType": "image",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "imageUrl": {
+              "expr": {
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "cat-uf-20261203.svg"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
