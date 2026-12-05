@@ -3,11 +3,11 @@
   "name": "24c414348e7b3d891774",
   "position": {
     "x": 100,
-    "y": 335,
+    "y": 260,
     "z": 16000,
     "height": 65,
     "width": 322,
-    "tabOrder": 13000
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "actionButton",
@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Detalhes · Fase 4.3'"
+                  "Value": "'Metodologia'"
                 }
               }
             }
@@ -210,7 +210,28 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PageNavigation'"
+                }
+              }
+            },
+            "navigationSection": {
+              "expr": {
+                "Literal": {
+                  "Value": "'d3c28e5ef6a742a5b7f1'"
+                }
+              }
+            },
+            "tooltip": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ir para Metodologia e fontes'"
                 }
               }
             }

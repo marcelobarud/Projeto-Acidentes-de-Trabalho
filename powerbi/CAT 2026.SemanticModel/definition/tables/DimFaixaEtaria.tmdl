@@ -22,3 +22,4 @@ table DimFaixaEtaria
 	partition DimFaixaEtaria = m
 		mode: import
 		source = #"DimFaixaEtariaFonte"
+

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d17e58f3ba93468d9c36",
+  "position": {
+    "x": 590,
+    "y": 460,
+    "z": 6000,
+    "height": 255,
+    "width": 408,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoCAT"
+                    }
+                  },
+                  "Property": "HTML | Metodologia | Cobertura geográfica"
+                }
+              },
+              "queryRef": "FatoCAT.HTML | Metodologia | Cobertura geográfica",
+              "nativeQueryRef": "HTML | Metodologia | Cobertura geográfica"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylesheet": [
+        {
+          "properties": {
+            "stylesheet": {
+              "expr": {
+                "Literal": {
+                  "Value": "'section > div:nth-child(1){font-size:22px!important} section > div:nth-child(3){font-size:19px!important} section > div:nth-child(5){font-size:18px!important} section > div:nth-child(6){font-size:15px!important}'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

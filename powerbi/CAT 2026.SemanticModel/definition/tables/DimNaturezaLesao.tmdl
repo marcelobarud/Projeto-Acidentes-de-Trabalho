@@ -22,3 +22,4 @@ table DimNaturezaLesao
 	partition DimNaturezaLesao = m
 		mode: import
 		source = #"DimNaturezaLesaoFonte"
+

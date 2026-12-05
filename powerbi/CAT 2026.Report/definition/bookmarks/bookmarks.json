@@ -17,6 +17,12 @@
     },
     {
       "name": "a8a9d1d240b74bcb9c14"
+    },
+    {
+      "name": "b21138927f85d402f885"
+    },
+    {
+      "name": "bc7c83a2a54fa426e992"
     }
   ],
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json"

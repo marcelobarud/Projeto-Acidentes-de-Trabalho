@@ -475,6 +475,149 @@ table FatoCAT
 		displayFolder: 04 Geografia
 		lineageTag: 6ed58bac-2f96-4f40-b235-7f87dbde5512
 
+	/// Apresentação fixa da cobertura anatômica no snapshot v3, jan-set/2026, cenário B; não responde a filtros do relatório.
+	measure 'HTML | Metodologia | Cobertura anatômica' =
+			"<section style='box-sizing:border-box;min-height:238px;padding:18px 20px;font-family:Segoe UI,sans-serif;color:#25292B;background:#FFFFFF;border:1px solid #DED8CF;border-radius:16px;'>"
+				& "<div style='font-size:21px;font-weight:600;color:#566168;'>Cobertura anatômica</div>"
+				& "<div style='margin-top:7px;font-size:42px;line-height:1.1;font-weight:700;color:#E95D28;'>84,0%</div>"
+				& "<div style='margin-top:7px;font-size:18px;font-weight:600;'>525.062 de 624.843 registros</div>"
+				& "<div style='height:9px;margin-top:12px;background:#DED8CF;border-radius:8px;overflow:hidden;'><div style='width:84.0%;height:9px;background:#E95D28;'></div></div>"
+				& "<div style='margin-top:11px;font-size:16px;line-height:1.35;color:#566168;'>99.781 registros fora da silhueta.</div>"
+				& "</section>"
+		displayFolder: 11 Interface
+		lineageTag: 4aa7ed6b-f24d-4e7f-9846-8ce8bdd3c0b1
+
+	/// Apresentação fixa da cobertura geográfica pela UF cadastral do empregador no snapshot v3, jan-set/2026, cenário B; não responde a filtros.
+	measure 'HTML | Metodologia | Cobertura geográfica' =
+			"<section style='box-sizing:border-box;min-height:238px;padding:18px 20px;font-family:Segoe UI,sans-serif;color:#25292B;background:#FFFFFF;border:1px solid #DED8CF;border-radius:16px;'>"
+				& "<div style='font-size:21px;font-weight:600;color:#566168;'>UF cadastral do empregador</div>"
+				& "<div style='margin-top:7px;font-size:42px;line-height:1.1;font-weight:700;color:#E95D28;'>96,4%</div>"
+				& "<div style='margin-top:7px;font-size:18px;font-weight:600;'>602.404 de 624.843 registros</div>"
+				& "<div style='height:9px;margin-top:12px;background:#DED8CF;border-radius:8px;overflow:hidden;'><div style='width:96.4%;height:9px;background:#E95D28;'></div></div>"
+				& "<div style='margin-top:11px;font-size:16px;line-height:1.35;color:#566168;'>22.439 registros sem informação de UF cadastral do empregador.</div>"
+				& "</section>"
+		displayFolder: 11 Interface
+		lineageTag: 396d8383-57bf-4d1d-882e-8c35f6cc23f6
+
+	/// Apresentação fixa da correspondência CBO exata no snapshot v3, jan-set/2026, cenário B; ausências, não correspondências e marcador permanecem identificados.
+	measure 'HTML | Metodologia | Correspondência CBO' =
+			"<section style='box-sizing:border-box;min-height:238px;padding:18px 20px;font-family:Segoe UI,sans-serif;color:#25292B;background:#FFFFFF;border:1px solid #DED8CF;border-radius:16px;'>"
+				& "<div style='font-size:21px;font-weight:600;color:#566168;'>Correspondência exata CBO</div>"
+				& "<div style='margin-top:7px;font-size:42px;line-height:1.1;font-weight:700;color:#E95D28;'>99,9%</div>"
+				& "<div style='margin-top:7px;font-size:18px;font-weight:600;'>623.960 de 624.843 registros</div>"
+				& "<div style='height:9px;margin-top:12px;background:#DED8CF;border-radius:8px;overflow:hidden;'><div style='width:99.9%;height:9px;background:#E95D28;'></div></div>"
+				& "<div style='margin-top:11px;font-size:16px;line-height:1.35;color:#566168;'>883 registros sem correspondência exata ou com código ausente ou marcador 000000.</div>"
+				& "</section>"
+		displayFolder: 11 Interface
+		lineageTag: 7472e860-6795-417e-9195-ff6ad14c5e08
+
+	/// Apresentação fixa da atribuição CNAE por prefixo estrutural unívoco no snapshot v3, jan-set/2026, cenário B; ausências e falhas de correspondência não são imputadas.
+	measure 'HTML | Metodologia | Correspondência CNAE' =
+			"<section style='box-sizing:border-box;min-height:238px;padding:18px 20px;font-family:Segoe UI,sans-serif;color:#25292B;background:#FFFFFF;border:1px solid #DED8CF;border-radius:16px;'>"
+				& "<div style='font-size:21px;font-weight:600;color:#566168;'>Enquadramento estrutural CNAE</div>"
+				& "<div style='margin-top:7px;font-size:42px;line-height:1.1;font-weight:700;color:#E95D28;'>96,4%</div>"
+				& "<div style='margin-top:7px;font-size:18px;font-weight:600;'>602.625 de 624.843 registros</div>"
+				& "<div style='height:9px;margin-top:12px;background:#DED8CF;border-radius:8px;overflow:hidden;'><div style='width:96.4%;height:9px;background:#E95D28;'></div></div>"
+				& "<div style='margin-top:11px;font-size:16px;line-height:1.35;color:#566168;'>22.218 sem classe unívoca: 21.896 ausentes e 322 sem correspondência.</div>"
+				& "</section>"
+		displayFolder: 11 Interface
+		lineageTag: 50bbbe40-a090-4817-85d4-34c433f97eb4
+
+	/// Infográfico fixo das seis etapas de proveniência e tratamento da análise; apresenta o processo documentado, sem interação com filtros.
+	measure 'HTML | Metodologia | Fluxo de dados' =
+			"<section style='box-sizing:border-box;padding:10px 12px;font-family:Segoe UI,sans-serif;color:#25292B;background:#FFFFFF;border:1px solid #DED8CF;border-radius:16px;'>"
+			& "<div style='font-size:18px;font-weight:700;color:#25292B;'>Do dado público à análise</div>"
+			& "<div style='display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px;'>"
+			& "<div style='box-sizing:border-box;min-height:132px;padding:12px;background:#F7F4F0;border-top:3px solid #E95D28;border-radius:8px;'><div style='display:flex;align-items:center;justify-content:space-between;'><span style='font-size:12px;font-weight:700;color:#E95D28;'>01 · FONTE</span><span style='display:flex;align-items:center;gap:5px;'><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#E95D28' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='12' cy='5' rx='8' ry='3'/><path d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/></svg><span style='font-size:16px;color:#AFA69C;'>→</span></span></div><div style='margin-top:7px;font-size:15px;font-weight:700;'>Extração</div><div style='margin-top:5px;font-size:12px;line-height:1.35;color:#566168;'>Arquivos públicos oficiais de CAT.</div></div>"
+			& "<div style='box-sizing:border-box;min-height:132px;padding:12px;background:#F7F4F0;border-top:3px solid #A94718;border-radius:8px;'><div style='display:flex;align-items:center;justify-content:space-between;'><span style='font-size:12px;font-weight:700;color:#A94718;'>02 · PYTHON</span><span style='display:flex;align-items:center;gap:5px;'><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#A94718' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M5 4h14M5 10h14M5 16h14M8 4v6M15 10v6M10 16v4'/><circle cx='8' cy='10' r='1.5' fill='#F7F4F0'/><circle cx='15' cy='16' r='1.5' fill='#F7F4F0'/></svg><span style='font-size:16px;color:#AFA69C;'>→</span></span></div><div style='margin-top:7px;font-size:15px;font-weight:700;'>Tratamento</div><div style='margin-top:5px;font-size:12px;line-height:1.35;color:#566168;'>Padronização, validação e proveniência.</div></div>"
+			& "<div style='box-sizing:border-box;min-height:132px;padding:12px;background:#F7F4F0;border-top:3px solid #8B451E;border-radius:8px;'><div style='display:flex;align-items:center;justify-content:space-between;'><span style='font-size:12px;font-weight:700;color:#8B451E;'>03 · CENÁRIO B</span><span style='display:flex;align-items:center;gap:5px;'><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#8B451E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='3' width='13' height='16' rx='1'/><path d='M8 7h7M8 10h7M8 13h5M8 19h11V6'/></svg><span style='font-size:16px;color:#AFA69C;'>→</span></span></div><div style='margin-top:7px;font-size:15px;font-weight:700;'>Composição</div><div style='margin-top:5px;font-size:12px;line-height:1.35;color:#566168;'>Seleção de recursos completos; sem deduplicar registros.</div></div>"
+			& "<div style='box-sizing:border-box;min-height:132px;padding:12px;background:#F7F4F0;border-top:3px solid #A94718;border-radius:8px;'><div style='display:flex;align-items:center;justify-content:space-between;'><span style='font-size:12px;font-weight:700;color:#A94718;'>04 · CLASSIFICAÇÕES</span><span style='display:flex;align-items:center;gap:5px;'><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#A94718' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='6' cy='6' r='2'/><circle cx='18' cy='6' r='2'/><circle cx='12' cy='18' r='2'/><path d='M8 6h8M7.5 7.5l3.2 8M16.5 7.5l-3.2 8'/></svg><span style='font-size:16px;color:#AFA69C;'>→</span></span></div><div style='margin-top:7px;font-size:15px;font-weight:700;'>Enriquecimento</div><div style='margin-top:5px;font-size:12px;line-height:1.35;color:#566168;'>Correspondências CBO, CNAE e UF cadastral.</div></div>"
+			& "<div style='box-sizing:border-box;min-height:132px;padding:12px;background:#F7F4F0;border-top:3px solid #8B451E;border-radius:8px;'><div style='display:flex;align-items:center;justify-content:space-between;'><span style='font-size:12px;font-weight:700;color:#8B451E;'>05 · MODELO</span><span style='display:flex;align-items:center;gap:5px;'><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#8B451E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='16' rx='1'/><path d='M3 9h18M9 9v11M15 9v11'/></svg><span style='font-size:16px;color:#AFA69C;'>→</span></span></div><div style='margin-top:7px;font-size:15px;font-weight:700;'>Dimensões</div><div style='margin-top:5px;font-size:12px;line-height:1.35;color:#566168;'>Fato e dimensões relacionadas para análise.</div></div>"
+			& "<div style='box-sizing:border-box;min-height:132px;padding:12px;background:#F7F4F0;border-top:3px solid #983800;border-radius:8px;'><div style='display:flex;align-items:center;justify-content:space-between;'><span style='font-size:12px;font-weight:700;color:#983800;'>06 · RELATÓRIO</span><span style='display:flex;align-items:center;gap:5px;'><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#983800' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20V5M4 20h17'/><rect x='7' y='12' width='3' height='5' fill='#983800'/><rect x='12' y='9' width='3' height='8' fill='#983800'/><rect x='17' y='6' width='3' height='11' fill='#983800'/></svg></span></div><div style='margin-top:7px;font-size:15px;font-weight:700;'>Power BI</div><div style='margin-top:5px;font-size:12px;line-height:1.35;color:#566168;'>Indicadores e exploração analítica.</div></div>"
+			& "</div></section>"
+		displayFolder: 11 Interface
+		lineageTag: 6c261414-6555-4d0b-a89b-4cbfc3375bda
+
+	measure 'HTML | Metodologia | Resumo fonte' =
+			"<section style='box-sizing:border-box;min-height:100px;padding:10px 22px;font-family:Segoe UI,sans-serif;color:#25292B;background:#FFFFFF;border:1px solid #DED8CF;border-radius:14px;'>"
+			& "<div style='font-size:15px;line-height:1.1;font-weight:700;color:#687078;'>FONTE PRIMÁRIA</div>"
+			& "<div style='margin-top:5px;font-size:28px;line-height:1.1;font-weight:700;color:#25292B;'>INSS</div>"
+			& "<div style='margin-top:4px;font-size:16px;line-height:1.2;color:#566168;'>Microdados públicos de CAT</div></section>"
+		displayFolder: 11 Interface
+		lineageTag: f97f382b-b5b8-40dd-8a4b-bf70a071215c
+
+	measure 'HTML | Metodologia | Resumo período' =
+			"<section style='box-sizing:border-box;min-height:100px;padding:10px 22px;font-family:Segoe UI,sans-serif;color:#25292B;background:#FFFFFF;border:1px solid #DED8CF;border-radius:14px;'>"
+			& "<div style='font-size:15px;line-height:1.1;font-weight:700;color:#687078;'>PERÍODO ANALÍTICO</div>"
+			& "<div style='margin-top:5px;font-size:28px;line-height:1.1;font-weight:700;color:#25292B;'>Jan–set/2026</div>"
+			& "<div style='margin-top:4px;font-size:16px;line-height:1.2;color:#566168;'>Data do acidente</div></section>"
+		displayFolder: 11 Interface
+		lineageTag: 88a84bda-3d9b-4eae-a15e-c0d032fe8129
+
+	measure 'HTML | Metodologia | Resumo registros' =
+			"<section style='box-sizing:border-box;min-height:100px;padding:10px 22px;font-family:Segoe UI,sans-serif;color:#25292B;background:#FFFFFF;border:1px solid #DED8CF;border-radius:14px;'>"
+			& "<div style='font-size:15px;line-height:1.1;font-weight:700;color:#687078;'>REGISTROS DE CAT</div>"
+			& "<div style='margin-top:5px;font-size:28px;line-height:1.1;font-weight:700;color:#25292B;'>624.843</div>"
+			& "<div style='margin-top:4px;font-size:16px;line-height:1.2;color:#566168;'>Unidade: registros</div></section>"
+		displayFolder: 11 Interface
+		lineageTag: e0b4777f-18e9-4ae2-9ef0-ba7a731ad79b
+
+	measure 'HTML | Metodologia | Resumo composição' =
+			"<section style='box-sizing:border-box;min-height:100px;padding:10px 22px;font-family:Segoe UI,sans-serif;color:#25292B;background:#FFFFFF;border:1px solid #DED8CF;border-radius:14px;'>"
+			& "<div style='font-size:15px;line-height:1.1;font-weight:700;color:#687078;'>COMPOSIÇÃO</div>"
+			& "<div style='margin-top:5px;font-size:28px;line-height:1.1;font-weight:700;color:#25292B;'>Cenário B</div>"
+			& "<div style='margin-top:4px;font-size:16px;line-height:1.2;color:#566168;'>Seleção de recursos inteiros</div></section>"
+		displayFolder: 11 Interface
+		lineageTag: 8f936b3d-4f71-4038-978d-f46be941b5d0
+
+	measure 'HTML | Metodologia | Etapa 01' =
+			"<section style='box-sizing:border-box;min-height:132px;padding:6px 12px 4px;font-family:Segoe UI,sans-serif;color:#25292B;background:#F7F4F0;border-top:3px solid #E95D28;border-radius:8px;'>"
+			& "<div style='display:flex;align-items:center;justify-content:space-between;'><span style='font-size:16px;line-height:1.05;font-weight:700;color:#E95D28;'>01 · FONTE</span><span style='display:flex;align-items:center;gap:5px;'><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#E95D28' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='12' cy='5' rx='8' ry='3'/><path d='M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'/></svg><span style='font-size:16px;color:#AFA69C;'>→</span></span></div>"
+			& "<div style='margin-top:4px;font-size:20px;line-height:1.1;font-weight:700;'>Extração</div>"
+			& "<div style='margin-top:3px;font-size:22px;line-height:1.05;color:#566168;'>Arquivos públicos oficiais de CAT.</div></section>"
+		displayFolder: 11 Interface
+		lineageTag: 13547ad4-697a-419a-b59b-e012a49d0c85
+
+	measure 'HTML | Metodologia | Etapa 02' =
+			"<section style='box-sizing:border-box;min-height:132px;padding:6px 12px 4px;font-family:Segoe UI,sans-serif;color:#25292B;background:#F7F4F0;border-top:3px solid #A94718;border-radius:8px;'>"
+			& "<div style='display:flex;align-items:center;justify-content:space-between;'><span style='font-size:16px;line-height:1.05;font-weight:700;color:#A94718;'>02 · PYTHON</span><span style='display:flex;align-items:center;gap:5px;'><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#A94718' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M5 4h14M5 10h14M5 16h14M8 4v6M15 10v6M10 16v4'/><circle cx='8' cy='10' r='1.5' fill='#F7F4F0'/><circle cx='15' cy='16' r='1.5' fill='#F7F4F0'/></svg><span style='font-size:16px;color:#AFA69C;'>→</span></span></div>"
+			& "<div style='margin-top:4px;font-size:20px;line-height:1.1;font-weight:700;'>Tratamento</div>"
+			& "<div style='margin-top:3px;font-size:22px;line-height:1.05;color:#566168;'>Padronização, validação e proveniência.</div></section>"
+		displayFolder: 11 Interface
+		lineageTag: c046373a-6a2f-4bdf-ad8a-26922622d046
+
+	measure 'HTML | Metodologia | Etapa 03' =
+			"<section style='box-sizing:border-box;min-height:132px;padding:6px 12px 4px;font-family:Segoe UI,sans-serif;color:#25292B;background:#F7F4F0;border-top:3px solid #8B451E;border-radius:8px;'>"
+			& "<div style='display:flex;align-items:center;justify-content:space-between;'><span style='font-size:16px;line-height:1.05;font-weight:700;color:#8B451E;'>03 · CENÁRIO B</span><span style='display:flex;align-items:center;gap:5px;'><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#8B451E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='3' width='13' height='16' rx='1'/><path d='M8 7h7M8 10h7M8 13h5M8 19h11V6'/></svg><span style='font-size:16px;color:#AFA69C;'>→</span></span></div>"
+			& "<div style='margin-top:4px;font-size:20px;line-height:1.1;font-weight:700;'>Composição</div>"
+			& "<div style='margin-top:3px;font-size:22px;line-height:1.05;color:#566168;'>Seleção de recursos completos; sem deduplicar registros.</div></section>"
+		displayFolder: 11 Interface
+		lineageTag: 097a5185-4cbc-4809-8e96-1fde50eb6cd1
+
+	measure 'HTML | Metodologia | Etapa 04' =
+			"<section style='box-sizing:border-box;min-height:132px;padding:6px 12px 4px;font-family:Segoe UI,sans-serif;color:#25292B;background:#F7F4F0;border-top:3px solid #A94718;border-radius:8px;'>"
+			& "<div style='display:flex;align-items:center;justify-content:space-between;'><span style='font-size:16px;line-height:1.05;font-weight:700;color:#A94718;'>04 · CLASSIFICAÇÕES</span><span style='display:flex;align-items:center;gap:5px;'><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#A94718' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='6' cy='6' r='2'/><circle cx='18' cy='6' r='2'/><circle cx='12' cy='18' r='2'/><path d='M8 6h8M7.5 7.5l3.2 8M16.5 7.5l-3.2 8'/></svg><span style='font-size:16px;color:#AFA69C;'>→</span></span></div>"
+			& "<div style='margin-top:4px;font-size:20px;line-height:1.1;font-weight:700;'>Enriquecimento</div>"
+			& "<div style='margin-top:3px;font-size:22px;line-height:1.05;color:#566168;'>Correspondências CBO, CNAE e UF cadastral.</div></section>"
+		displayFolder: 11 Interface
+		lineageTag: 1fb653aa-460b-4048-9f7f-bb3ae971b68b
+
+	measure 'HTML | Metodologia | Etapa 05' =
+			"<section style='box-sizing:border-box;min-height:132px;padding:6px 12px 4px;font-family:Segoe UI,sans-serif;color:#25292B;background:#F7F4F0;border-top:3px solid #8B451E;border-radius:8px;'>"
+			& "<div style='display:flex;align-items:center;justify-content:space-between;'><span style='font-size:16px;line-height:1.05;font-weight:700;color:#8B451E;'>05 · MODELO</span><span style='display:flex;align-items:center;gap:5px;'><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#8B451E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='16' rx='1'/><path d='M3 9h18M9 9v11M15 9v11'/></svg><span style='font-size:16px;color:#AFA69C;'>→</span></span></div>"
+			& "<div style='margin-top:4px;font-size:20px;line-height:1.1;font-weight:700;'>Dimensões</div>"
+			& "<div style='margin-top:3px;font-size:22px;line-height:1.05;color:#566168;'>Fato e dimensões relacionadas para análise.</div></section>"
+		displayFolder: 11 Interface
+		lineageTag: e467cf31-2845-44fd-9080-44878d51ac05
+
+	measure 'HTML | Metodologia | Etapa 06' =
+			"<section style='box-sizing:border-box;min-height:132px;padding:6px 12px 4px;font-family:Segoe UI,sans-serif;color:#25292B;background:#F7F4F0;border-top:3px solid #983800;border-radius:8px;'>"
+			& "<div style='display:flex;align-items:center;justify-content:space-between;'><span style='font-size:16px;line-height:1.05;font-weight:700;color:#983800;'>06 · RELATÓRIO</span><span style='display:flex;align-items:center;gap:5px;'><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='#983800' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20V5M4 20h17'/><rect x='7' y='12' width='3' height='5' fill='#983800'/><rect x='12' y='9' width='3' height='8' fill='#983800'/><rect x='17' y='6' width='3' height='11' fill='#983800'/></svg></span></div>"
+			& "<div style='margin-top:4px;font-size:20px;line-height:1.1;font-weight:700;'>Power BI</div>"
+			& "<div style='margin-top:3px;font-size:22px;line-height:1.05;color:#566168;'>Indicadores e exploração analítica.</div></section>"
+		displayFolder: 11 Interface
+		lineageTag: ad631980-29fb-48d7-a5f1-f030482a867e
+
 	column data_acidente
 		dataType: dateTime
 		formatString: Long Date
@@ -572,3 +715,4 @@ table FatoCAT
 	partition FatoCAT = m
 		mode: import
 		source = #"FatoCATFonte"
+

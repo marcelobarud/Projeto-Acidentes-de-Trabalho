@@ -26,11 +26,6 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "cat-detalhes-20261201.svg",
-          "path": "cat-detalhes-20261201.svg",
-          "type": "Image"
-        },
-        {
           "name": "cat-filtros-20261201.svg",
           "path": "cat-filtros-20261201.svg",
           "type": "Image"
@@ -41,6 +36,16 @@
           "type": "Image"
         },
         {
+          "name": "cat-metodologia-ativo-20261204.svg",
+          "path": "cat-metodologia-ativo-20261204.svg",
+          "type": "Image"
+        },
+        {
+          "name": "cat-metodologia-inativo-20261204.svg",
+          "path": "cat-metodologia-inativo-20261204.svg",
+          "type": "Image"
+        },
+        {
           "name": "cat-ranking-20261204.svg",
           "path": "cat-ranking-20261204.svg",
           "type": "Image"
@@ -48,11 +53,6 @@
         {
           "name": "cat-ranking-inativo-20261204.svg",
           "path": "cat-ranking-inativo-20261204.svg",
-          "type": "Image"
-        },
-        {
-          "name": "cat-tendencia-20261201.svg",
-          "path": "cat-tendencia-20261201.svg",
           "type": "Image"
         },
         {
@@ -73,11 +73,6 @@
         {
           "name": "cat-visao-geral-neutro-20261201.svg",
           "path": "cat-visao-geral-neutro-20261201.svg",
-          "type": "Image"
-        },
-        {
-          "name": "filter2944496430920054.png",
-          "path": "filter2944496430920054.png",
           "type": "Image"
         }
       ]

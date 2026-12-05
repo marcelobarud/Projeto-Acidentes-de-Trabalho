@@ -9,7 +9,6 @@
       "618e8b897f48ff9ac5c9",
       "9f51a1d7b4b8207cfc44",
       "a73ed5a8026a2895bc34",
-      "125ca7068dbe98a92796",
       "b23913787be2b9376d19",
       "d5c514faf4bd76473434",
       "e1c60179b9104b5db256",
@@ -46,13 +45,6 @@
             }
           },
           "a73ed5a8026a2895bc34": {
-            "singleVisual": {
-              "display": {
-                "mode": "hidden"
-              }
-            }
-          },
-          "125ca7068dbe98a92796": {
             "singleVisual": {
               "display": {
                 "mode": "hidden"

@@ -1,0 +1,46 @@
+{
+  "options": {
+    "suppressActiveSection": true,
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "targetVisualNames": [
+      "3577ddef12324cc79bf1",
+      "39a0c51013834fd6b48b",
+      "f63fb35a510c404ba6f4",
+      "c15b98716acb493ca10a",
+      "6c692095252e437697a8",
+      "e812a0b5180b4969a0f2"
+    ]
+  },
+  "displayName": "Expandir menu Metodologia",
+  "explorationState": {
+    "activeSection": "d3c28e5ef6a742a5b7f1",
+    "version": "1.0",
+    "sections": {
+      "d3c28e5ef6a742a5b7f1": {
+        "visualContainers": {
+          "39a0c51013834fd6b48b": {
+            "singleVisual": {}
+          },
+          "3577ddef12324cc79bf1": {
+            "singleVisual": {}
+          },
+          "f63fb35a510c404ba6f4": {
+            "singleVisual": {}
+          },
+          "6c692095252e437697a8": {
+            "singleVisual": {}
+          },
+          "e812a0b5180b4969a0f2": {
+            "singleVisual": {}
+          },
+          "c15b98716acb493ca10a": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  },
+  "name": "b21138927f85d402f885",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json"
+}

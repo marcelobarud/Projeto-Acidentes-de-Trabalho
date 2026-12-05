@@ -117,3 +117,4 @@ table DimCBO
 	partition DimCBO = m
 		mode: import
 		source = #"DimCBOFonte"
+

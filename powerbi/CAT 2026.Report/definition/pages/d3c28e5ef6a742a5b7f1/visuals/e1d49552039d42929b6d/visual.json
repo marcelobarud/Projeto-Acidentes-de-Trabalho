@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e1d49552039d42929b6d",
+  "position": {
+    "x": 154,
+    "y": 460,
+    "z": 5000,
+    "height": 255,
+    "width": 408,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoCAT"
+                    }
+                  },
+                  "Property": "HTML | Metodologia | Cobertura anatômica"
+                }
+              },
+              "queryRef": "FatoCAT.HTML | Metodologia | Cobertura anatômica",
+              "nativeQueryRef": "HTML | Metodologia | Cobertura anatômica"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylesheet": [
+        {
+          "properties": {
+            "stylesheet": {
+              "expr": {
+                "Literal": {
+                  "Value": "'section > div:nth-child(1){font-size:22px!important} section > div:nth-child(3){font-size:19px!important} section > div:nth-child(5){font-size:18px!important} section > div:nth-child(6){font-size:15px!important}'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -27,18 +27,13 @@
                       "color": "#ffffff"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "center"
               },
               {
                 "textRuns": [
                   {
-                    "value": "VISÃO GERAL",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#ffffff"
-                    }
+                    "value": ""
                   }
                 ]
               }

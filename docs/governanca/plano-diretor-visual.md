@@ -602,17 +602,17 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 | 4.2.3 | Representação anatômica interativa sobre geometria original | Encerrada tecnicamente após aprovação manual reportada pelo usuário; cenários individuais não enumerados constam como não confirmados |
 | 4.2.4 | Design System e backgrounds | Encerrada tecnicamente com recursos separados; aplicação futura requer homologação |
 | 4.2.5 | Pesquisa de fontes e enriquecimento analítico | Integração v3 homologada manualmente pelo usuário; encerramento técnico condicionado às verificações finais desta entrega. Não autoriza automaticamente a Fase 4.3 |
-| 4.3 | Construção das páginas analíticas | Arquitetura vigente decidida em 04/12/2026: três páginas — Visão geral, UF e Metodologia e fontes. UF foi consolidada visualmente; composição de Metodologia e fontes ainda requer planejamento e direcionamento. |
+| 4.3 | Construção das páginas analíticas | Arquitetura consolidada em três páginas — Visão geral, UF e Metodologia e fontes. A Fase 4.3.3 está encerrada tecnicamente com aprovação geral do estado salvo de Metodologia; validação de interações específicas não é inferida. A Fase 5 permanece planejada e não iniciada. |
 | 5 | Homologação geral | Planejada |
 | Checkpoint | Decisão sobre a continuidade do projeto | Pendente |
 
-O planejamento vigente termina na homologação geral e no checkpoint de decisão estratégica. A página Metodologia e fontes é a terceira página prevista na arquitetura inicial; não constitui autorização para começar sua implementação. Não há uma Fase 6 previamente autorizada.
+O planejamento vigente termina na homologação geral e no checkpoint de decisão estratégica. A arquitetura ativa do relatório tem três páginas: `Visão geral`, `UF` e `Metodologia e fontes`. A consolidação desta última encerra a Fase 4.3.3 e não inicia a Fase 5, que depende de direcionamento próprio do usuário. Não há uma Fase 6 previamente autorizada.
 
 
 O snapshot v3 foi integrado ao PBIP principal e homologado manualmente pelo usuário. A aprovação cobre o estado geral, os filtros e a ausência percebida de regressões, sem confirmar individualmente todos os cenários. Permanecem as ressalvas de proveniência, vigência e termos das referências; ver [relatório](../relatorios/fases/fase-4-2-5.md) e [inventário de referências](../pesquisas/fase-4-2-5-referencias.md).
 
 
-O encerramento técnico da Fase 4.2.5 depende apenas das verificações finais de regressão, revisão independente, Gitleaks, commit local e exportação documental. A Fase 4.3 permanece planejada e não iniciada; requer autorização própria. Consulte o [relatório](../relatorios/fases/fase-4-2-5.md).
+O parágrafo acima registra o checkpoint da Fase 4.2.5 e as condições de encerramento descritas naquele relatório. A afirmação de que a Fase 4.3 não havia começado é histórica; a arquitetura e as autorizações posteriores foram registradas nas atualizações 4.3.0 e 4.3.3 abaixo. As ressalvas de proveniência e vigência permanecem no [relatório da Fase 4.2.5](../relatorios/fases/fase-4-2-5.md).
 
 
 ### Planejamento 4.3.0
@@ -641,8 +641,14 @@ O usuário não aprovou as experiências de página Anatomia e de Visão geral Q
 
 ### Arquitetura inicial de três páginas — decisão de 04/12/2026
 
-O usuário decidiu trabalhar inicialmente com `Visão geral`, `UF` e `Metodologia e fontes`. A consolidação da página UF descrita acima é parte deste escopo. `Metodologia e fontes` continua futura e requer um plano de composição e direcionamento específico do usuário antes de qualquer implementação. Esta decisão substitui a arquitetura histórica de oito páginas do plano 4.3.0 para a sequência vigente, preservando aquele plano apenas como histórico. A sequência ainda termina na Fase 5 e no checkpoint de decisão estratégica; não cria nem autoriza uma Fase 6. Não iniciar automaticamente fases seguintes.
+Em 04/12/2026, o usuário decidiu trabalhar inicialmente com `Visão geral`, `UF` e `Metodologia e fontes`. A consolidação da página UF descrita acima integra esse escopo. Naquele momento, Metodologia ainda dependia de planejamento e direcionamento. A atualização de 05/12/2026, abaixo, registra seu estado aprovado e substitui a pendência de implementação. A arquitetura histórica de oito páginas do plano 4.3.0 permanece apenas como histórico. A sequência ainda termina na Fase 5 e no checkpoint de decisão estratégica; não cria nem autoriza uma Fase 6.
 
 ### Consolidação manual aceita — atualização de 03/12/2026
 
 O usuário não aprovou as propostas experimentais de Anatomia e Visão geral QHD. Reconstruiu manualmente a página principal em 1920 × 1200 e considerou aceitável a versão única `Visão geral` após integração dos quatro filtros ao menu e ampliação dos ícones para 65 × 65 px. A consolidação preserva o identificador da página manual, seus elementos analíticos, o modelo, a geometria e a configuração do snapshot. A aprovação geral não implica que todas as interações tenham sido individualmente confirmadas. A experimentação visual passa a ser conduzida pelo usuário, com apoio técnico do Codex. A arquitetura de páginas complementares permanece suspensa para decisão posterior. Consulte o [inventário ativo](../design/fase-4-2-4/inventario-ativo.md), o [índice](../projeto.md) e o [relatório da consolidação](../relatorios/fases/fase-4-3-1-1.md).
+
+### Fase 4.3.3 — Metodologia e fontes
+
+O usuário autorizou e aprovou a terceira página editorial, `Metodologia e fontes`, no estado atualmente salvo, após realizar ajustes manuais diretamente no relatório. A composição final contém cartões superiores HTML alinhados à página Visão geral, seis cartões HTML de etapas individuais, quatro cartões HTML de qualidade e quatro blocos editoriais nativos em duas colunas e duas linhas. A caixa de texto “Do dado público à análise” é independente. Os cartões de etapas usam identificadores 16 px, títulos 20 px e descrições 22 px; os subtítulos finais de versão foram removidos dos cartões superiores/de qualidade. Os quatro blocos inferiores preservam conteúdo, ressalvas e links oficiais.
+
+O estado estrutural observado no PBIP salvo em 05/12/2026 registra três páginas, nesta ordem: `Visão geral`, `UF` e `Metodologia e fontes`. A aprovação comunicada é da página como um todo; não se inferem testes individuais de filtros, menu, bookmarks, links ou persistência no Desktop. As verificações estruturais, a reconciliação dos indicadores e os resultados de encerramento constam no [relatório](../relatorios/fases/fase-4-3-3.md). A Fase 5 permanece planejada e não é iniciada automaticamente.

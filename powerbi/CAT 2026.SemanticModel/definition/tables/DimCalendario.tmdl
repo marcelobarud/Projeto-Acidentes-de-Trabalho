@@ -49,3 +49,4 @@ table DimCalendario
 	partition DimCalendario = m
 		mode: import
 		source = #"DimCalendarioFonte"
+

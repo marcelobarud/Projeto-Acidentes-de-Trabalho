@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0fe9909aae3243b7ae7c",
+  "position": {
+    "x": 165.84717607973423,
+    "y": 304.05315614617939,
+    "z": 4100,
+    "height": 155.2159468438538,
+    "width": 276.41196013289033,
+    "tabOrder": 5010
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoCAT"
+                    }
+                  },
+                  "Property": "HTML | Metodologia | Etapa 01"
+                }
+              },
+              "queryRef": "FatoCAT.HTML | Metodologia | Etapa 01",
+              "nativeQueryRef": "HTML | Metodologia | Etapa 01"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

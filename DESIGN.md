@@ -1,6 +1,6 @@
-# Diretrizes preliminares de design
+# Diretrizes de design e registro vigente
 
-Este documento orienta a futura interface do painel de acidentes de trabalho. A silhueta anatômica é o ponto de entrada da análise. Filtros, indicadores e tabelas devem ajudar a interpretar os registros de CAT e a cobertura do recorte. Consulte este guia e as referências locais ao iniciar uma tarefa de interface.
+Este documento orienta a interface do painel de acidentes de trabalho e registra os direcionamentos visuais aprovados e as referências ativas. A silhueta anatômica é o ponto de entrada da análise. Filtros, indicadores e tabelas devem ajudar a interpretar os registros de CAT e a cobertura do recorte. Consulte este guia e as referências locais ao iniciar uma tarefa de interface.
 
 A sequência de desenvolvimento visual e homologação está no [plano diretor](docs/governanca/plano-diretor-visual.md); o início de cada fase depende de direcionamento do usuário.
 
@@ -81,7 +81,7 @@ A referência cromática do mapa é `#F5E4D7` no menor volume, `#EFC2A3`, `#E995
 
 O vínculo geográfico usa a geometria oficial IBGE 2025. A comparação independente confirmou 27/27 correspondências entre `NomeUFOficial` e os nomes da geometria (`NM_UF`/`name`) após NFC, 27 códigos IBGE únicos e zero UF sem correspondência; a malha contém 15 MultiPolygon e 12 Polygon. Para janeiro–setembro/2026, a referência independente fecha 624.843 registros: 602.404 com UF identificada, 22.439 sem informação geográfica e zero sem correspondência. São Paulo soma 210.843 (33,7434%, aproximadamente 33,7% do total geral). A localização refere-se ao cadastro do empregador, não ao local do acidente. A identidade visual do mapa foi aprovada pelo usuário; filtros combinados, preservação das seleções ao alternar, limpeza de seleção cruzada, tooltips e estados sem correspondência devem ser descritos como testes manuais pendentes enquanto não houver evidência individual.
 
-O planejamento atual passa a começar com três páginas: `Visão geral`, `UF` e `Metodologia e fontes`. A terceira é futura e somente poderá ser implementada após planejar sua composição e obter direcionamento do usuário. Esta decisão substitui para o trabalho vigente a arquitetura histórica de oito páginas; não altera esse histórico nem autoriza fases posteriores automaticamente.
+Em 04/12/2026 foi definida uma arquitetura inicial de três páginas: `Visão geral`, `UF` e `Metodologia e fontes`. Naquele momento, a terceira página ainda era futura. A consolidação aprovada em 05/12/2026 está registrada na seção “Arquitetura vigente e página Metodologia”. A arquitetura histórica de oito páginas continua preservada apenas como histórico.
 
 
 ## Design System reutilizável — Fase 4.2.4
@@ -107,3 +107,11 @@ Em 03/12/2026, o usuário considerou aceitável a versão salva da página únic
 O menu atual mantém o rail recolhido de 116 × 1200 px e o painel expandido de 442 × 1200 px, com quatro segmentadores integrados: período (`DimCalendario[AnoMes]`), tipo (`DimTipoAcidente[Rotulo]`), atividade econômica (`DimCNAE[AtividadeExibicao]`) e ocupação (`DimCBO[OcupacaoExibicao]`). Os SVGs de navegação, filtros, menu e tendência têm caixas de 65 × 65 px e preservam seus viewBoxes e traçados. O ícone de filtros é branco. A expansão e o recolhimento usam bookmarks configurados com `suppressData=true`, para não capturar/restaurar dados. Estes valores descrevem a referência corrente; não são uma norma global aprovada de Design System. Ver [inventário atual](docs/design/fase-4-2-4/inventario-ativo.md).
 
 As propostas anteriores de Anatomia e Visão geral QHD foram encerradas sem aprovação. A página QHD e a Anatomia experimental foram removidas na consolidação; os experimentos permanecem registrados em relatórios e backups locais. A arquitetura complementar de páginas continua suspensa para decisão posterior.
+
+## Arquitetura vigente e página Metodologia — 05/12/2026
+
+O relatório aprovado contém três páginas, nesta ordem: `Visão geral`, `UF` e `Metodologia e fontes`. A página de Metodologia foi aprovada pelo usuário no estado atualmente salvo, inclusive após ajustes manuais feitos diretamente no relatório. A aprovação do estado geral não registra individualmente cada interação como testada. Esta consolidação não inicia a Fase 5.
+
+Na página `Metodologia e fontes`, quatro cartões superiores HTML seguem a grade e o espaçamento da página `Visão geral`, mantendo seus valores e medidas. Os subtítulos finais de versão, como “Snapshot v3”, foram removidos desses cartões e dos cartões de qualidade. O texto “Do dado público à análise” é uma caixa de texto separada; cada uma das seis etapas é um visual HTML independente, sem a borda branca ao redor. A tipografia das etapas segue a decisão específica do usuário: identificadores 16 px, títulos 20 px e descrições 22 px. Esses tamanhos registram esta composição e não estabelecem tokens globais para todo o relatório.
+
+Os quatro cartões de qualidade permanecem individuais e preservam os conteúdos, ressalvas e medidas de apresentação aprovados. Os quatro blocos inferiores — composição B, limitações analíticas, glossário e fontes oficiais — são compostos com elementos nativos do Power BI, em duas colunas e duas linhas; os botões de fonte mantêm os endereços oficiais. A distribuição completa, as dimensões observadas e a separação entre HTML e elementos nativos estão no [inventário atualizado](docs/design/fase-4-2-4/inventario-ativo.md) e no [relatório da Fase 4.3.3](docs/relatorios/fases/fase-4-3-3.md).

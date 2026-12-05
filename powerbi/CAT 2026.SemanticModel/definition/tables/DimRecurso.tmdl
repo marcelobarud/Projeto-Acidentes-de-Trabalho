@@ -34,3 +34,4 @@ table DimRecurso
 	partition DimRecurso = m
 		mode: import
 		source = #"DimRecursoFonte"
+

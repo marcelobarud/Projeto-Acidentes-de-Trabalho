@@ -45,3 +45,4 @@ table 'Explorar por'
 					("Agente causador", NAMEOF('DimAgenteCausador'[Rotulo]), 5),
 					("Natureza da lesão", NAMEOF('DimNaturezaLesao'[Rotulo]), 6)
 				}
+

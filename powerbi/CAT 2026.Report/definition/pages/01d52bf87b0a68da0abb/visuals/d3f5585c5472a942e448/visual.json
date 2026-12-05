@@ -3,7 +3,7 @@
   "name": "d3f5585c5472a942e448",
   "position": {
     "x": 25.5,
-    "y": 335,
+    "y": 260,
     "z": 37000,
     "height": 65,
     "width": 65,
@@ -235,7 +235,28 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PageNavigation'"
+                }
+              }
+            },
+            "navigationSection": {
+              "expr": {
+                "Literal": {
+                  "Value": "'d3c28e5ef6a742a5b7f1'"
+                }
+              }
+            },
+            "tooltip": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ir para Metodologia e fontes'"
                 }
               }
             }

@@ -51,3 +51,4 @@ relationship 8aafdbe5-f747-4a37-97b7-16d03ed0c4f2
 relationship d35a0001-0000-4000-8000-000000000020
 	fromColumn: FatoCAT.uf_empregador_key
 	toColumn: DimUFEmpregador.Chave
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CAT 2026"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d9607c02-ba6e-4e39-aed7-0ffa346a33ab"
+  }
+}

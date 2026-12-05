@@ -42,3 +42,4 @@ table DimUFEmpregador
 	partition DimUFEmpregador = m
 		mode: import
 		source = #"DimUFEmpregadorFonte"
+

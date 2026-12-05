@@ -1,12 +1,12 @@
 # Inventário do Design System ativo — Fase 4.2.4
 
 **Natureza:** inventário estrutural do PBIP local; não é uma homologação visual no Power BI Desktop nem uma aprovação estética.
-**Fonte inicial:** inspeção histórica de 2 de dezembro de 2026 da página `lab_menu_funcional`. A atualização corrente abaixo descreve a página manual consolidada ativa em 3 de dezembro de 2026.
-**Estado observado nesta atualização:** 3 de dezembro de 2026. A inspeção dos valores PBIR é estrutural; a aceitação geral do usuário não implica confirmação individual de cada interação. O tema apresentado em arquivo separado não foi aplicado. A seção mais recente, de 04/12/2026, registra a página UF consolidada e prevalece para essa página.
+**Fonte inicial:** inspeção histórica de 2 de dezembro de 2026 da página `lab_menu_funcional`. As seções anteriores documentam as páginas Visão geral e UF em atualizações datadas; a seção final, de 05/12/2026, registra a arquitetura atual e a página Metodologia.
+**Estado observado nesta atualização:** 05/12/2026. A inspeção dos valores PBIR é estrutural; a aprovação geral comunicada pelo usuário não confirma individualmente cada interação. O tema apresentado em arquivo separado não foi aplicado. A seção mais recente prevalece quando atualiza descrições anteriores.
 
 ## Estado e limites
 
-O relatório ativo tem uma página, exibida como **Visão geral**, com canvas de **1920 × 1200 px** e ajuste `FitToWidth`. A camada semântica, DAX, geometria, filtros, relações, bookmarks e recursos não foram alterados por este inventário. O estado do PBIP contém configurações locais e alterações alheias a este inventário; este documento descreve os arquivos encontrados e não pretende atribuir sua autoria.
+Na atualização de 03/12/2026, o relatório ativo tinha uma página, exibida como **Visão geral**, com canvas de **1920 × 1200 px** e ajuste `FitToWidth`. A seção final deste inventário atualiza a arquitetura para o estado salvo em 05/12/2026. As informações históricas acima continuam descrevendo aquela versão e não devem ser lidas como contagem atual de páginas.
 
 Os tamanhos, cores e posições abaixo são referências observadas na definição PBIR ou nas medidas de apresentação. São valores experimentais para subsidiar o Design System, não tokens aprovados para aplicação global. A validação visual e comportamental de cada componente permanece dependente do Desktop e da avaliação humana.
 
@@ -180,4 +180,27 @@ A geometria IBGE 2025 tem 27 UFs e utiliza denominações oficiais correspondent
 
 O ranking é a apresentação padrão estrutural: seu visual não está oculto e o Shape Map inicia oculto. A revisão percorreu seis bookmarks, campos `activeSection` e `targetVisualNames`, quatro referências `PageNavigation` e 11 ligações a bookmarks, sem referências inválidas. A alternância usa bookmarks próprios, separados dos estados do menu. A validação estrutural de alvos e estados não comprova o comportamento em runtime. No binding do Shape Map, `NomeUFOficial` é a categoria, `[Registros de CAT]` é o valor e `% da UF no contexto não geográfico` está no papel `Tooltips`; `DimUFEmpregador[Regiao]` não está vinculado. Ainda requer hover manual para conferir conteúdo e legibilidade. Cenários manuais ainda sem confirmação individual: alternar vistas após seleção cruzada e verificar/remover filtro residual; confirmar que as seleções dos segmentadores sobrevivem à troca e ao recolhimento do menu; verificar a rota de navegação, limpar filtros e revisar tooltip (UF, região, quantidade e percentual); confirmar tratamento visual de ausências; e testar legibilidade/legenda em escala usual. A aprovação visual do usuário não deve ser ampliada a esses cenários.
 
-O planejamento atual inicia com três páginas — `Visão geral`, `UF` e `Metodologia e fontes`. A última é futura: sua composição precisa ser planejada e direcionada antes de qualquer implementação. A arquitetura histórica de oito páginas fica preservada como histórico e não é a sequência vigente.
+Em 04/12/2026 foi definida a arquitetura inicial de três páginas — `Visão geral`, `UF` e `Metodologia e fontes`. A atualização final abaixo registra a implementação aprovada da terceira página em 05/12/2026. A arquitetura histórica de oito páginas fica preservada apenas como histórico.
+
+## Arquitetura e página Metodologia aprovadas — 05/12/2026
+
+O PBIP salvo contém três páginas, nesta ordem, todas com canvas de **1920 × 1200** e `FitToWidth`:
+
+| Página | ID PBIR | Visuais no estado salvo |
+|---|---|---:|
+| Visão geral | `01d52bf87b0a68da0abb` | 35 |
+| UF | `50ee852369d12089ff95` | 33 |
+| Metodologia e fontes | `d3c28e5ef6a742a5b7f1` | 42 |
+
+O usuário aprovou a página Metodologia no estado salvo após os ajustes implementados e ajustes manuais diretamente no relatório. A aprovação geral não afirma que cada controle ou cenário foi testado separadamente no Desktop. As posições abaixo foram lidas dos arquivos PBIR atuais e arredondadas para duas casas; são inventário do estado observado, não uma especificação de componentes reutilizáveis para outras páginas.
+
+| Grupo na página Metodologia e fontes | Construção e posição PBIR observada |
+|---|---|
+| Quatro cartões superiores | 4 visuais HTML independentes; y=155,22; altura=110,56; x≈180,73 / 610,23 / 1.039,73 / 1.469,24; larguras≈406,11 / 406,11 / 403,99 / 403,99. Grade e espaçamento tomam a página Visão geral como referência. Mantêm conteúdo e medidas informativas; os subtítulos finais de versão, como “Snapshot v3”, foram removidos. |
+| Título “Do dado público à análise” | Caixa de texto nativa separada; x=165,85; y=265,78; 1.692,49 × 38,27. |
+| Etapas do fluxo | 6 visuais HTML separados; y=304,05; altura=155,22; larguras≈274,29–276,41, distribuídos entre x≈165,85 e 1.581,93. Identificadores 16 px, títulos 20 px e descrições 22 px, conforme direcionamento específico do usuário. Os cartões não usam a borda branca externa que antes simulava um agrupamento. |
+| Qualidade dos dados | 4 visuais HTML independentes; y=460; altura=255; largura=408; x=154 / 590 / 1.026 / 1.462. Preservam conteúdo e medidas aprovados; os subtítulos finais de versão foram removidos. |
+| Blocos editoriais inferiores | 4 composições nativas — Período e Composição B, Limitações analíticas, Glossário, Fontes oficiais e referências — em duas colunas e duas linhas. Superfícies principais observadas em cerca de 834,25 × 232 px; primeira linha y≈718,67 e segunda y≈967,44–968,92. Caixas de texto e formas mantêm hierarquia e preenchimento internos. |
+| Fontes oficiais | 4 botões nativos dentro do bloco de referências, preservando links para CAT/INSS, CBO/MTE, API CNAE/IBGE e malha estadual IBGE 2025. |
+
+A página tem 42 visuais PBIR: 14 HTML, 12 caixas de texto, 12 botões de ação e 4 imagens. Os 14 HTML correspondem aos quatro cartões superiores, seis etapas e quatro cartões de qualidade. Não foram incluídos novos componentes HTML nos quatro blocos editoriais inferiores. A verificação estrutural não mede renderização, cortes, rolagem, foco ou comportamento em runtime. Para decisões metodológicas e fontes, consulte a [reconciliação de qualidade](../../pesquisas/fase-4-3-3-qualidade.md) e o [relatório da Fase 4.3.3](../../relatorios/fases/fase-4-3-3.md).

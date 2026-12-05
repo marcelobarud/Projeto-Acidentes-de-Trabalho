@@ -3,11 +3,11 @@
   "name": "55bfa350d84dd2993023",
   "position": {
     "x": 1188.8888888888889,
-    "y": 882.22222222222217,
-    "z": 5000,
+    "y": 882.22222222222229,
+    "z": 6000,
     "height": 297.77777777777777,
     "width": 668.88888888888891,
-    "tabOrder": 29000
+    "tabOrder": 32000
   },
   "visual": {
     "visualType": "lineChart",
@@ -177,7 +177,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mês de ocorrência · Composição B'"
+                  "Value": "'Mês de ocorrência'"
                 }
               }
             },

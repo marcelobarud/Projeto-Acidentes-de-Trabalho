@@ -22,3 +22,4 @@ table DimTipoAcidente
 	partition DimTipoAcidente = m
 		mode: import
 		source = #"DimTipoAcidenteFonte"
+

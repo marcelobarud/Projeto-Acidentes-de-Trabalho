@@ -3,7 +3,7 @@
   "name": "e2aca866bb0c16b4d048",
   "position": {
     "x": 25.5,
-    "y": 335,
+    "y": 260,
     "z": 33000,
     "height": 65,
     "width": 65,
@@ -20,7 +20,7 @@
                 "ResourcePackageItem": {
                   "PackageName": "RegisteredResources",
                   "PackageType": 1,
-                  "ItemName": "cat-detalhes-20261201.svg"
+                  "ItemName": "cat-metodologia-inativo-20261204.svg"
                 }
               }
             }

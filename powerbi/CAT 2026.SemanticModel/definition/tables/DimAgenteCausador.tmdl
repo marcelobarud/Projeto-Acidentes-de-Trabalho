@@ -22,3 +22,4 @@ table DimAgenteCausador
 	partition DimAgenteCausador = m
 		mode: import
 		source = #"DimAgenteCausadorFonte"
+

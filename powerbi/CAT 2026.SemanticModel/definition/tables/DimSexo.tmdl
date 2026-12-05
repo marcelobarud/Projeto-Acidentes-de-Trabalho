@@ -22,3 +22,4 @@ table DimSexo
 	partition DimSexo = m
 		mode: import
 		source = #"DimSexoFonte"
+

@@ -3,11 +3,11 @@
   "name": "01fab898ad10a3b3c6c5",
   "position": {
     "x": 25.5,
-    "y": 335,
-    "z": 27000,
+    "y": 260,
+    "z": 25000,
     "height": 65,
     "width": 65,
-    "tabOrder": 21000
+    "tabOrder": 23000
   },
   "visual": {
     "visualType": "actionButton",
@@ -235,7 +235,28 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PageNavigation'"
+                }
+              }
+            },
+            "navigationSection": {
+              "expr": {
+                "Literal": {
+                  "Value": "'d3c28e5ef6a742a5b7f1'"
+                }
+              }
+            },
+            "tooltip": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ir para Metodologia e fontes'"
                 }
               }
             }

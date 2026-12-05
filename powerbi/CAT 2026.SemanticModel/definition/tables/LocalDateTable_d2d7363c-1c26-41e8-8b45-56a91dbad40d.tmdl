@@ -113,3 +113,4 @@ table LocalDateTable_d2d7363c-1c26-41e8-8b45-56a91dbad40d
 		source = Calendar(Date(Year(MIN('DimCalendario'[Data])), 1, 1), Date(Year(MAX('DimCalendario'[Data])), 12, 31))
 
 	annotation __PBI_LocalDateTable = true
+

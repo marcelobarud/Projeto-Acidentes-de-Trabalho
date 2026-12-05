@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "caa88ba4a8c44994ac88",
+  "position": {
+    "x": 610.23255813953483,
+    "y": 155.2159468438538,
+    "z": 3001,
+    "height": 110.56478405315615,
+    "width": 406.1129568106312,
+    "tabOrder": 4001
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoCAT"
+                    }
+                  },
+                  "Property": "HTML | Metodologia | Resumo período"
+                }
+              },
+              "queryRef": "FatoCAT.HTML | Metodologia | Resumo período",
+              "nativeQueryRef": "HTML | Metodologia | Resumo período"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

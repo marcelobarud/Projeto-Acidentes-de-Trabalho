@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2f9d1dbd67c84df69f4f",
+  "position": {
+    "x": 25.5,
+    "y": 110,
+    "z": 27000,
+    "height": 65,
+    "width": 65,
+    "tabOrder": 26000
+  },
+  "visual": {
+    "visualType": "image",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "imageUrl": {
+              "expr": {
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "cat-visao-geral-neutro-20261201.svg"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

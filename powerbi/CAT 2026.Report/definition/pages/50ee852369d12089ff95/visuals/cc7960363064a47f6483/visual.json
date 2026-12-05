@@ -3,14 +3,14 @@
   "name": "cc7960363064a47f6483",
   "position": {
     "x": 1189.953488372093,
-    "y": 549.20930232558135,
-    "z": 6000,
+    "y": 511.91011443337027,
+    "z": 7000,
     "height": 305.86046511627904,
     "width": 668,
-    "tabOrder": 28000
+    "tabOrder": 31000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "barChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimSexo"
+                      "Entity": "DimCBO"
                     }
                   },
-                  "Property": "sexo_original"
+                  "Property": "OcupacaoExibicao"
                 }
               },
-              "queryRef": "DimSexo.sexo_original",
-              "nativeQueryRef": "sexo_original",
+              "queryRef": "DimCBO.OcupacaoExibicao",
+              "nativeQueryRef": "OcupacaoExibicao",
               "active": true
             }
           ]
@@ -182,6 +182,33 @@
             }
           }
         }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bottom'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -198,7 +225,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Registros de CAT por sexo'"
+                  "Value": "'Top 5 registros de CAT por ocupação'"
                 }
               }
             },
@@ -294,5 +321,124 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b44554f0ac1adc3ade27",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCBO"
+              }
+            },
+            "Property": "OcupacaoExibicao"
+          }
+        },
+        "type": "TopN",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "subquery",
+              "Expression": {
+                "Subquery": {
+                  "Query": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "d",
+                        "Entity": "DimCBO",
+                        "Type": 0
+                      },
+                      {
+                        "Name": "f",
+                        "Entity": "FatoCAT",
+                        "Type": 0
+                      }
+                    ],
+                    "Select": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "d"
+                            }
+                          },
+                          "Property": "OcupacaoExibicao"
+                        },
+                        "Name": "field"
+                      }
+                    ],
+                    "OrderBy": [
+                      {
+                        "Direction": 2,
+                        "Expression": {
+                          "Measure": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "f"
+                              }
+                            },
+                            "Property": "Registros de CAT"
+                          }
+                        }
+                      }
+                    ],
+                    "Top": 5
+                  }
+                }
+              },
+              "Type": 2
+            },
+            {
+              "Name": "d",
+              "Entity": "DimCBO",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "OcupacaoExibicao"
+                      }
+                    }
+                  ],
+                  "Table": {
+                    "SourceRef": {
+                      "Source": "subquery"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "7d07d5b113c15f4e1718",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FatoCAT"
+              }
+            },
+            "Property": "Registros de CAT"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
