@@ -412,6 +412,10 @@ A fase poderá ser subdividida conforme a quantidade e a complexidade das págin
 
 Avaliar o relatório como um produto completo, identificando falhas, limitações e oportunidades de evolução.
 
+### Fase 5.1 — auditoria e inventário
+
+Em 07/12/2026, foi concluída a auditoria estrutural e documental do relatório salvo: três páginas, dependências PBIR/TMDL, bookmarks, navegação, filtros, mapa, tooltips, objetos potencialmente ociosos e linha de base de armazenamento. Os arquivos PBIR passaram pela leitura sintática e as referências estáticas verificadas não apresentaram destinos ou campos órfãos. A auditoria também registrou limites do validador offline, pendências de Desktop e a defasagem do catálogo DAX de 47 para 68 declarações no TMDL atual. O usuário ainda deve avaliar as recomendações do [inventário](../relatorios/fases/fase-5-1.md). A homologação funcional, visual e de performance continua manual; esta etapa não iniciou a Fase 5.2 e não autorizou exclusões.
+
 ### Homologação analítica
 
 - Reconciliação das contagens.
@@ -602,12 +606,14 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 | 4.2.3 | Representação anatômica interativa sobre geometria original | Encerrada tecnicamente após aprovação manual reportada pelo usuário; cenários individuais não enumerados constam como não confirmados |
 | 4.2.4 | Design System e backgrounds | Encerrada tecnicamente com recursos separados; aplicação futura requer homologação |
 | 4.2.5 | Pesquisa de fontes e enriquecimento analítico | Integração v3 homologada manualmente pelo usuário; encerramento técnico condicionado às verificações finais desta entrega. Não autoriza automaticamente a Fase 4.3 |
-| 4.3 | Construção das páginas analíticas | Arquitetura consolidada em três páginas — Visão geral, UF e Metodologia e fontes. As Fases 4.3.3 e 4.3.4 estão encerradas tecnicamente; a homologação manual da barra de filtros e dos segmentadores foi reportada pelo usuário. A Fase 5 permanece planejada e não iniciada. |
+| 4.3 | Construção das páginas analíticas | Arquitetura consolidada em três páginas — Visão geral, UF e Metodologia e fontes. As Fases 4.3.3 e 4.3.4 estão encerradas tecnicamente; a homologação manual da barra de filtros e dos segmentadores foi reportada pelo usuário. A Fase 5.1 está documentada; a Fase 5.2 aguarda avaliação e autorização. |
 | 4.3.4 | Segmentadores de período e barra de filtros aplicados | Encerrada tecnicamente após homologação manual reportada pelo usuário nas páginas Visão geral e UF; verificações estruturais e suíte de testes registradas no relatório da fase. |
-| 5 | Homologação geral | Planejada |
+| 5 | Homologação geral | Em andamento; a Fase 5.1 registrou auditoria estrutural/documental e inventário. A homologação manual e a decisão sobre a limpeza permanecem pendentes. |
+| 5.1 | Auditoria e inventário | Relatório documental concluído; o usuário ainda deve avaliar candidatos e executar o checklist manual no Desktop. |
+| 5.2 | Limpeza autorizada | Não iniciada; depende de avaliação e autorização específica do usuário. |
 | Checkpoint | Decisão sobre a continuidade do projeto | Pendente |
 
-O planejamento vigente termina na homologação geral e no checkpoint de decisão estratégica. A arquitetura ativa do relatório tem três páginas: `Visão geral`, `UF` e `Metodologia e fontes`. A Fase 4.3.3 consolidou a página editorial; a Fase 4.3.4 concluiu a apresentação dos meses e a barra de filtros nas duas páginas analíticas. A Fase 5 depende de direcionamento próprio e não foi iniciada. Não há uma Fase 6 previamente autorizada.
+O planejamento vigente termina na homologação geral e no checkpoint de decisão estratégica. A arquitetura ativa do relatório tem três páginas: `Visão geral`, `UF` e `Metodologia e fontes`. A Fase 4.3.3 consolidou a página editorial; a Fase 4.3.4 concluiu a apresentação dos meses e a barra de filtros nas duas páginas analíticas. A Fase 5.1 organizou as evidências e recomendações, mas não conclui a homologação manual geral. A Fase 5.2 aguarda avaliação e autorização do usuário. Não há uma Fase 6 previamente autorizada.
 
 
 O snapshot v3 foi integrado ao PBIP principal e homologado manualmente pelo usuário. A aprovação cobre o estado geral, os filtros e a ausência percebida de regressões, sem confirmar individualmente todos os cenários. Permanecem as ressalvas de proveniência, vigência e termos das referências; ver [relatório](../relatorios/fases/fase-4-2-5.md) e [inventário de referências](../pesquisas/fase-4-2-5-referencias.md).

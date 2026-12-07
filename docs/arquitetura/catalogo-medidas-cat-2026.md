@@ -1,6 +1,6 @@
 # Catálogo de medidas DAX — CAT 2026
 
-**Inventário-base executado no modelo carregado: 47 medidas.** Nesta revisão foi acrescentada a medida `% da UF no contexto não geográfico` ao TMDL; sua execução no motor depende da página UF e permanece pendente no Power BI Desktop. As demais expressões, descrições, pastas e formatos foram extraídos do TMDL após a abertura e carga da cópia isolada. “Executada” indica avaliação no motor; “homologada” exige também comparação suficiente com evidência independente e nos contextos indicados. A fase ainda conserva limitações e pendências.
+**Inventário detalhado de referência: 47 medidas.** O TMDL ativo contém atualmente 68 declarações de medida em uma inspeção estrutural de 07/12/2026; esse número não representa uma nova execução no motor DAX. Este catálogo ainda documenta em detalhe o inventário anterior de 47 medidas e não é uma referência completa das medidas atuais. A atualização completa da linhagem e descrição das 68 medidas fica para consolidação posterior. “Executada” indica avaliação no motor; “homologada” exige também comparação suficiente com evidência independente e nos contextos indicados. Ver o [relatório da Fase 5.1](../relatorios/fases/fase-5-1.md) para escopo, fonte e limites da contagem estrutural.
 
 ## Inventário e convenções
 

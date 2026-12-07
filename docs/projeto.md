@@ -42,13 +42,13 @@ Fase encerrada tecnicamente após homologação manual reportada pelo usuário, 
 
 Consolidação documental e recursos reutilizáveis sobre a página Visão geral aprovada, sem alterar PBIP ou modelo. Inclui [inventário ativo](design/fase-4-2-4/inventario-ativo.md), [guia de construção](design/fase-4-2-4/guia-de-paginas.md), tema e background separados e [diagnóstico técnico](design/fase-4-2-4/diagnostico-modelo.md). A aplicação futura de tema/fundo exige teste em cópia e homologação manual; a [fase 4.2.4](relatorios/fases/fase-4-2-4.md) não inicia a etapa 4.2.5.
 
-## Fase 4.2.5 — Pesquisa de fontes e enriquecimento analítico (futura)
+## Fase 4.2.5 — Pesquisa de fontes e enriquecimento analítico
 
-Prevista após a consolidação do Design System e antes das páginas analíticas definitivas. Objetivos gerais: investigar referências oficiais e fontes complementares, avaliar enriquecimento de dimensões e disponibilidade/qualidade de informações, documentar cobertura, licenças e limitações, e apresentar possibilidades para aprovação. Pesquisa e incorporação de fontes não iniciadas nem autorizadas nesta etapa documental.
+O planejamento desta etapa previa investigar referências oficiais e fontes complementares, avaliar o enriquecimento de dimensões e a qualidade das informações, documentar cobertura, licenças e limitações, e apresentar possibilidades para aprovação. As decisões e o estado posterior da integração do snapshot v3 estão registrados no checkpoint e no relatório da fase; esta atualização não autoriza novas fontes ou enriquecimentos.
 
 ## Roadmap
 
-O [plano diretor visual e de homologação](governanca/plano-diretor-visual.md) registra a sequência 4.2.1–4.2.5, 4.3, 5 e o checkpoint estratégico. A Fase 4.2.3 foi encerrada tecnicamente sobre a geometria anatômica original; aparência tridimensional foi retirada do escopo. A Fase 4.2.5 é futura, posicionada após a consolidação do Design System e antes das páginas analíticas definitivas, e ainda não foi iniciada nem autorizada automaticamente. O planejamento termina na Fase 5 e na decisão estratégica do usuário, sem uma Fase 6 autorizada. Sua existência não autoriza automaticamente o início de qualquer etapa; cada uma depende de direcionamento do usuário.
+O [plano diretor visual e de homologação](governanca/plano-diretor-visual.md) registra a sequência 4.2.1–4.2.5, 4.3, 5 e o checkpoint estratégico. A Fase 4.2.3 foi encerrada tecnicamente sobre a geometria anatômica original; aparência tridimensional foi retirada do escopo. A posição histórica e as decisões posteriores da Fase 4.2.5 estão registradas nas seções específicas abaixo. O planejamento termina na Fase 5 e na decisão estratégica do usuário, sem uma Fase 6 autorizada; cada etapa depende de direcionamento próprio.
 
 Na Fase 3.1, o usuário autorizou a adoção provisória do cenário B, o recorte principal de ocorrências jan–set/2026, outubro como cauda parcial e os dois denominadores anatômicos. A consulta ao INSS foi protocolada pelo usuário via Informa.BR e aguarda resposta. O desenvolvimento segue autorizado. A metodologia de sobreposição permanece documentada. No relatório, identificar fonte, cobertura e unidade em registros de CAT. [Fase 3.1](relatorios/fases/fase-3-1.md) · [Diretrizes visuais](../DESIGN.md)
 
@@ -161,7 +161,7 @@ O usuário considera aceitáveis visualmente as páginas `Visão geral`, `UF` e 
 
 ## Arquitetura vigente — decisões de 04, 05 e 07/12/2026
 
-O relatório consolidado contém três páginas, nesta ordem: `Visão geral`, `UF` e `Metodologia e fontes`. A arquitetura histórica de oito páginas da Fase 4.3.0 permanece apenas como registro histórico. A Fase 5 segue planejada e depende de direcionamento próprio; não há Fase 6 previamente autorizada.
+O relatório consolidado contém três páginas, nesta ordem: `Visão geral`, `UF` e `Metodologia e fontes`. A arquitetura histórica de oito páginas da Fase 4.3.0 permanece apenas como registro histórico. A auditoria da Fase 5.1 está documentada; a Fase 5.2 de limpeza aguarda avaliação do usuário. Não há Fase 6 previamente autorizada.
 
 ## Fase 4.3.3 — Metodologia e fontes
 
@@ -169,4 +169,8 @@ Terceira página editorial aprovada pelo usuário no estado atualmente salvo. O 
 
 ## Fase 4.3.4 — Segmentadores de período e barra de filtros aplicados
 
-Encerramento funcional após homologação manual reportada pelo usuário em 07/12/2026. Os segmentadores das páginas `Visão geral` e `UF` usam `DimCalendario[Mes]`, com nomes completos em português e ordenação por `DimCalendario[MesNumero]`. Os filtros de página `DimCalendario[AnoMes]` continuam limitados a janeiro–setembro de 2026; a barra compartilhada mostra o nome completo para um mês e a quantidade para múltiplos meses. Medidas de negócio, relacionamentos de data e filtros das demais dimensões foram preservados. Ver [relatório da Fase 4.3.4](relatorios/fases/fase-4-3-4.md), [inventário vigente](design/fase-4-2-4/inventario-ativo.md) e [plano diretor](governanca/plano-diretor-visual.md). A Fase 5 permanece planejada e não iniciada.
+Encerramento funcional após homologação manual reportada pelo usuário em 07/12/2026. Os segmentadores das páginas `Visão geral` e `UF` usam `DimCalendario[Mes]`, com nomes completos em português e ordenação por `DimCalendario[MesNumero]`. Os filtros de página `DimCalendario[AnoMes]` continuam limitados a janeiro–setembro de 2026; a barra compartilhada mostra o nome completo para um mês e a quantidade para múltiplos meses. Medidas de negócio, relacionamentos de data e filtros das demais dimensões foram preservados. Ver [relatório da Fase 4.3.4](relatorios/fases/fase-4-3-4.md), [inventário vigente](design/fase-4-2-4/inventario-ativo.md) e [plano diretor](governanca/plano-diretor-visual.md).
+
+## Fase 5.1 — Homologação geral e inventário
+
+Auditoria estrutural e documental do relatório ativo, sem alterações no PBIP, modelo, pipeline ou snapshot. A definição contém três páginas, 112 visuais e referências estruturais sem destinos inválidos. O inventário classifica candidatos, dependências, riscos e uma linha de base de armazenamento; a verificação visual, de runtime e performance continua no checklist manual. A Fase 5.2 não foi iniciada. Consulte o [relatório da Fase 5.1](relatorios/fases/fase-5-1.md).
