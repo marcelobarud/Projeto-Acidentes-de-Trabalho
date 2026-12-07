@@ -618,6 +618,65 @@ table FatoCAT
 		displayFolder: 11 Interface
 		lineageTag: ad631980-29fb-48d7-a5f1-f030482a867e
 
+	/// Apresenta apenas filtros diretos dos campos dos segmentadores; FILTERS evita contar reduções indiretas por relacionamentos. DAX não distingue segmentador de seleção em gráfico quando ambos filtram a mesma coluna.
+	measure 'HTML | Filtros aplicados' =
+			VAR MesesBase = { "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro" }
+			VAR AnoMesesBase = { "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09" }
+			VAR MesesDiretos = FILTERS(DimCalendario[Mes])
+			VAR AnoMesesDiretos = FILTERS(DimCalendario[AnoMes])
+			VAR PeriodoSlicerEhBase =
+			    COUNTROWS(EXCEPT(MesesDiretos, MesesBase)) = 0
+			        && COUNTROWS(EXCEPT(MesesBase, MesesDiretos)) = 0
+			VAR PeriodoAnoMesEhBase =
+			    COUNTROWS(EXCEPT(AnoMesesDiretos, AnoMesesBase)) = 0
+			        && COUNTROWS(EXCEPT(AnoMesesBase, AnoMesesDiretos)) = 0
+			VAR PeriodoAtivo =
+			    (ISFILTERED(DimCalendario[Mes]) && NOT PeriodoSlicerEhBase)
+			        || (NOT ISFILTERED(DimCalendario[Mes]) && ISFILTERED(DimCalendario[AnoMes]) && NOT PeriodoAnoMesEhBase)
+			VAR MesesSelecionados = VALUES(DimCalendario[Mes])
+			VAR QuantidadeMeses = COUNTROWS(MesesSelecionados)
+			VAR MesUnico = MAXX(MesesSelecionados, DimCalendario[Mes])
+			VAR PeriodoTexto =
+			    IF(
+			        QuantidadeMeses = 1,
+			        COALESCE(MesUnico, "Sem mês"),
+			        FORMAT(QuantidadeMeses, "0") & " meses"
+			    )
+			VAR EstiloEtiqueta = " style='display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;flex:1 1 0;height:62px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#E8E5E0;color:#1F2426;border-radius:8px;padding:0 12px;font-size:24px;line-height:32px;'"
+			VAR PeriodoHtml =
+				IF(PeriodoAtivo, "<span" & EstiloEtiqueta & " title='" & PeriodoTexto & "'><strong>Período:</strong> " & PeriodoTexto & "</span>", "")
+			VAR TipoAtivo = ISFILTERED(DimTipoAcidente[Rotulo])
+			VAR TiposDiretos = FILTERS(DimTipoAcidente[Rotulo])
+			VAR QuantidadeTipos = IF(TipoAtivo, COUNTROWS(TiposDiretos), 0)
+			VAR TipoTexto = IF(QuantidadeTipos = 1, COALESCE(MAXX(TiposDiretos, DimTipoAcidente[Rotulo]), "Sem classificação"), FORMAT(QuantidadeTipos, "0") & " tipos")
+			VAR TipoTextoHtml = SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(TipoTexto, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"), "'", "&#39;")
+			VAR TipoHtml = IF(TipoAtivo, "<span" & EstiloEtiqueta & " title='" & TipoTextoHtml & "'><strong>Tipo:</strong> " & TipoTextoHtml & "</span>", "")
+			VAR CNAEAtivo = ISFILTERED(DimCNAE[AtividadeExibicao])
+			VAR CNAEsDiretos = FILTERS(DimCNAE[AtividadeExibicao])
+			VAR QuantidadeCNAEs = IF(CNAEAtivo, COUNTROWS(CNAEsDiretos), 0)
+			VAR CNAETexto = IF(QuantidadeCNAEs = 1, COALESCE(MAXX(CNAEsDiretos, DimCNAE[AtividadeExibicao]), "Sem classificação"), FORMAT(QuantidadeCNAEs, "0") & " atividades")
+			VAR CNAETextoHtml = SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(CNAETexto, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"), "'", "&#39;")
+			VAR CNAEHtml = IF(CNAEAtivo, "<span" & EstiloEtiqueta & " title='" & CNAETextoHtml & "'><strong>CNAE:</strong> " & CNAETextoHtml & "</span>", "")
+			VAR CBOAtivo = ISFILTERED(DimCBO[OcupacaoExibicao])
+			VAR CBOsDiretos = FILTERS(DimCBO[OcupacaoExibicao])
+			VAR QuantidadeCBOs = IF(CBOAtivo, COUNTROWS(CBOsDiretos), 0)
+			VAR CBOTexto = IF(QuantidadeCBOs = 1, COALESCE(MAXX(CBOsDiretos, DimCBO[OcupacaoExibicao]), "Sem classificação"), FORMAT(QuantidadeCBOs, "0") & " ocupações")
+			VAR CBOTextoHtml = SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(CBOTexto, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"), "'", "&#39;")
+			VAR CBOHtml = IF(CBOAtivo, "<span" & EstiloEtiqueta & " title='" & CBOTextoHtml & "'><strong>CBO:</strong> " & CBOTextoHtml & "</span>", "")
+			VAR FiltrosHtml = PeriodoHtml & TipoHtml & CNAEHtml & CBOHtml
+			RETURN
+				"<div style='position:absolute;top:0;right:0;bottom:0;left:0;box-sizing:border-box;width:100%;height:80px;min-height:80px;display:flex;align-items:center;gap:12px;margin:0;padding:8px 16px;background:#FFFFFF;border:1px solid #E8E5E0;border-radius:8px;font-family:Segoe UI,sans-serif;color:#1F2426;overflow:hidden;white-space:nowrap;text-align:center;'>"
+					& "<svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#25292B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 4h18l-7 8v6l-4 2v-8L3 4z'/></svg>"
+					& "<span style='display:flex;align-items:center;justify-content:center;flex:0 0 260px;min-width:0;white-space:nowrap;text-align:center;font-size:28px;line-height:34px;font-weight:700;'>Filtros aplicados:</span>"
+					& IF(
+						FiltrosHtml = "",
+						"<span" & EstiloEtiqueta & ">Nenhum filtro adicional</span>",
+						"<span style='display:flex;align-items:stretch;justify-content:center;gap:8px;height:62px;min-width:0;flex:1;overflow:hidden;'>" & FiltrosHtml & "</span>"
+					)
+					& "</div>"
+		displayFolder: 11 Interface
+		lineageTag: 4f207194-4d73-48c3-9f91-ff8f6cb6b0a2
+
 	column data_acidente
 		dataType: dateTime
 		formatString: Long Date

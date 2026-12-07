@@ -204,3 +204,21 @@ O usuário aprovou a página Metodologia no estado salvo após os ajustes implem
 | Fontes oficiais | 4 botões nativos dentro do bloco de referências, preservando links para CAT/INSS, CBO/MTE, API CNAE/IBGE e malha estadual IBGE 2025. |
 
 A página tem 42 visuais PBIR: 14 HTML, 12 caixas de texto, 12 botões de ação e 4 imagens. Os 14 HTML correspondem aos quatro cartões superiores, seis etapas e quatro cartões de qualidade. Não foram incluídos novos componentes HTML nos quatro blocos editoriais inferiores. A verificação estrutural não mede renderização, cortes, rolagem, foco ou comportamento em runtime. Para decisões metodológicas e fontes, consulte a [reconciliação de qualidade](../../pesquisas/fase-4-3-3-qualidade.md) e o [relatório da Fase 4.3.3](../../relatorios/fases/fase-4-3-3.md).
+
+## Encerramento funcional da Fase 4.3.4 — 07/12/2026
+
+Esta atualização registra o estado ativo posterior à homologação manual reportada pelo usuário para os segmentadores de período e a barra de filtros nas páginas `Visão geral` e `UF`. Os valores anteriores das seções datadas permanecem como registros históricos; este estado PBIR mais recente os atualiza onde indicado.
+
+| Elemento | Estado PBIR em 07/12/2026 |
+|---|---|
+| Visão geral | 36 visuais; página ativa salva; segmentador de período `94ff8b958a454fef8205`, em x=23,39; y=559,24; largura=393,36; altura=140,33. |
+| UF | 34 visuais; segmentador de período `fb612cc2435fef68f4f4`, em x=23,39; y=559,24; largura=393,36; altura=140,33. Refinamentos de posição e visibilidade salvos pelo usuário foram preservados. |
+| Metodologia e fontes | 42 visuais; alterações manuais de espaçamento e refinamento de cor salvas pelo usuário foram preservadas. |
+| Campo dos segmentadores | `DimCalendario[Mes]` nos dois visuais de período. O modo Dropdown e a configuração existente de seleção múltipla foram preservados. `Mes` deriva dos nomes de mês `pt-BR` e tem `sortByColumn: MesNumero`. |
+| Restrição temporal | Os filtros de página das duas páginas analíticas continuam vinculados a `DimCalendario[AnoMes]` e contêm exatamente `2026-01` a `2026-09`. Os gráficos mensais continuam usando `AnoMes`. |
+| Barra de filtros — Visão geral | Visual HTML `7cc151df12b8988a7113`; x=978; y=30; largura=880; altura=90. |
+| Barra de filtros — UF | Visual HTML `49b22900d8bb453e953b`; x=920,66; y=29,77; largura=937,67; altura=90. |
+
+A medida compartilhada `FatoCAT[HTML | Filtros aplicados]` passa a ler `DimCalendario[Mes]`: para uma seleção apresenta o nome completo do mês; para várias seleções apresenta a quantidade. A comparação com o conjunto-base e a referência `AnoMes` continuam distinguindo o período analítico das seleções adicionais e preservando a apresentação em interações cujo filtro temporal continue em `AnoMes`. Não foram alterados medidas de negócio, relações de datas, segmentadores de outras dimensões ou a janela analítica.
+
+O usuário reportou homologação manual dos segmentadores e da barra nas duas páginas em 07/12/2026. A aprovação não enumera cenários individuais. O Codex não automatizou o Desktop nesta execução. Foram validados estruturalmente os 127 arquivos JSON PBIR, os campos dos dois segmentadores, o modo Dropdown, a ordenação cronológica do calendário, a restrição jan–set/2026 e a referência da barra aos campos de período; a suíte Python executou 104 testes sem falhas, com 1 ignorado por limitação de symlink do ambiente. O [relatório da Fase 4.3.4](../../relatorios/fases/fase-4-3-4.md) detalha evidências e limites.

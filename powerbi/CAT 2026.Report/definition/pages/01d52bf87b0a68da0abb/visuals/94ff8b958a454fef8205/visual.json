@@ -23,11 +23,11 @@
                       "Entity": "DimCalendario"
                     }
                   },
-                  "Property": "AnoMes"
+                  "Property": "Mes"
                 }
               },
-              "queryRef": "DimCalendario.AnoMes",
-              "nativeQueryRef": "AnoMes",
+              "queryRef": "DimCalendario.Mes",
+              "nativeQueryRef": "Mes",
               "active": true
             }
           ]
