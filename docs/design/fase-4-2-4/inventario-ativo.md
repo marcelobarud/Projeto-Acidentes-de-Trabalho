@@ -226,3 +226,21 @@ O usuário reportou homologação manual dos segmentadores e da barra nas duas p
 ## Auditoria estrutural do relatório — Fase 5.1, 07/12/2026
 
 O estado atual mantém as três páginas acima com 36 visuais em `Visão geral`, 34 em `UF` e 42 em `Metodologia e fontes`. A leitura estrutural dos 127 JSON PBIR não encontrou erro sintático. A verificação de recursos encontrou referências a todos os 10 SVGs e à malha Shape Map. Os detalhes de modelo, navegação, dependências, armazenamento, limitações do validador offline e candidatos de retenção constam no [relatório da Fase 5.1](../../relatorios/fases/fase-5-1.md). Esses dados não constituem validação de runtime ou aprovação visual independente.
+
+## Atualização estrutural do relatório — Fase 5.2, 07/12/2026
+
+A arquitetura mantém três páginas na ordem aprovada. Os cartões ocultos sem referências foram removidos; as contagens são 33 em `Visão geral`, 34 em `UF` e 42 em `Metodologia e fontes` (109 no total). Bookmarks e visuais ocultos ainda vinculados foram preservados.
+
+| Área | Estado PBIP observado após a Fase 5.2 |
+|---|---|
+| Visão geral | 33 visuais. Três cartões ocultos removidos após confirmar ausência de referências externas aos próprios arquivos. Menu, bookmarks, filtros e demais elementos preservados. |
+| UF | 34 visuais. Shape Map mantém categoria, contagem, gradiente e denominador; tooltip contém `FatoCAT[Região brasileira]`. A geometria simplificada ativa tem 6.464.905 bytes e corresponde a 27/27 códigos, nomes e regiões. |
+| Metodologia e fontes | 42 visuais, composição preservada. |
+| Modelo semântico | 14 tabelas, 98 colunas, 69 medidas e 13 relacionamentos. As 68 medidas anteriores permanecem; `Região brasileira` é a única adicionada, de apresentação. O catálogo DAX contém as 69 medidas atuais. |
+| Parâmetro `Explorar por` | Tabela sem bindings nas páginas, medida ou relação de negócio dependente removida junto com referências auxiliares. |
+| PBIP anterior | Conjunto legado de 23 arquivos e 59.586 bytes arquivado em `powerbi/arquivo-historico/`. |
+| Geometria original | Preservada com SHA-256 `e7b6f89d511e763809dc3ed5e0692b149ddc546f74105f2b1e69ee6f0241f4e1` em `powerbi/recuperacao-fase-5-2/`, fora da definição ativa. |
+| Armazenamento local | Nove pares autorizados removidos (636.168.987 bytes lógicos); dois outros pares foram mantidos. Snapshots v2/v3, dados brutos, contratos e publicação ativa preservados. |
+| JSON PBIR | 124 definições; referência do Shape Map permanece no caminho do recurso ativo. |
+
+A soma lógica de `data/` caiu de 3.601.240.579 para 2.965.071.592 bytes. A leitura do espaço livre no volume D: imediatamente antes/depois indicou +636.207.104 bytes. Em 07/12/2026, o usuário reportou homologação manual do PBIP e confirmou o funcionamento geral; os cenários individuais não foram enumerados. Cinco definições de visuais UF também registram o estado `isHidden` salvo no PBIP aprovado. Desktop não foi automatizado pelo Codex. O roteiro de regressão está no [relatório da Fase 5.2](../../relatorios/fases/fase-5-2.md). Gitleaks, commits e exportações são registrados nos encerramentos das Fases 5.2 e 5.3.

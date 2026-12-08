@@ -26,7 +26,6 @@ ref table DimRecurso
 ref table DateTableTemplate_e0442b98-26de-4004-bc18-4d5e6c6c7d21
 ref table LocalDateTable_d2d7363c-1c26-41e8-8b45-56a91dbad40d
 ref table DimUFEmpregador
-ref table 'Explorar por'
 
 ref cultureInfo pt-BR
 

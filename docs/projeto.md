@@ -48,7 +48,7 @@ O planejamento desta etapa previa investigar referências oficiais e fontes comp
 
 ## Roadmap
 
-O [plano diretor visual e de homologação](governanca/plano-diretor-visual.md) registra a sequência 4.2.1–4.2.5, 4.3, 5 e o checkpoint estratégico. A Fase 4.2.3 foi encerrada tecnicamente sobre a geometria anatômica original; aparência tridimensional foi retirada do escopo. A posição histórica e as decisões posteriores da Fase 4.2.5 estão registradas nas seções específicas abaixo. O planejamento termina na Fase 5 e na decisão estratégica do usuário, sem uma Fase 6 autorizada; cada etapa depende de direcionamento próprio.
+O [plano diretor visual e de homologação](governanca/plano-diretor-visual.md) registra as fases concluídas e o roteiro preliminar futuro. A Fase 4.2.3 foi encerrada tecnicamente sobre a geometria anatômica original; aparência tridimensional foi retirada do escopo. As etapas 6.0, 6.1 em diante, 7 e 8 estão esboçadas como próximas possibilidades, sujeitas a planejamento específico; não definem stack nem iniciam a Fase 6.
 
 Na Fase 3.1, o usuário autorizou a adoção provisória do cenário B, o recorte principal de ocorrências jan–set/2026, outubro como cauda parcial e os dois denominadores anatômicos. A consulta ao INSS foi protocolada pelo usuário via Informa.BR e aguarda resposta. O desenvolvimento segue autorizado. A metodologia de sobreposição permanece documentada. No relatório, identificar fonte, cobertura e unidade em registros de CAT. [Fase 3.1](relatorios/fases/fase-3-1.md) · [Diretrizes visuais](../DESIGN.md)
 
@@ -161,7 +161,7 @@ O usuário considera aceitáveis visualmente as páginas `Visão geral`, `UF` e 
 
 ## Arquitetura vigente — decisões de 04, 05 e 07/12/2026
 
-O relatório consolidado contém três páginas, nesta ordem: `Visão geral`, `UF` e `Metodologia e fontes`. A arquitetura histórica de oito páginas da Fase 4.3.0 permanece apenas como registro histórico. A auditoria da Fase 5.1 está documentada; a Fase 5.2 de limpeza aguarda avaliação do usuário. Não há Fase 6 previamente autorizada.
+O relatório consolidado contém três páginas, nesta ordem: `Visão geral`, `UF` e `Metodologia e fontes`. A arquitetura histórica de oito páginas da Fase 4.3.0 permanece apenas como registro histórico. As Fases 5.1, 5.2 e 5.3 estão documentadas; a Fase 5.2 foi homologada manualmente e o encerramento documental do Power BI ocorre na Fase 5.3. O planejamento Web preliminar não define tecnologia nem inicia a Fase 6.
 
 ## Fase 4.3.3 — Metodologia e fontes
 
@@ -174,3 +174,11 @@ Encerramento funcional após homologação manual reportada pelo usuário em 07/
 ## Fase 5.1 — Homologação geral e inventário
 
 Auditoria estrutural e documental do relatório ativo, sem alterações no PBIP, modelo, pipeline ou snapshot. A definição contém três páginas, 112 visuais e referências estruturais sem destinos inválidos. O inventário classifica candidatos, dependências, riscos e uma linha de base de armazenamento; a verificação visual, de runtime e performance continua no checklist manual. A Fase 5.2 não foi iniciada. Consulte o [relatório da Fase 5.1](relatorios/fases/fase-5-1.md).
+
+## Fase 5.2 — Limpeza e otimização
+
+As alterações estruturais autorizadas estão aplicadas: três cartões sem dependências foram removidos, `Explorar por` foi retirado e o PBIP anterior está arquivado. O tooltip recebeu `Região brasileira`; as 68 medidas anteriores, os relacionamentos e os artefatos de data automática foram preservados. O catálogo atual registra 69 medidas.
+
+Foram excluídos exclusivamente os nove pares de cache autorizados (18 arquivos, 636.168.987 bytes lógicos). A medição imediata do volume D: registrou 636.207.104 bytes livres adicionais. Os demais pares, snapshots v2/v3, dados brutos, contratos e publicações foram preservados.
+
+A geometria simplificada foi aplicada ao Shape Map e a original está preservada em `powerbi/recuperacao-fase-5-2/`. O usuário reportou em 07/12/2026 que homologou manualmente o PBIP e confirmou seu funcionamento. Gitleaks, commit local e exportação documental são registrados nos commits de encerramento. Não houve push, merge nem início da Fase 6. Consulte o [relatório da Fase 5.2](relatorios/fases/fase-5-2.md).

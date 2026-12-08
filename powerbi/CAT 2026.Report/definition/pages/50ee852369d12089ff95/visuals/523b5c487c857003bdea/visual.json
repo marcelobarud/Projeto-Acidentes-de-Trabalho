@@ -46,6 +46,20 @@
               },
               "queryRef": "FatoCAT.% da UF no contexto não geográfico",
               "nativeQueryRef": "% da UF no contexto não geográfico"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FatoCAT"
+                    }
+                  },
+                  "Property": "Região brasileira"
+                }
+              },
+              "queryRef": "FatoCAT.Região brasileira",
+              "nativeQueryRef": "Região brasileira"
             }
           ]
         },
@@ -281,6 +295,5 @@
         }
       ]
     }
-  },
-  "isHidden": true
+  }
 }

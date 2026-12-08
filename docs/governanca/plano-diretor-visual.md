@@ -606,14 +606,14 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 | 4.2.3 | Representação anatômica interativa sobre geometria original | Encerrada tecnicamente após aprovação manual reportada pelo usuário; cenários individuais não enumerados constam como não confirmados |
 | 4.2.4 | Design System e backgrounds | Encerrada tecnicamente com recursos separados; aplicação futura requer homologação |
 | 4.2.5 | Pesquisa de fontes e enriquecimento analítico | Integração v3 homologada manualmente pelo usuário; encerramento técnico condicionado às verificações finais desta entrega. Não autoriza automaticamente a Fase 4.3 |
-| 4.3 | Construção das páginas analíticas | Arquitetura consolidada em três páginas — Visão geral, UF e Metodologia e fontes. As Fases 4.3.3 e 4.3.4 estão encerradas tecnicamente; a homologação manual da barra de filtros e dos segmentadores foi reportada pelo usuário. A Fase 5.1 está documentada; a Fase 5.2 aguarda avaliação e autorização. |
+| 4.3 | Construção das páginas analíticas | Arquitetura consolidada em três páginas — Visão geral, UF e Metodologia e fontes. As Fases 4.3.3, 4.3.4 e 5.2 estão encerradas com homologação manual reportada; a Fase 5.3 consolida a documentação definitiva do Power BI. |
 | 4.3.4 | Segmentadores de período e barra de filtros aplicados | Encerrada tecnicamente após homologação manual reportada pelo usuário nas páginas Visão geral e UF; verificações estruturais e suíte de testes registradas no relatório da fase. |
-| 5 | Homologação geral | Em andamento; a Fase 5.1 registrou auditoria estrutural/documental e inventário. A homologação manual e a decisão sobre a limpeza permanecem pendentes. |
+| 5 | Homologação geral e encerramento Power BI | Fase 5.2 homologada manualmente pelo usuário; Fase 5.3 consolida documentação, testes finais, commits locais e exportação. |
 | 5.1 | Auditoria e inventário | Relatório documental concluído; o usuário ainda deve avaliar candidatos e executar o checklist manual no Desktop. |
-| 5.2 | Limpeza autorizada | Não iniciada; depende de avaliação e autorização específica do usuário. |
+| 5.2 | Limpeza e otimização | Concluída; nove pares removidos, geometria simplificada aplicada e PBIP homologado manualmente pelo usuário. |
 | Checkpoint | Decisão sobre a continuidade do projeto | Pendente |
 
-O planejamento vigente termina na homologação geral e no checkpoint de decisão estratégica. A arquitetura ativa do relatório tem três páginas: `Visão geral`, `UF` e `Metodologia e fontes`. A Fase 4.3.3 consolidou a página editorial; a Fase 4.3.4 concluiu a apresentação dos meses e a barra de filtros nas duas páginas analíticas. A Fase 5.1 organizou as evidências e recomendações, mas não conclui a homologação manual geral. A Fase 5.2 aguarda avaliação e autorização do usuário. Não há uma Fase 6 previamente autorizada.
+O planejamento vigente termina na homologação geral e no checkpoint de decisão estratégica. A arquitetura ativa do relatório tem três páginas: `Visão geral`, `UF` e `Metodologia e fontes`. A Fase 4.3.3 consolidou a página editorial; a Fase 4.3.4 concluiu a apresentação dos meses e a barra de filtros nas duas páginas analíticas. A Fase 5.1 organizou as evidências e recomendações, mas não conclui a homologação manual geral. O usuário reportou a homologação manual do PBIP após a limpeza. A Fase 5.3 encerra a documentação da versão Power BI; as fases 6.0, 6.1 em diante, 7 e 8 estão esboçadas como roteiro preliminar, sem stack escolhida nem início da Fase 6.
 
 
 O snapshot v3 foi integrado ao PBIP principal e homologado manualmente pelo usuário. A aprovação cobre o estado geral, os filtros e a ausência percebida de regressões, sem confirmar individualmente todos os cenários. Permanecem as ressalvas de proveniência, vigência e termos das referências; ver [relatório](../relatorios/fases/fase-4-2-5.md) e [inventário de referências](../pesquisas/fase-4-2-5-referencias.md).
@@ -667,3 +667,11 @@ Em 07/12/2026, o usuário reportou a homologação manual do período e da barra
 As verificações estruturais analisaram 127 arquivos JSON PBIR e confirmaram os dois vínculos, o modo Dropdown, a ordenação do calendário e os filtros de página Jan–Set/2026. A suíte Python executou 104 testes sem falhas; 1 foi ignorado por limitação do symlink no sistema de arquivos. A validação visual e funcional reportada é do usuário; o Desktop não foi automatizado pelo Codex. O registro completo está no [relatório da Fase 4.3.4](../relatorios/fases/fase-4-3-4.md).
 
 O número 4.3.4 nesta atualização identifica o fechamento funcional da arquitetura ativa de três páginas. A etapa “4.3.4 Geografia” listada no planejamento histórico 4.3.0 pertence à proposta de oito páginas suspensa; não foi reativada por este encerramento.
+
+## Fase 5.2 — Limpeza e otimização, 07/12/2026
+
+A limpeza autorizada foi executada sobre o commit `82d50e5b52b8618a16816536cc0db23f75976488`. Os três cartões sem referências foram removidos, `Explorar por` foi retirado e o PBIP anterior foi arquivado. O tooltip do mapa inclui a região brasileira; as 68 medidas originais, relacionamentos e datas automáticas foram preservados. O catálogo atual contempla 69 medidas.
+
+Foram excluídos somente os nove pares autorizados, após revalidação de inventário, checksums e regenerabilidade: 636.168.987 bytes lógicos. O espaço livre medido em D: aumentou 636.207.104 bytes. Dados brutos, contratos, snapshots v2/v3, publicação ativa e os outros dois pares de cache foram preservados.
+
+A geometria simplificada está aplicada no caminho referenciado pelo Shape Map; a original permanece em `powerbi/recuperacao-fase-5-2/`. Os 27 códigos, nomes e regiões correspondem estruturalmente à dimensão. Em 07/12/2026, o usuário informou que homologou manualmente o PBIP e confirmou o funcionamento do relatório. O [relatório da Fase 5.2](../relatorios/fases/fase-5-2.md) registra verificações, limites e recuperação. Os commits locais e exportações documentais encerram as Fases 5.2 e 5.3; a Fase 6 não foi iniciada.

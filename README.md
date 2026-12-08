@@ -1,23 +1,19 @@
 # Projeto Acidentes de Trabalho
 
-Análise de dados públicos federais sobre acidentes de trabalho, com tratamento em Python e um protótipo no Power BI.
+Análise de registros públicos de Comunicação de Acidente de Trabalho (CAT), preparada em Python e apresentada em Power BI. A unidade dos indicadores é **registro de CAT**; os dados não identificam acidentes ou trabalhadores únicos.
 
-- [Escopo, fontes e registro de decisões](docs/projeto.md)
-- [Dados do protótipo em CSV](data/aeps_2025_partes_corpo.csv)
-- [Projeto Power BI](powerbi/Acidentes%20de%20Trabalho.pbip)
+- [Escopo, fontes, decisões e estado das fases](docs/projeto.md)
+- [Diretrizes de design](DESIGN.md)
+- [Relatório Power BI atual](powerbi/CAT%202026.pbip)
+- [Inventário estrutural e checklist da Fase 5.1](docs/relatorios/fases/fase-5-1.md)
+- [Limpeza e otimização — Fase 5.2](docs/relatorios/fases/fase-5-2.md)
 
 ## Abrir o relatório
 
-Abra `powerbi/Acidentes de Trabalho.pbip` no Power BI Desktop. Em uma cópia recém-clonada, escolha **Início → Atualizar** para carregar a amostra no modelo. O projeto inclui os dados agregados de 2025 e o visual Deneb é resolvido pelo AppSource. Use o seletor **Motivo** e clique em uma região da silhueta para filtrar a tabela de partes atingidas.
+Abra `powerbi/CAT 2026.pbip` no Power BI Desktop. O relatório atual contém as páginas **Visão geral**, **UF** e **Metodologia e fontes**. O modelo consome o snapshot dimensional CAT v3 local, apontado pela configuração da máquina em `powerbi/CAT 2026.SemanticModel/definition/expressions.tmdl`; essa configuração não deve ser versionada.
 
-## Regenerar a amostra e o PBIP
+## Pipeline e dados
 
-Com o projeto fechado no Power BI Desktop, execute na raiz do repositório:
+O pipeline, contratos, manifestos e verificações estão em `scripts/cat/` e `tests/`. Dados brutos, publicações tratadas, snapshots e caches operacionais ficam fora do Git; consulte [governança de armazenamento](docs/governanca/armazenamento-cat.md) antes de qualquer limpeza local.
 
-```powershell
-python scripts/extrair_aeps.py
-python scripts/gerar_projeto_powerbi.py
-```
-
-O primeiro comando atualiza o CSV e o JSON. O segundo recria as definições do protótipo com os dados do CSV incorporados ao modelo. Alterações no layout feitas no Desktop devem ser incorporadas ao gerador antes de executá-lo novamente.
-
+As alterações visuais do PBIP devem ser feitas no projeto atual e preservadas nas definições PBIR/TMDL. O projeto anterior está arquivado em `powerbi/arquivo-historico/` para consulta e recuperação.

@@ -618,6 +618,11 @@ table FatoCAT
 		displayFolder: 11 Interface
 		lineageTag: ad631980-29fb-48d7-a5f1-f030482a867e
 
+	/// Retorna a região brasileira da UF em foco para o tooltip do Shape Map; medida de apresentação sem alterar contagens ou denominadores.
+	measure 'Região brasileira' = SELECTEDVALUE(DimUFEmpregador[RegiaoBrasileira])
+		displayFolder: 12 Apresentação
+		lineageTag: 3b907453-7e74-4c3d-9195-c5b7870a2e38
+
 	/// Apresenta apenas filtros diretos dos campos dos segmentadores; FILTERS evita contar reduções indiretas por relacionamentos. DAX não distingue segmentador de seleção em gráfico quando ambos filtram a mesma coluna.
 	measure 'HTML | Filtros aplicados' =
 			VAR MesesBase = { "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro" }
