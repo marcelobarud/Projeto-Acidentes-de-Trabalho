@@ -621,7 +621,8 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 | 6.2.3 | Complementação metodológica e consolidação Web | CAT 2026 promovido à rota principal. Consolidação aprovada manualmente conforme relato do usuário de 08/12/2026. [Relatório](../relatorios/fases/fase-6-2-3.md) |
 | 6.3 | Homologação Web | Encerrada. O usuário reportou o aceite manual da versão definitiva em 08/12/2026. [Relatório](../relatorios/fases/fase-6-3.md) |
 | 6.4 | Destilação de conhecimento técnico e visual | Encerrada. Acervo externo verificado a partir do commit Web homologado. [Relatório](../relatorios/fases/fase-6-4.md) |
-| 7 | Comparação técnica, analítica e visual | Futuro; depende de implementação Web. |
+| 7 | Comparação técnica, analítica e visual | Protocolo aprovado. A execução comparativa pertence à Fase 7.2. |
+| 7.1 | Preparação do estudo comparativo | Encerrada com aprovação, amostragem inicial ajustada e critérios de ampliação simétrica. [Relatório](../relatorios/fases/fase-7-1.md) |
 | 8 | Material de portfólio e LinkedIn | Futuro; formato e evidências dependem das etapas anteriores. |
 
 O desenvolvimento da versão Power BI está encerrado. As páginas ativas são `Visão geral`, `UF` e `Metodologia e fontes`. A Fase 5.3 consolida a documentação e a homologação comunicada pelo usuário. A Fase 6.0 apresenta a proposta para uma segunda implementação local, com equivalência analítica e a mesma identidade cromática. A implementação depende de aprovação. [Fase 6.0](../relatorios/fases/fase-6-0.md)

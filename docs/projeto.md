@@ -222,3 +222,7 @@ A entrega técnica comparou os agregados em uso com as reconciliações do Power
 ## Fase 6.4 — Conhecimento técnico e visual reutilizável
 
 Em 08/12/2026, a destilação da versão Web homologada reuniu o acervo de referências visuais do CAT 2026, mantido separadamente do repositório. O acervo documenta como a exploração de referências, as propostas iniciais e o mockup aprovado orientaram o design do painel. Os guias e exemplos registram layouts, componentes, visualizações, interações, arquitetura e metodologia de criação. [Inventário, origens e instruções](relatorios/fases/fase-6-4.md)
+
+## Fase 7.1 — Preparação do estudo comparativo
+
+O usuário aprovou o protocolo em 08/12/2026 com dez aberturas por aplicação e dez amostras válidas iniciais por ação principal. O protocolo fixa os commits, os critérios objetivos de ampliação simétrica e o roteiro manual. [Protocolo Power BI × Web](relatorios/fases/fase-7-1.md)
