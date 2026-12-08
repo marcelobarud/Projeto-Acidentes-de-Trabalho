@@ -181,4 +181,10 @@ As alterações estruturais autorizadas estão aplicadas: três cartões sem dep
 
 Foram excluídos exclusivamente os nove pares de cache autorizados (18 arquivos, 636.168.987 bytes lógicos). A medição imediata do volume D: registrou 636.207.104 bytes livres adicionais. Os demais pares, snapshots v2/v3, dados brutos, contratos e publicações foram preservados.
 
-A geometria simplificada foi aplicada ao Shape Map e a original está preservada em `powerbi/recuperacao-fase-5-2/`. O usuário reportou em 07/12/2026 que homologou manualmente o PBIP e confirmou seu funcionamento. Gitleaks, commit local e exportação documental são registrados nos commits de encerramento. Não houve push, merge nem início da Fase 6. Consulte o [relatório da Fase 5.2](relatorios/fases/fase-5-2.md).
+A geometria simplificada está aplicada ao Shape Map e a original está preservada em `powerbi/recuperacao-fase-5-2/`. O usuário reportou em 07/12/2026 que homologou manualmente o PBIP e confirmou seu funcionamento. A estrutura do recurso ativo é igual à candidata; os tamanhos serializados e os resultados estão esclarecidos no [relatório da Fase 5.2](relatorios/fases/fase-5-2.md). Não houve push, merge nem início da Fase 6.
+
+## Fase 5.3 — Encerramento definitivo da versão Power BI
+
+A documentação final registra a arquitetura ativa de três páginas, o pipeline e o modelo dimensional, o snapshot v3 com Composição B, as regras e denominadores, o inventário estrutural de 69 medidas, as homologações manuais comunicadas, as limitações e os resultados efetivos da limpeza. O Power BI passa a ser a referência analítica e funcional para uma possível implementação Web, que terá liberdade visual e tecnológica e deverá manter equivalência analítica. Consulte o [relatório da Fase 5.3](relatorios/fases/fase-5-3.md).
+
+O roadmap é preliminar: Fase 6.0 — planejamento da arquitetura Web; Fase 6.1 em diante — desenvolvimento Web; Fase 7 — comparação técnica, analítica e visual; Fase 8 — material de portfólio e LinkedIn. A estrutura está sujeita ao planejamento específico. Nenhuma stack foi definida e a Fase 6 não foi iniciada.

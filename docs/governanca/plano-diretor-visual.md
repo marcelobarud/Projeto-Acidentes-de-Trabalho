@@ -608,12 +608,17 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 | 4.2.5 | Pesquisa de fontes e enriquecimento analítico | Integração v3 homologada manualmente pelo usuário; encerramento técnico condicionado às verificações finais desta entrega. Não autoriza automaticamente a Fase 4.3 |
 | 4.3 | Construção das páginas analíticas | Arquitetura consolidada em três páginas — Visão geral, UF e Metodologia e fontes. As Fases 4.3.3, 4.3.4 e 5.2 estão encerradas com homologação manual reportada; a Fase 5.3 consolida a documentação definitiva do Power BI. |
 | 4.3.4 | Segmentadores de período e barra de filtros aplicados | Encerrada tecnicamente após homologação manual reportada pelo usuário nas páginas Visão geral e UF; verificações estruturais e suíte de testes registradas no relatório da fase. |
-| 5 | Homologação geral e encerramento Power BI | Fase 5.2 homologada manualmente pelo usuário; Fase 5.3 consolida documentação, testes finais, commits locais e exportação. |
+| 5 | Homologação geral e encerramento Power BI | Fase 5.2 homologada manualmente; Fase 5.3 encerrada documentalmente após verificações finais, commits locais e exportação. |
 | 5.1 | Auditoria e inventário | Relatório documental concluído; o usuário ainda deve avaliar candidatos e executar o checklist manual no Desktop. |
 | 5.2 | Limpeza e otimização | Concluída; nove pares removidos, geometria simplificada aplicada e PBIP homologado manualmente pelo usuário. |
-| Checkpoint | Decisão sobre a continuidade do projeto | Pendente |
+| 5.3 | Encerramento definitivo da versão Power BI | Concluída; documentação, testes de encerramento, Gitleaks, dois commits locais e exportações documentais validadas. |
+| Checkpoint | Decisão sobre a continuidade do projeto | Roadmap Web preliminar registrado; planejamento de execução pendente de etapa própria. |
+| 6.0 | Planejamento da arquitetura Web | Preliminar; não iniciada, sem stack definida. |
+| 6.1 em diante | Desenvolvimento do dashboard Web | Futuro; sujeito ao planejamento e à autorização específicos. |
+| 7 | Comparação técnica, analítica e visual | Futuro; depende de implementação Web. |
+| 8 | Material de portfólio e LinkedIn | Futuro; formato e evidências dependem das etapas anteriores. |
 
-O planejamento vigente termina na homologação geral e no checkpoint de decisão estratégica. A arquitetura ativa do relatório tem três páginas: `Visão geral`, `UF` e `Metodologia e fontes`. A Fase 4.3.3 consolidou a página editorial; a Fase 4.3.4 concluiu a apresentação dos meses e a barra de filtros nas duas páginas analíticas. A Fase 5.1 organizou as evidências e recomendações, mas não conclui a homologação manual geral. O usuário reportou a homologação manual do PBIP após a limpeza. A Fase 5.3 encerra a documentação da versão Power BI; as fases 6.0, 6.1 em diante, 7 e 8 estão esboçadas como roteiro preliminar, sem stack escolhida nem início da Fase 6.
+O desenvolvimento da versão Power BI está encerrado. A arquitetura ativa do relatório tem três páginas: `Visão geral`, `UF` e `Metodologia e fontes`. A Fase 4.3.3 consolidou a página editorial; a Fase 4.3.4 concluiu a apresentação dos meses e a barra de filtros nas duas páginas analíticas. O usuário reportou a homologação manual do PBIP após a limpeza da Fase 5.2. A Fase 5.3 consolida o inventário e a documentação definitiva. As etapas 6.0, 6.1 em diante, 7 e 8 são roteiro preliminar para uma possível implementação Web; não definem stack, autorizam mudanças nem iniciam a Fase 6.
 
 
 O snapshot v3 foi integrado ao PBIP principal e homologado manualmente pelo usuário. A aprovação cobre o estado geral, os filtros e a ausência percebida de regressões, sem confirmar individualmente todos os cenários. Permanecem as ressalvas de proveniência, vigência e termos das referências; ver [relatório](../relatorios/fases/fase-4-2-5.md) e [inventário de referências](../pesquisas/fase-4-2-5-referencias.md).

@@ -234,7 +234,7 @@ A arquitetura mantém três páginas na ordem aprovada. Os cartões ocultos sem 
 | Área | Estado PBIP observado após a Fase 5.2 |
 |---|---|
 | Visão geral | 33 visuais. Três cartões ocultos removidos após confirmar ausência de referências externas aos próprios arquivos. Menu, bookmarks, filtros e demais elementos preservados. |
-| UF | 34 visuais. Shape Map mantém categoria, contagem, gradiente e denominador; tooltip contém `FatoCAT[Região brasileira]`. A geometria simplificada ativa tem 6.464.905 bytes e corresponde a 27/27 códigos, nomes e regiões. |
+| UF | 34 visuais. Shape Map mantém categoria, contagem, gradiente e denominador; tooltip contém `FatoCAT[Região brasileira]`. A geometria ativa serializada tem 33.365.511 bytes e é estruturalmente idêntica à candidata simplificada compacta de 6.464.905 bytes; ambas correspondem às 27 UFs. |
 | Metodologia e fontes | 42 visuais, composição preservada. |
 | Modelo semântico | 14 tabelas, 98 colunas, 69 medidas e 13 relacionamentos. As 68 medidas anteriores permanecem; `Região brasileira` é a única adicionada, de apresentação. O catálogo DAX contém as 69 medidas atuais. |
 | Parâmetro `Explorar por` | Tabela sem bindings nas páginas, medida ou relação de negócio dependente removida junto com referências auxiliares. |

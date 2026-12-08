@@ -34,15 +34,15 @@ O [catálogo de medidas](../../arquitetura/catalogo-medidas-cat-2026.md) agora t
 
 ## 4. Geometria Shape Map
 
-A geometria simplificada foi aplicada ao recurso ativo do Shape Map em `powerbi/CAT 2026.Report/StaticResources/SharedResources/Shapemaps/ibge.br.uf.2025.topo.json`: 6.464.905 bytes, SHA-256 `c1503276d4f15c71e755e32ef5898efef0c1565ef640a55357b5d6133f02e395`. A referência existente em `report.json` continua apontando para `Shapemaps/ibge.br.uf.2025.topo.json`, com o item `ibge.br.uf.2025.topo`; consulta e objetos de formatação do Shape Map foram preservados.
+A geometria simplificada está aplicada ao recurso ativo do Shape Map em `powerbi/CAT 2026.Report/StaticResources/SharedResources/Shapemaps/ibge.br.uf.2025.topo.json`, serializado em 33.365.511 bytes, SHA-256 `c9ce31f300fff9df17380ee2cf000aa7dcdc9988bd239ac5cfca5d38bb76ef76`. A estrutura JSON ativa é idêntica à candidata compacta de 6.464.905 bytes, SHA-256 `c1503276d4f15c71e755e32ef5898efef0c1565ef640a55357b5d6133f02e395`. A referência existente em `report.json` continua apontando para `Shapemaps/ibge.br.uf.2025.topo.json`, com o item `ibge.br.uf.2025.topo`; consulta e objetos de formatação do Shape Map foram preservados.
 
 A geometria IBGE original, 39.945.842 bytes, está preservada em [arquivo de recuperação](../../../powerbi/recuperacao-fase-5-2/ibge.br.uf.2025.topo.original.json), SHA-256 `e7b6f89d511e763809dc3ed5e0692b149ddc546f74105f2b1e69ee6f0241f4e1`, para restauração e uso futuro. A versão candidata continua também em `powerbi/candidatos-fase-5-2/`.
 
 | Verificação | Original preservado | Geometria ativa simplificada |
 |---|---:|---:|
-| Tamanho | 39.945.842 bytes | 6.464.905 bytes |
+| Tamanho serializado | 39.945.842 bytes | 33.365.511 bytes; candidata compacta equivalente: 6.464.905 bytes |
 | Vértices | 897.122 | 744.434 (redução de 17,02%) |
-| Arquivo | — | redução de 83,82%, incluindo compactação da serialização JSON |
+| Arquivo | — | redução efetiva de 16,47%; 83,82% corresponde apenas à candidata compacta |
 | Formas e códigos UF | 27 | 27; 27 códigos únicos |
 | Correspondência com `DimUFEmpregador` | — | 27/27 códigos, nomes e regiões; duas categorias sem código na dimensão permanecem sem forma |
 | Arcos | 1.097 | 1.097; referências e transformação preservadas |
@@ -136,4 +136,10 @@ O PBIP atualizado está disponível em [CAT 2026.pbip](../../../powerbi/CAT%2020
 
 Para reverter a geometria, copiar o arquivo de recuperação para `powerbi/CAT 2026.Report/StaticResources/SharedResources/Shapemaps/ibge.br.uf.2025.topo.json`; a referência do relatório não precisa mudar. As caches são regeneráveis a partir dos arquivos brutos preservados. Os snapshots v2/v3, dados brutos, contratos e publicação não foram alterados. A limpeza estrutural anterior pode ser revertida a partir do commit-base indicado no início; o PBIP anterior permanece arquivado.
 
-A configuração específica da máquina e os materiais não rastreados do usuário permanecem intactos e fora do commit. A limpeza e a geometria foram homologadas manualmente pelo usuário em 07/12/2026; Gitleaks, commit e exportação documental são registrados neste encerramento. Não houve push, merge ou início da Fase 6.
+A configuração específica da máquina e os materiais não rastreados do usuário permanecem intactos e fora do commit. A limpeza e a geometria foram homologadas manualmente pelo usuário em 07/12/2026. Não houve push, merge ou início da Fase 6.
+
+### Encerramento documental da Fase 5.2
+
+O commit de encerramento foi 5b420df0246908b84e35c00c57b92e42803cc3f0, filho de 82d50e5b52b8618a16816536cc0db23f75976488. Gitleaks 8.30.1 examinou 31 commits (48,06 MB) e o conteúdo staged (51,18 MB), sem encontrar vazamentos.
+
+Após o commit, o exportador produziu sete documentos do HEAD e o manifesto COMMIT.md. Foram conferidos os oito arquivos da pasta com os oito membros do ZIP e a igualdade de seus conteúdos. SHA-256 do manifesto: b8a0031771413addc8f89ae04cfdd64019ce3c86ec447fd4051c3daa8023e630. SHA-256 do ZIP: 0502b024288f7eff17906c1df44bf412ac0b815c1c829477328a8d9290ad7815.
