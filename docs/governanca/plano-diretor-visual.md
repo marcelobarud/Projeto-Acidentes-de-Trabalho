@@ -614,8 +614,11 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 | 5.3 | Encerramento definitivo da versão Power BI | Concluída; documentação, testes de encerramento, Gitleaks, dois commits locais e exportações documentais validadas. |
 | Checkpoint | Continuidade do projeto com uma versão Web local | O usuário autorizou o planejamento da Fase 6.0 no mesmo repositório e com o snapshot homologado. |
 | 6.0 | Inventário, pesquisa e planejamento Web | Concluída para avaliação do usuário. [Proposta e decisões](../../web/README.md) |
-| 6.1 | Fundação e recorte funcional | Proposta para aprovação. |
+| 6.1 | Fundação e recorte funcional | Protótipo Web local disponível para avaliação manual. [Relatório](../relatorios/fases/fase-6-1.md) |
 | 6.2 | Dashboard integrado e homologação Web | Proposta condicionada à entrega e avaliação da Fase 6.1. |
+| 6.2.1 | Exploração criativa da interface Web | Três propostas em laboratório local para avaliação visual. [Relatório](../relatorios/fases/fase-6-2-1.md) |
+| 6.2.2 | Proposta integrada B+C | Direção visual premium e refinamentos aprovados. [Relatório](../relatorios/fases/fase-6-2-2.md) |
+| 6.2.3 | Complementação metodológica e consolidação Web | CAT 2026 promovido à rota principal. Consolidação aprovada manualmente conforme relato do usuário de 08/12/2026. [Relatório](../relatorios/fases/fase-6-2-3.md) |
 | 7 | Comparação técnica, analítica e visual | Futuro; depende de implementação Web. |
 | 8 | Material de portfólio e LinkedIn | Futuro; formato e evidências dependem das etapas anteriores. |
 
@@ -685,3 +688,19 @@ A geometria simplificada está aplicada no caminho referenciado pelo Shape Map; 
 ## Fase 6.0 — Planejamento da versão Web, 07/12/2026
 
 As decisões aprovadas são operação local em Windows, organização independente em `web/`, leitura da publicação v3 no lugar, equivalência analítica e preservação da identidade cromática. A proposta recomenda React, TypeScript, Vite e CSS, ECharts para gráficos, SVG para anatomia e mapa, FastAPI local e DuckDB para consultas agregadas. A aprovação da arquitetura e do recorte inicial autoriza a próxima etapa separadamente. [Roadmap e decisões pendentes](../../web/README.md)
+
+## Fase 6.1 — Fundação Web e primeiro recorte funcional
+
+O usuário aprovou a arquitetura e a execução do primeiro recorte. A aplicação Web local usa o snapshot homologado para apresentar indicadores, anatomia e ranking CNAE com filtros combináveis. As validações e a linha de base de desempenho constam do [relatório da Fase 6.1](../relatorios/fases/fase-6-1.md). A homologação manual antecede o commit da fase. A Fase 6.2 continua sujeita a autorização específica.
+
+## Fase 6.2.1 — Laboratório visual Web
+
+A avaliação do protótipo da Fase 6.1 separou o resultado técnico da composição visual, que requer evolução. A autorização da Fase 6.2.1 abrange a exploração de três propostas no laboratório, preservando o painel funcional da raiz. A escolha do design ou a combinação de elementos será decidida pelo usuário antes da consolidação. [Propostas e limitações](../relatorios/fases/fase-6-2-1.md)
+
+## Fase 6.2.2 — Proposta Web integrada
+
+O usuário encaminhou o mockup Laboratório CAT e a referência Finexy e autorizou a execução do briefing do chat de apoio. A nova proposta combina a organização modular de B e a exploração geográfica de C na rota `/premium/`. A adoção definitiva segue em avaliação. [Relatório da fase](../relatorios/fases/fase-6-2-2.md)
+
+## Fase 6.2.3 — Direção visual definitiva e consolidação
+
+O briefing confirma o aceite visual da interface CAT 2026 e dos refinamentos. A versão premium foi promovida à raiz e a Metodologia passou a apresentar a reconciliação da Composição B, as nove etapas de engenharia e o consumo da publicação dimensional pelo Power BI e pela Web. A recuperação do estado pré-consolidação usa uma branch local de checkpoint. Em 08/12/2026, o usuário reportou aprovação manual da implementação definitiva, incluindo os refinamentos e a Metodologia ampliada, e autorizou o encerramento local. [Relatório](../relatorios/fases/fase-6-2-3.md)

@@ -198,3 +198,19 @@ Na Fase 5.3, a equipe registrou o roteiro preliminar para planejamento, desenvol
 | 07/12/2026 | Dividir a implementação em fundação e recorte funcional (6.1) e dashboard integrado com homologação (6.2), seguidos pelo estudo (7) e portfólio (8). | Proposta para aprovação por fase. [Roadmap](../web/README.md) |
 
 [Relatório da Fase 6.0](relatorios/fases/fase-6-0.md) · [Documentação inicial Web](../web/README.md)
+
+## Fase 6.1 — Fundação Web e primeiro recorte funcional
+
+A arquitetura proposta foi aprovada no briefing da fase. O primeiro fluxo Web consulta a publicação v3 homologada e oferece filtros de período, tipo, CNAE e CBO, quatro indicadores e seleção cruzada entre silhueta e ranking CNAE. A implementação está disponível para avaliação manual. O commit da fase depende do aceite do usuário. [Relatório](relatorios/fases/fase-6-1.md) · [Execução local](../web/README.md)
+
+## Fase 6.2.1 — Exploração criativa da interface Web
+
+Em 08/12/2026, a avaliação do usuário considerou a base técnica promissora e a composição da Fase 6.1 insuficiente como direção visual definitiva. O laboratório em `/lab/` disponibiliza três propostas isoladas para avaliação. A escolha ou combinação de propostas antecede a implementação definitiva. [Relatório e referências](relatorios/fases/fase-6-2-1.md)
+
+## Fase 6.2.2 — Proposta integrada B+C
+
+Em 08/12/2026, o usuário autorizou a proposta integrada inspirada no mockup Laboratório CAT. A rota experimental `/premium/` organizou as quatro páginas, com seis módulos consultando a publicação homologada. [Relatório](relatorios/fases/fase-6-2-2.md)
+
+## Fase 6.2.3 — Complementação metodológica e consolidação Web
+
+A direção visual premium e os refinamentos foram aprovados no briefing. A interface CAT 2026 ocupa a rota principal. A Metodologia documenta a Composição B, o fluxo efetivo de dados, os indicadores de qualidade e o uso do mesmo snapshot v3 pelas duas implementações. O estado anterior fica recuperável na branch local `codex/checkpoint-web-6-2-2`. Em 08/12/2026, o usuário reportou aprovação manual da consolidação, incluindo os refinamentos e a Metodologia ampliada, e autorizou seu encerramento local. [Relatório](relatorios/fases/fase-6-2-3.md)

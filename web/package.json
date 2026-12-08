@@ -1,0 +1,25 @@
+{
+  "name": "cat-2026-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^22.12.0 || ^24.0.0" },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test:browser": "node tests/browser.mjs",
+    "benchmark": "node tests/benchmark.mjs"
+  },
+  "dependencies": {
+    "echarts": "6.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "playwright-core": "1.65.2",
+    "typescript": "6.0.3",
+    "vite": "8.4.1"
+  }
+}

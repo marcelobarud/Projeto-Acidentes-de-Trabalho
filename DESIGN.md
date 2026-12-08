@@ -131,3 +131,11 @@ A geometria simplificada está aplicada ao recurso ativo referenciado por `repor
 ## Encerramento da versão Power BI — 07/12/2026
 
 O relatório definitivo tem as páginas Visão geral, UF e Metodologia e fontes. A geometria simplificada ativa é estruturalmente idêntica à candidata compacta; o arquivo ativo, formatado, ocupa 33.365.511 bytes, enquanto a candidata compacta ocupa 6.464.905 bytes. A redução de tamanho do recurso ativo frente à geometria original é 16,47%. Não há medição comparável de desempenho. O inventário, a referência analítica para a futura versão Web e o roadmap preliminar estão no [relatório final da Fase 5.3](docs/relatorios/fases/fase-5-3.md).
+
+## CAT 2026 Web — direção definitiva · 08/12/2026
+
+O usuário aprovou manualmente a interface premium, os refinamentos e a Metodologia ampliada. A rota principal contém Visão geral, Observatório, Análises e Metodologia. As três páginas analíticas compartilham os filtros e apresentam agregados do mesmo snapshot. A Metodologia mantém um contexto documental fixo. O cabeçalho compacto e o menu lateral orientam a navegação.
+
+A implementação adota Inter, superfícies claras quentes, contraste em grafite, acentos e gradientes laranja, cartões arredondados e sombras suaves. Os controles segmentados alternam vistas dentro dos módulos. Anatomia e UF combinam formas selecionáveis e rankings. O perfil demográfico combina quatro cartões de sexo e barras etárias. CNAE e CBO usam descrições conciliadas e busca por descrição ou código. Os detalhes completos estão disponíveis em tooltips. Os estilos vigentes estão em `web/premium/style.css` e `web/premium/methodology.css`.
+
+A [proposta integrada](docs/relatorios/fases/fase-6-2-2.md) registra as referências visuais. A [consolidação](docs/relatorios/fases/fase-6-2-3.md) registra os experimentos retirados e o checkpoint de recuperação.

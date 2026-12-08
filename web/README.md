@@ -1,8 +1,45 @@
-# Dashboard Web local — Fase 6.0
+# Dashboard Web local · CAT 2026
 
-**Data** 07/12/2026 · **Estado** planejamento concluído para avaliação do usuário.
+**Estado** versão definitiva aprovada manualmente pelo usuário em 08/12/2026, incluindo os refinamentos e a Metodologia ampliada.
 
-O dashboard Web será uma segunda implementação no mesmo repositório. O Power BI homologado no commit `a2c9f9c3ae12e1b82ee1e5437060a88a7e3f66e7` é a referência analítica e funcional. O projeto compartilha a publicação dimensional v3, a metodologia e o padrão cromático. Layout, tipografia, navegação e visualizações podem evoluir com liberdade.
+O dashboard Web compartilha a publicação dimensional v3 e a metodologia com o Power BI homologado no commit `a2c9f9c3ae12e1b82ee1e5437060a88a7e3f66e7`. A rota principal abre a interface CAT 2026 com Visão geral, Observatório, Análises e Metodologia.
+
+## Executar no Windows
+
+Requisitos verificados no equipamento: Python 3.13, Node.js 24 e npm 11. Execute no PowerShell, a partir da raiz do repositório.
+
+```powershell
+Set-Location web
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+npm.cmd ci
+npm.cmd run build
+.venv/Scripts/python.exe -m backend.main
+```
+
+Abra [o dashboard local](http://127.0.0.1:8766). Se a porta estiver em uso, inicie o servidor com `--port 8767` e abra [a porta alternativa](http://127.0.0.1:8767). Use Ctrl+C para encerrar. Depois da preparação inicial, basta reiniciar o processo Python. No desenvolvimento, `npm.cmd run dev` usa outra porta local e encaminha a API à porta 8766.
+
+O caminho padrão é o snapshot v3 homologado sob `data/analitica/cat-dimensional/`. Se a publicação estiver em outra pasta, defina `$env:CAT_SNAPSHOT_DIR` com o caminho absoluto da pasta que contém `manifesto.json`, antes de iniciar o servidor. A API valida o manifesto e os CSVs ao abrir e serve o frontend e os agregados na mesma origem local.
+
+## Testes
+
+Execute em `web/`:
+
+```powershell
+.venv/Scripts/python.exe -m unittest discover -s tests -p 'test_*.py' -v
+npm.cmd run build
+npm.cmd run test:browser
+npm.cmd run benchmark
+```
+
+O teste de navegador usa o Microsoft Edge instalado e o servidor já aberto. Para a porta alternativa, ajuste `$env:CAT_WEB_PORT = '8767'`. O benchmark abre processos próprios em portas efêmeras para medir a inicialização do backend, a primeira consulta, filtros e memória. Se o Edge estiver instalado em um caminho diferente, use `CAT_EDGE_PATH`.
+
+## Documentação
+
+- [Consolidação e checkpoint de recuperação da Fase 6.2.3](../docs/relatorios/fases/fase-6-2-3.md)
+- [Sistema visual da Fase 6.2.2](../docs/relatorios/fases/fase-6-2-2.md)
+- [Histórico do laboratório da Fase 6.2.1](../docs/relatorios/fases/fase-6-2-1.md)
+- [Estrutura, testes e medições da Fase 6.1](../docs/relatorios/fases/fase-6-1.md)
 
 - [Arquitetura, inventário de recursos e acesso aos dados](arquitetura.md)
 - [Equivalência analítica e classificação das 69 medidas DAX](equivalencia-analitica.md)
@@ -15,12 +52,17 @@ O dashboard Web será uma segunda implementação no mesmo repositório. O Power
 | Fase | Entrega e evidência de aceite |
 |---|---|
 | **6.0 · Planejamento** | Inventários, proposta, equivalência, protocolo de comparação e decisões submetidas ao usuário. |
-| **6.1 · Fundação e recorte funcional** | Execução Windows em loopback, leitura do snapshot fixado, regras e testes iniciais de paridade, filtro combinado com resultados coordenados e primeiro fluxo analítico de anatomia. Medir consultas e memória no equipamento antes de decidir sobre materialização em memória. |
+| **6.1 · Fundação e recorte funcional** | Fundação analítica preservada. Interface de referência recuperável no checkpoint da Fase 6.2.3. |
 | **6.2 · Dashboard integrado e homologação Web** | Completar a experiência aprovada, incluindo geografia cadastral, temporalidade, rankings e metodologia. Homologar as regras expostas, regressões de interação, operação local, legibilidade, teclado e movimento reduzido. Registrar recursos analíticos preparados e recursos efetivamente expostos. |
+| **6.2.1 · Exploração criativa** | Propostas editorial, modular e observatório preservadas no checkpoint. |
+| **6.2.2 · Proposta integrada** | Direção visual B+C aprovada, com seis análises conectadas ao snapshot. |
+| **6.2.3 · Metodologia e consolidação** | A interface premium foi promovida à rota principal. O endereço `/premium/` redireciona no servidor local FastAPI, preservando a escolha de página. |
 | **7 · Comparação** | Executar o protocolo nos dois produtos, reconciliar resultados e publicar internamente os dados agregados do estudo, as condições e as limitações. |
 | **8 · Portfólio e LinkedIn** | Definir narrativa, formato, créditos e materiais compartilháveis a partir da evidência da Fase 7. Submeter qualquer publicação a autorização própria. |
 
 ## Decisões para aprovação
+
+As decisões abaixo registram o checkpoint da Fase 6.0. A arquitetura foi aprovada na Fase 6.1 e a direção visual premium na Fase 6.2.2. O estado atual consta no relatório de consolidação.
 
 1. Adotar React, TypeScript, Vite, CSS, ECharts e SVG, com FastAPI e DuckDB nativo locais. Autorizar a Fase 6.1 como incremento próprio.
 2. Priorizar total, anatomia, filtros de período/tipo/CNAE/CBO e um ranking de resposta cruzada no primeiro recorte. Confirmar a distribuição dos demais assuntos entre telas depois do primeiro fluxo funcional.
