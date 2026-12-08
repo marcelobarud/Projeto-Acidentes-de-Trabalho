@@ -141,3 +141,5 @@ A implementação adota Inter, superfícies claras quentes, contraste em grafite
 A [proposta integrada](docs/relatorios/fases/fase-6-2-2.md) registra as referências visuais. A [consolidação](docs/relatorios/fases/fase-6-2-3.md) registra os experimentos retirados e o checkpoint de recuperação.
 
 Na Fase 6.3, o usuário reportou a homologação manual da versão definitiva. As correções verificadas no encerramento concentram-se no foco do atalho para o conteúdo principal e no contraste do texto sobre o gradiente do cartão Registros de CAT. As evidências incluem cinco resoluções, navegação por teclado, movimento reduzido e texto completo de classificações. [Homologação Web](docs/relatorios/fases/fase-6-3.md)
+
+O acervo da Fase 6.4 registra os tokens efetivamente usados, guias para remontar layouts e componentes, exemplos com dados fictícios e a evolução de A, B e C até o mockup aprovado. [Inventário e proveniência](docs/relatorios/fases/fase-6-4.md)

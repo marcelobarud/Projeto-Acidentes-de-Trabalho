@@ -38,6 +38,7 @@ Os testes de navegador usam o Microsoft Edge instalado e o servidor já aberto. 
 ## Documentação
 
 - [Inventário definitivo, verificações e protocolo de medição da Fase 6.3](../docs/relatorios/fases/fase-6-3.md)
+- [Acervo reutilizável e proveniência da Fase 6.4](../docs/relatorios/fases/fase-6-4.md)
 - [Consolidação e checkpoint de recuperação da Fase 6.2.3](../docs/relatorios/fases/fase-6-2-3.md)
 - [Sistema visual da Fase 6.2.2](../docs/relatorios/fases/fase-6-2-2.md)
 - [Histórico do laboratório da Fase 6.2.1](../docs/relatorios/fases/fase-6-2-1.md)
@@ -60,6 +61,7 @@ Os testes de navegador usam o Microsoft Edge instalado e o servidor já aberto. 
 | **6.2.2 · Proposta integrada** | Direção visual B+C aprovada, com seis análises conectadas ao snapshot. |
 | **6.2.3 · Metodologia e consolidação** | A interface premium foi promovida à rota principal. O endereço `/premium/` redireciona no servidor local FastAPI, preservando a escolha de página. |
 | **6.3 · Homologação Web** | Aceite manual reportado pelo usuário e desenvolvimento encerrado. As evidências analíticas, funcionais, visuais e de desempenho estão no relatório da fase. |
+| **6.4 · Destilação de conhecimento** | Receitas, amostras e capturas em acervo externo a partir da versão homologada. |
 | **7 · Comparação** | Executar o protocolo nos dois produtos, reconciliar resultados e publicar internamente os dados agregados do estudo, as condições e as limitações. |
 | **8 · Portfólio e LinkedIn** | Definir narrativa, formato, créditos e materiais compartilháveis a partir da evidência da Fase 7. Submeter qualquer publicação a autorização própria. |
 

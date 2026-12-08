@@ -218,3 +218,7 @@ A direção visual premium e os refinamentos foram aprovados no briefing. A inte
 ## Fase 6.3 — Homologação Web
 
 A entrega técnica comparou os agregados em uso com as reconciliações do Power BI, conferiu as quatro páginas no Edge e registrou desempenho local, dependências e as correções de acessibilidade. Em 08/12/2026, o usuário reportou o aceite manual da versão Web definitiva e autorizou o encerramento local da fase. [Inventário e evidências](relatorios/fases/fase-6-3.md)
+
+## Fase 6.4 — Conhecimento técnico e visual reutilizável
+
+Em 08/12/2026, a destilação da versão Web homologada reuniu o acervo de referências visuais do CAT 2026, mantido separadamente do repositório. O acervo documenta como a exploração de referências, as propostas iniciais e o mockup aprovado orientaram o design do painel. Os guias e exemplos registram layouts, componentes, visualizações, interações, arquitetura e metodologia de criação. [Inventário, origens e instruções](relatorios/fases/fase-6-4.md)
