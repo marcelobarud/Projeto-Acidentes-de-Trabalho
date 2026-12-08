@@ -24,6 +24,8 @@ Os caminhos estruturados autorizados são `docs/dados/inventario-cat.json`, `doc
 
 `docs/dados/cenarios-cat-2026.json` também está na lista de permissão. Contém os totais simulados, as distribuições agregadas e a evidência de rastreabilidade por arquivo, sem chaves de linha ou fingerprints individuais.
 
+A documentação de planejamento da versão Web é exportável pelos caminhos exatos `web/README.md`, `web/arquitetura.md`, `web/avaliacao-comparativa.md`, `web/direcao-visual.md` e `web/equivalencia-analitica.md`. A seleção depende das mudanças no HEAD. Os demais arquivos sob `web/` seguem fora da exportação automática, incluindo futuras dependências, configuração, código, builds e dados.
+
 ## Executar e conferir
 
 Com Git e Python disponíveis no Windows, execute na raiz após cada commit:

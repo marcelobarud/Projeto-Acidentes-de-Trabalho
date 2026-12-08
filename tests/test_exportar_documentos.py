@@ -186,6 +186,30 @@ class ExportarDocumentosTests(unittest.TestCase):
         with zipfile.ZipFile(self.archive) as zipped:
             self.assertEqual(set(zipped.namelist()), allowed | {MANIFEST})
 
+    def test_exporta_apenas_os_documentos_web_autorizados(self) -> None:
+        allowed = {
+            "web/README.md",
+            "web/arquitetura.md",
+            "web/avaliacao-comparativa.md",
+            "web/direcao-visual.md",
+            "web/equivalencia-analitica.md",
+        }
+        excluded = {
+            "web/outro.md",
+            "web/package.json",
+            "web/src/main.ts",
+            "web/dist/README.md",
+            "web/data/amostra.csv",
+        }
+        for path in allowed | excluded:
+            self.put(path, "conteúdo de teste\n")
+        self.commit("planejamento Web")
+
+        self.assert_cli_ok(self.run_cli())
+        with zipfile.ZipFile(self.archive) as zipped:
+            self.assertEqual(set(zipped.namelist()), allowed | {MANIFEST})
+        self.assert_archive_matches_folder()
+
     def test_execucao_sem_alteracoes_e_idempotente_para_arquivos_e_manifesto(self) -> None:
         self.put("docs/guia.md", "guia atual\n")
         self.commit("documentação")

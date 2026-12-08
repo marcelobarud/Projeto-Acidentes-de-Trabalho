@@ -48,7 +48,7 @@ O planejamento desta etapa previa investigar referências oficiais e fontes comp
 
 ## Roadmap
 
-O [plano diretor visual e de homologação](governanca/plano-diretor-visual.md) registra as fases concluídas e o roteiro preliminar futuro. A Fase 4.2.3 foi encerrada tecnicamente sobre a geometria anatômica original; aparência tridimensional foi retirada do escopo. As etapas 6.0, 6.1 em diante, 7 e 8 estão esboçadas como próximas possibilidades, sujeitas a planejamento específico; não definem stack nem iniciam a Fase 6.
+O [plano diretor visual e de homologação](governanca/plano-diretor-visual.md) registra as fases concluídas e o roteiro da versão Web. A Fase 4.2.3 foi encerrada tecnicamente com a geometria anatômica original. O planejamento da Fase 6.0 está disponível para avaliação em [web/](../web/README.md). A implementação, a comparação e o material de portfólio dependem dos aceites de cada fase.
 
 Na Fase 3.1, o usuário autorizou a adoção provisória do cenário B, o recorte principal de ocorrências jan–set/2026, outubro como cauda parcial e os dois denominadores anatômicos. A consulta ao INSS foi protocolada pelo usuário via Informa.BR e aguarda resposta. O desenvolvimento segue autorizado. A metodologia de sobreposição permanece documentada. No relatório, identificar fonte, cobertura e unidade em registros de CAT. [Fase 3.1](relatorios/fases/fase-3-1.md) · [Diretrizes visuais](../DESIGN.md)
 
@@ -187,4 +187,14 @@ A geometria simplificada está aplicada ao Shape Map e a original está preserva
 
 A documentação final registra a arquitetura ativa de três páginas, o pipeline e o modelo dimensional, o snapshot v3 com Composição B, as regras e denominadores, o inventário estrutural de 69 medidas, as homologações manuais comunicadas, as limitações e os resultados efetivos da limpeza. O Power BI passa a ser a referência analítica e funcional para uma possível implementação Web, que terá liberdade visual e tecnológica e deverá manter equivalência analítica. Consulte o [relatório da Fase 5.3](relatorios/fases/fase-5-3.md).
 
-O roadmap é preliminar: Fase 6.0 — planejamento da arquitetura Web; Fase 6.1 em diante — desenvolvimento Web; Fase 7 — comparação técnica, analítica e visual; Fase 8 — material de portfólio e LinkedIn. A estrutura está sujeita ao planejamento específico. Nenhuma stack foi definida e a Fase 6 não foi iniciada.
+Na Fase 5.3, a equipe registrou o roteiro preliminar para planejamento, desenvolvimento Web, comparação e materiais de portfólio.
+
+## Fase 6.0 — Planejamento da versão Web
+
+| Data | Decisão | Estado e impacto |
+|---|---|---|
+| 07/12/2026 | Desenvolver a versão Web local em `web/`, compartilhando os CSVs do snapshot v3 e a identidade cromática do Power BI. | Aprovada no briefing. O Power BI homologado em `a2c9f9c3ae12e1b82ee1e5437060a88a7e3f66e7` é o baseline de equivalência. |
+| 07/12/2026 | Usar frontend React/TypeScript com gráficos ECharts e SVG, e consultas agregadas locais DuckDB por FastAPI. | Recomendação para aprovação. Consumo de memória e latência serão avaliados na Fase 6.1. [Arquitetura](../web/arquitetura.md) |
+| 07/12/2026 | Dividir a implementação em fundação e recorte funcional (6.1) e dashboard integrado com homologação (6.2), seguidos pelo estudo (7) e portfólio (8). | Proposta para aprovação por fase. [Roadmap](../web/README.md) |
+
+[Relatório da Fase 6.0](relatorios/fases/fase-6-0.md) · [Documentação inicial Web](../web/README.md)

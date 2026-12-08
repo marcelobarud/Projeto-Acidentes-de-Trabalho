@@ -612,13 +612,14 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 | 5.1 | Auditoria e inventário | Relatório documental concluído; o usuário ainda deve avaliar candidatos e executar o checklist manual no Desktop. |
 | 5.2 | Limpeza e otimização | Concluída; nove pares removidos, geometria simplificada aplicada e PBIP homologado manualmente pelo usuário. |
 | 5.3 | Encerramento definitivo da versão Power BI | Concluída; documentação, testes de encerramento, Gitleaks, dois commits locais e exportações documentais validadas. |
-| Checkpoint | Decisão sobre a continuidade do projeto | Roadmap Web preliminar registrado; planejamento de execução pendente de etapa própria. |
-| 6.0 | Planejamento da arquitetura Web | Preliminar; não iniciada, sem stack definida. |
-| 6.1 em diante | Desenvolvimento do dashboard Web | Futuro; sujeito ao planejamento e à autorização específicos. |
+| Checkpoint | Continuidade do projeto com uma versão Web local | O usuário autorizou o planejamento da Fase 6.0 no mesmo repositório e com o snapshot homologado. |
+| 6.0 | Inventário, pesquisa e planejamento Web | Concluída para avaliação do usuário. [Proposta e decisões](../../web/README.md) |
+| 6.1 | Fundação e recorte funcional | Proposta para aprovação. |
+| 6.2 | Dashboard integrado e homologação Web | Proposta condicionada à entrega e avaliação da Fase 6.1. |
 | 7 | Comparação técnica, analítica e visual | Futuro; depende de implementação Web. |
 | 8 | Material de portfólio e LinkedIn | Futuro; formato e evidências dependem das etapas anteriores. |
 
-O desenvolvimento da versão Power BI está encerrado. A arquitetura ativa do relatório tem três páginas: `Visão geral`, `UF` e `Metodologia e fontes`. A Fase 4.3.3 consolidou a página editorial; a Fase 4.3.4 concluiu a apresentação dos meses e a barra de filtros nas duas páginas analíticas. O usuário reportou a homologação manual do PBIP após a limpeza da Fase 5.2. A Fase 5.3 consolida o inventário e a documentação definitiva. As etapas 6.0, 6.1 em diante, 7 e 8 são roteiro preliminar para uma possível implementação Web; não definem stack, autorizam mudanças nem iniciam a Fase 6.
+O desenvolvimento da versão Power BI está encerrado. As páginas ativas são `Visão geral`, `UF` e `Metodologia e fontes`. A Fase 5.3 consolida a documentação e a homologação comunicada pelo usuário. A Fase 6.0 apresenta a proposta para uma segunda implementação local, com equivalência analítica e a mesma identidade cromática. A implementação depende de aprovação. [Fase 6.0](../relatorios/fases/fase-6-0.md)
 
 
 O snapshot v3 foi integrado ao PBIP principal e homologado manualmente pelo usuário. A aprovação cobre o estado geral, os filtros e a ausência percebida de regressões, sem confirmar individualmente todos os cenários. Permanecem as ressalvas de proveniência, vigência e termos das referências; ver [relatório](../relatorios/fases/fase-4-2-5.md) e [inventário de referências](../pesquisas/fase-4-2-5-referencias.md).
@@ -680,3 +681,7 @@ A limpeza autorizada foi executada sobre o commit `82d50e5b52b8618a16816536cc0db
 Foram excluídos somente os nove pares autorizados, após revalidação de inventário, checksums e regenerabilidade: 636.168.987 bytes lógicos. O espaço livre medido em D: aumentou 636.207.104 bytes. Dados brutos, contratos, snapshots v2/v3, publicação ativa e os outros dois pares de cache foram preservados.
 
 A geometria simplificada está aplicada no caminho referenciado pelo Shape Map; a original permanece em `powerbi/recuperacao-fase-5-2/`. Os 27 códigos, nomes e regiões correspondem estruturalmente à dimensão. Em 07/12/2026, o usuário informou que homologou manualmente o PBIP e confirmou o funcionamento do relatório. O [relatório da Fase 5.2](../relatorios/fases/fase-5-2.md) registra verificações, limites e recuperação. Os commits locais e exportações documentais encerram as Fases 5.2 e 5.3; a Fase 6 não foi iniciada.
+
+## Fase 6.0 — Planejamento da versão Web, 07/12/2026
+
+As decisões aprovadas são operação local em Windows, organização independente em `web/`, leitura da publicação v3 no lugar, equivalência analítica e preservação da identidade cromática. A proposta recomenda React, TypeScript, Vite e CSS, ECharts para gráficos, SVG para anatomia e mapa, FastAPI local e DuckDB para consultas agregadas. A aprovação da arquitetura e do recorte inicial autoriza a próxima etapa separadamente. [Roadmap e decisões pendentes](../../web/README.md)

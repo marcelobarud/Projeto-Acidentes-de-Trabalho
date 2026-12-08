@@ -59,6 +59,13 @@ IMAGE_DOCUMENTS = {
     "docs/design/consolidacao/icones.svg",
 }
 ROOT_TEXT_DOCS = {"readme", "agents", "license", "licence", "contributing", "changelog", "security", "code_of_conduct"}
+WEB_DOCUMENTS = {
+    "web/README.md",
+    "web/arquitetura.md",
+    "web/avaliacao-comparativa.md",
+    "web/direcao-visual.md",
+    "web/equivalencia-analitica.md",
+}
 SENSITIVE_NAMES = {"secret", "secrets", "segredo", "segredos", "credentials", "credenciais", "tokens",
                    "microdados", "brutos", "raw", "temporarios", "tmp", "backup", "backups"}
 REGULAR_GIT_MODES = {"100644", "100755"}
@@ -109,7 +116,7 @@ def is_document(name):
         return False
     if any(part.startswith(".") or part.split(".")[0].casefold() in SENSITIVE_NAMES for part in parts):
         return False
-    if name in STRUCTURED_DOCUMENTS:
+    if name in STRUCTURED_DOCUMENTS or name in WEB_DOCUMENTS:
         return True
     if name in IMAGE_DOCUMENTS:
         return True
