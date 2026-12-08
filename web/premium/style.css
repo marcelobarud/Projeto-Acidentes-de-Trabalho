@@ -116,6 +116,8 @@ a { color: inherit; text-decoration: none; }
   background: radial-gradient(ellipse at 5% 0%,#ffb77476 0%,transparent 60%),linear-gradient(140deg,#a23b12,#c73f0c 78%,#f26c25);
   box-shadow: 0 10px 26px #a7401628,inset 0 1px 1px #fff5; }
 .kpi-0 > div,.kpi-0 .cat-glyph { position: relative; z-index: 1; }
+.kpi-0 > div::before { content: ''; position: absolute; z-index: -1; inset: -12px -6px -12px -15px;
+  border-radius: 8px; background: #4b19006b; filter: blur(11px); pointer-events: none; }
 .kpi-0 .cat-glyph { color: #fff; background: #ffffff2f; }
 .kpi-0 small { color: #fff3ea; }
 .kpi-wave { position: absolute; inset: auto 0 0; width: 100%; height: 67%; fill: #ffbd8435; stroke: #fff3dc55; stroke-width: .9; }

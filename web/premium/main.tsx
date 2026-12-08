@@ -142,7 +142,7 @@ function App() {
           onClick={() => { setRail(id); document.getElementById(id)?.scrollIntoView({ block: 'start' }); }}>
           <Icon name={glyph} /><span>{label}</span>
         </button>)}</nav></aside>
-      <main id="inicio">
+      <main id="inicio" tabIndex={-1}>
         <div className="cat-context">
           <div className="cat-title"><span className="cat-glyph"><Icon name={page === 'observatorio' ? 'map' : page === 'metodologia' ? 'info' : 'helmet'} /></span>
             <div><h1>{title}</h1><p><Icon name="calendar" /> Janeiro a setembro de 2026 <span>·</span> Data de ocorrência</p></div></div>

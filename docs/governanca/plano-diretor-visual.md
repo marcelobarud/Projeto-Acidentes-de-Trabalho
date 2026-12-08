@@ -619,6 +619,7 @@ O planejamento orienta o desenvolvimento, mas não substitui a avaliação human
 | 6.2.1 | Exploração criativa da interface Web | Três propostas em laboratório local para avaliação visual. [Relatório](../relatorios/fases/fase-6-2-1.md) |
 | 6.2.2 | Proposta integrada B+C | Direção visual premium e refinamentos aprovados. [Relatório](../relatorios/fases/fase-6-2-2.md) |
 | 6.2.3 | Complementação metodológica e consolidação Web | CAT 2026 promovido à rota principal. Consolidação aprovada manualmente conforme relato do usuário de 08/12/2026. [Relatório](../relatorios/fases/fase-6-2-3.md) |
+| 6.3 | Homologação Web | Encerrada. O usuário reportou o aceite manual da versão definitiva em 08/12/2026. [Relatório](../relatorios/fases/fase-6-3.md) |
 | 7 | Comparação técnica, analítica e visual | Futuro; depende de implementação Web. |
 | 8 | Material de portfólio e LinkedIn | Futuro; formato e evidências dependem das etapas anteriores. |
 
@@ -704,3 +705,7 @@ O usuário encaminhou o mockup Laboratório CAT e a referência Finexy e autoriz
 ## Fase 6.2.3 — Direção visual definitiva e consolidação
 
 O briefing confirma o aceite visual da interface CAT 2026 e dos refinamentos. A versão premium foi promovida à raiz e a Metodologia passou a apresentar a reconciliação da Composição B, as nove etapas de engenharia e o consumo da publicação dimensional pelo Power BI e pela Web. A recuperação do estado pré-consolidação usa uma branch local de checkpoint. Em 08/12/2026, o usuário reportou aprovação manual da implementação definitiva, incluindo os refinamentos e a Metodologia ampliada, e autorizou o encerramento local. [Relatório](../relatorios/fases/fase-6-2-3.md)
+
+## Fase 6.3 — Homologação Web
+
+Foram conferidas as quatro páginas, a equivalência dos resultados expostos, as interações, a legibilidade e a execução local. A composição aprovada foi preservada, com correções localizadas de foco e contraste. O treemap passou a ser carregado quando acionado. Em 08/12/2026, o usuário reportou o aceite manual da versão Web definitiva e autorizou o encerramento. A comparação definitiva depende de autorização em fase própria. [Inventário, evidências e protocolo local](../relatorios/fases/fase-6-3.md)

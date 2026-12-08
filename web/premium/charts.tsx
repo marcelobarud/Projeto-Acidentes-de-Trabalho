@@ -1,6 +1,6 @@
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import { init, use } from 'echarts/core';
-import { BarChart, TreemapChart } from 'echarts/charts';
+import { BarChart } from 'echarts/charts';
 import { GridComponent, TooltipComponent } from 'echarts/components';
 import { SVGRenderer } from 'echarts/renderers';
 import type { EChartsCoreOption } from 'echarts/core';
@@ -10,7 +10,13 @@ import boundaries from '../src/limites-uf.json';
 import { classificationLabel, type Facet } from './api';
 import { Card, Switch } from './ui';
 
-use([BarChart, TreemapChart, GridComponent, TooltipComponent, SVGRenderer]);
+use([BarChart, GridComponent, TooltipComponent, SVGRenderer]);
+
+const Treemap = lazy(async () => {
+  const { TreemapChart } = await import('./treemap');
+  use([TreemapChart]);
+  return { default: Chart };
+});
 
 export const ufNames = Object.fromEntries(boundaries.map(({ uf, name }) => [uf, name]));
 const fraction = (value: number, base: number) => shareText(base > 0 ? value / base : null);
@@ -210,8 +216,10 @@ export function ActivityCard({ cnae, cbo, selectedCnae, selectedCbo, selectCnae,
       <span className="cat-note">Registros no recorte</span></div>
     <div className="cat-enter" key={`${dimension}-${mode}`}>{!rows.length ? <p className="empty-card">Sem registros no recorte.</p>
       : mode === 'list' ? <Ranking rows={rows} selected={selected} onPick={pick} base={base} />
-      : <><Chart option={configuration} height={187} label="Treemap com áreas proporcionais às contagens"
-          select={(_, id) => { if (id && rows.some(row => row.key === id)) pick(id); }} />
+      : <><Suspense fallback={<p className="empty-card" role="status">Carregando treemap…</p>}>
+          <Treemap option={configuration} height={187} label="Treemap com áreas proporcionais às contagens"
+            select={(_, id) => { if (id && rows.some(row => row.key === id)) pick(id); }} />
+        </Suspense>
         <details className="cat-data"><summary>Ver valores e selecionar categorias</summary>
           <Ranking rows={rows} selected={selected} onPick={pick} base={base} /></details></>}</div>
   </Card>;

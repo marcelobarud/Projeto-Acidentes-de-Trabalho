@@ -214,3 +214,7 @@ Em 08/12/2026, o usuário autorizou a proposta integrada inspirada no mockup Lab
 ## Fase 6.2.3 — Complementação metodológica e consolidação Web
 
 A direção visual premium e os refinamentos foram aprovados no briefing. A interface CAT 2026 ocupa a rota principal. A Metodologia documenta a Composição B, o fluxo efetivo de dados, os indicadores de qualidade e o uso do mesmo snapshot v3 pelas duas implementações. O estado anterior fica recuperável na branch local `codex/checkpoint-web-6-2-2`. Em 08/12/2026, o usuário reportou aprovação manual da consolidação, incluindo os refinamentos e a Metodologia ampliada, e autorizou seu encerramento local. [Relatório](relatorios/fases/fase-6-2-3.md)
+
+## Fase 6.3 — Homologação Web
+
+A entrega técnica comparou os agregados em uso com as reconciliações do Power BI, conferiu as quatro páginas no Edge e registrou desempenho local, dependências e as correções de acessibilidade. Em 08/12/2026, o usuário reportou o aceite manual da versão Web definitiva e autorizou o encerramento local da fase. [Inventário e evidências](relatorios/fases/fase-6-3.md)

@@ -8,7 +8,6 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'react', test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
-            { name: 'echarts', test: /[\\/]node_modules[\\/]echarts[\\/]/ },
             { name: 'zrender', test: /[\\/]node_modules[\\/](zrender|tslib)[\\/]/ },
           ],
         },
