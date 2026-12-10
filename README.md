@@ -1,24 +1,41 @@
-# Projeto Acidentes de Trabalho
+# CAT 2026 · Acidentes de trabalho
 
-Análise de registros públicos de Comunicação de Acidente de Trabalho (CAT), preparada em Python e apresentada em Power BI. A unidade dos indicadores é **registro de CAT**; os dados não identificam acidentes ou trabalhadores únicos.
+O CAT 2026 apresenta **624.843 registros de Comunicação de Acidente de Trabalho** com data de ocorrência entre janeiro e setembro de 2026. O Power BI e a aplicação Web leem a mesma publicação dimensional v3 e apresentam o mesmo recorte. A unidade é o registro de CAT. A localização no mapa é o endereço cadastral do empregador.
 
-- [Escopo, fontes, decisões e estado das fases](docs/projeto.md)
+| Power BI Desktop | Aplicação Web local |
+| :--- | :--- |
+| [![Visão geral do Power BI, com quatro indicadores, silhueta anatômica, série mensal e rankings](docs/portfolio/capturas/power-bi-visao-geral.png)](docs/portfolio/capturas/power-bi-visao-geral.png) | [![Visão geral da Web, com indicadores, anatomia, mapa por UF, rankings, evolução e perfil demográfico](docs/portfolio/capturas/web-visao-geral.png)](docs/portfolio/capturas/web-visao-geral.png) |
+| Recorte do canvas no Power BI Desktop | Página Visão geral no navegador |
+
+As duas versões mostram **525.062 registros elegíveis à silhueta**, **99.781 fora da silhueta** e **84,0% de cobertura anatômica** no recorte inicial.
+
+## O que muda na exploração
+
+| Tema | Power BI Desktop | Web |
+| --- | --- | --- |
+| Design | Canvas fixo, silhueta Deneb, série mensal em linha e cartões HTML integrados ao relatório. | Grade responsiva, silhueta e mapa em SVG, série em colunas e módulos de perfil demográfico. |
+| Navegação | Trilho recolhível para Visão geral, UF e Metodologia e fontes. | Cabeçalho com Visão geral, Observatório, Análises e Metodologia, além de atalhos para seções. |
+| Filtros | Segmentadores de período, tipo de acidente, CNAE e CBO, com barra de filtros aplicados. | Os mesmos domínios de filtro, busca por código e descrição em CNAE e CBO, chips removíveis e contexto compartilhado entre as páginas analíticas. |
+| Interação | Seleções do relatório podem filtrar ou realçar os visuais. A página UF alterna mapa e ranking. | Seleções cruzadas atualizam os módulos do recorte. A interface oferece alternâncias como mapa/ranking, Top 5/treemap e mensal/acumulado. |
+
+Selecionar **Doença** e, depois, **Mãos** no ranking anatômico reduz o cartão de total a **589 registros** em ambas as versões. Alguns visuais do Power BI preservam o contexto para realce. O ranking de CNAE do Power BI agrupa atividades no nível de grupo. A Web apresenta classes. Esses rankings respondem a níveis diferentes da classificação. [Escopo do comparativo e origem das capturas](docs/relatorios/fases/fase-8.md)
+
+## Executar localmente
+
+As duas versões precisam do **snapshot dimensional CAT v3**. Os microdados e snapshots operacionais ficam fora do Git. Prepare ou valide a publicação antes de abrir as aplicações. [Procedimento de publicação](docs/relatorios/fases/fase-5-3.md#6-configuração-atualização-e-recuperação) · [Contrato dimensional](docs/arquitetura/contrato-dimensional-cat-2026.md)
+
+### Power BI Desktop
+
+1. Com o Power BI Desktop fechado, execute `python scripts/configurar_powerbi.py --snapshot snapshot-v3-e1149bf47c195f5c515ab2fb` na raiz do repositório para apontar o relatório para o snapshot local.
+2. Abra [`powerbi/CAT 2026.pbip`](powerbi/CAT%202026.pbip) pelo Power BI Desktop. Em uma cópia recém-configurada, atualize o modelo para importar os dados.
+3. Na Visão geral, confirme o total de **624.843** no recorte inicial. [Relatório de encerramento e configuração](docs/relatorios/fases/fase-5-3.md#6-configuração-atualização-e-recuperação)
+
+### Aplicação Web
+
+**A Web funciona localmente e ainda não está publicada online.** No Windows, prepare o ambiente Python e as dependências do frontend conforme o guia. Gere o build e inicie o servidor FastAPI. A interface abre no navegador em [127.0.0.1:8766](http://127.0.0.1:8766/). [Guia de execução e testes](web/README.md#executar-no-windows)
+
+## Documentação
+
+- [Escopo, fontes e decisões do projeto](docs/projeto.md)
 - [Diretrizes de design](DESIGN.md)
-- [Relatório Power BI atual](powerbi/CAT%202026.pbip)
-- [Inventário estrutural e checklist da Fase 5.1](docs/relatorios/fases/fase-5-1.md)
-- [Limpeza e otimização — Fase 5.2](docs/relatorios/fases/fase-5-2.md)
-- [Encerramento definitivo da versão Power BI — Fase 5.3](docs/relatorios/fases/fase-5-3.md)
-
-## Abrir o relatório
-
-Abra `powerbi/CAT 2026.pbip` no Power BI Desktop. O relatório atual contém as páginas **Visão geral**, **UF** e **Metodologia e fontes**. O modelo consome o snapshot dimensional CAT v3 local, apontado pela configuração da máquina em `powerbi/CAT 2026.SemanticModel/definition/expressions.tmdl`; essa configuração não deve ser versionada.
-
-## Pipeline e dados
-
-O pipeline, contratos, manifestos e verificações estão em `scripts/cat/` e `tests/`. Dados brutos, publicações tratadas, snapshots e caches operacionais ficam fora do Git; consulte [governança de armazenamento](docs/governanca/armazenamento-cat.md) antes de qualquer limpeza local.
-
-As alterações visuais do PBIP devem ser feitas no projeto atual e preservadas nas definições PBIR/TMDL. O projeto anterior está arquivado em `powerbi/arquivo-historico/` para consulta e recuperação.
-
-## Estado final
-
-A versão Power BI está encerrada e é a referência analítica e funcional do projeto. A arquitetura atual tem três páginas: Visão geral, UF e Metodologia e fontes. O planejamento preliminar propõe Fase 6.0 para planejar uma implementação Web, Fase 6.1 em diante para desenvolvê-la, Fase 7 para comparação e Fase 8 para material de portfólio. Nenhuma fase Web foi iniciada nem stack definida.
+- [Encerramento da versão Power BI](docs/relatorios/fases/fase-5-3.md) · [Homologação da versão Web](docs/relatorios/fases/fase-6-3.md)

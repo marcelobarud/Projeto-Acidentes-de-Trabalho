@@ -6,7 +6,7 @@
 
 **Base homologada** `3e2c34c1349e1ca6631ff11bf1e1b10ea0cdf881`.
 
-**Acervo externo** O acervo de referências visuais do CAT 2026 é mantido separadamente do repositório. Ele documenta como a exploração de referências, as propostas A, B e C e o mockup aprovado orientaram o design do painel Web. O README central do acervo orienta a consulta aos guias, aos exemplos e às capturas. As referências que já integravam a biblioteca local foram preservadas.
+**Acervo externo** O acervo de referências visuais do CAT 2026 é mantido separadamente do repositório. Ele documenta como a exploração de referências, as propostas A, B e C e o mockup aprovado orientaram o design do painel Web. O README central do acervo orienta a consulta aos guias, aos exemplos e às capturas.
 
 ## Inventário
 

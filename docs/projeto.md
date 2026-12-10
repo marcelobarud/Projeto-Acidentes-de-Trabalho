@@ -226,3 +226,7 @@ Em 08/12/2026, a destilação da versão Web homologada reuniu o acervo de refer
 ## Fase 7.1 — Preparação do estudo comparativo
 
 O usuário aprovou o protocolo em 08/12/2026 com dez aberturas por aplicação e dez amostras válidas iniciais por ação principal. O protocolo fixa os commits, os critérios objetivos de ampliação simétrica e o roteiro manual. [Protocolo Power BI × Web](relatorios/fases/fase-7-1.md)
+
+## Fase 8 — Preparação local do portfólio
+
+Em 10/12/2026, definiu-se que a comparação de portfólio destaca design, navegação, filtros e interação. A coleta formal de desempenho fica fora desta etapa. As evidências da Fase 7.2 ficam preservadas para consulta técnica. A vitrine e as instruções de execução local das duas versões estão prontas para revisão. [Vitrine](../README.md) · [Escopo e origem das capturas](relatorios/fases/fase-8.md)

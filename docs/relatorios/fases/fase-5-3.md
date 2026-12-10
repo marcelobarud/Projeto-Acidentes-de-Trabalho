@@ -26,7 +26,7 @@ A página analítica ativa é a composição aprovada pelo usuário. As proposta
 
 ### Pipeline e modelo dimensional
 
-O pipeline Python separa os dados brutos preservados, a publicação plana e a publicação dimensional. Os contratos e manifestos verificam identidade de origem, regras, esquema, contagem, hashes e metadados dos arquivos. A publicação dimensional materializa a estrela sem agregar nem deduplicar a fato. O ordinal de origem serve à rastreabilidade de engenharia e não é importado no modelo. Os detalhes estão em [pipeline CAT 2026](../../arquitetura/pipeline-cat-2026.md), [contrato dimensional](../../arquitetura/contrato-dimensional-cat-2026.md) e [modelo dimensional](../../arquitetura/modelo-dimensional-cat-2026.md).
+O pipeline Python separa os dados brutos preservados, a publicação plana e a publicação dimensional. Os contratos e manifestos verificam identidade de origem, regras, esquema, contagem, hashes e metadados dos arquivos. A publicação dimensional materializa a estrela sem agregar nem deduplicar a fato. O ordinal de origem serve à rastreabilidade de engenharia e não é importado no modelo. Os detalhes estão no [procedimento de atualização](#6-configuração-atualização-e-recuperação), no [contrato dimensional](../../arquitetura/contrato-dimensional-cat-2026.md) e no [modelo dimensional](../../arquitetura/modelo-dimensional-cat-2026.md).
 
 FatoCAT tem grão de uma linha por registro publicado. DimCalendario relaciona-se ativamente pela data de ocorrência; a data de emissão usa relação inativa ativada pela medida correspondente. As demais dimensões filtram a fato em direção única. DimUFEmpregador representa o cadastro do empregador, nunca o local do acidente. O modelo mantém rótulos originais, estados de ausência e códigos especiais.
 
